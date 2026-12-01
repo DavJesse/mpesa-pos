@@ -89,13 +89,14 @@ class AdminTeamApiTest extends TestCase
         Branch::create(['name' => 'Westlands Express', 'location' => 'Westlands']);
 
         // Default paginated listing includes users_count (HQ has admin + teller = 2)
-        $this->getJson('/api/v1/admin/branches')
-            ->assertStatus(200)
-            ->assertJsonCount(2, 'data')
-            ->assertJsonFragment([
-                'id' => $this->branch->id,
-                'users_count' => 2,
-            ]);
+        // Cast to int because some DB drivers (e.g. Postgres/older PDO) return COUNT(*) as a string.
+        $listResponse = $this->getJson('/api/v1/admin/branches');
+        $listResponse->assertStatus(200)
+            ->assertJsonCount(2, 'data');
+
+        $hq = collect($listResponse->json('data'))->firstWhere('id', $this->branch->id);
+        $this->assertNotNull($hq);
+        $this->assertEquals(2, (int) $hq['users_count']);
 
         // Search filter by name or location
         $this->getJson('/api/v1/admin/branches?search=Westlands')
