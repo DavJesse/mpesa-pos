@@ -1,0 +1,106 @@
+/* ==========================================================================
+   M-Pesa SaaS POS Design Tokens
+   Light Mode: "Architectural Alabaster" | Dark Mode: "Midnight Obsidian"
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+    --bg-canvas: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F1F5F9;
+    --border-subtle: #E2E8F0;
+
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+
+    /* Reserve Emerald strictly for money-in / active CTAs */
+    --cta-primary: #059669;
+    --cta-hover: #047857;
+    --cta-text: #FFFFFF;
+
+    --accent-secondary: #1E293B;
+    --accent-secondary-text: #FFFFFF;
+    --accent-highlight: #059669;
+
+    /* Semantic & Payment Status */
+    --status-success-fg: #16A34A;
+    --status-success-bg: #DCFCE7;
+    --status-pending-fg: #D97706;
+    --status-pending-bg: #FEF3C7;
+    --status-failed-fg: #DC2626;
+    --status-failed-bg: #FEE2E2;
+
+    --nav-active-bg: #ECFDF5;
+    --nav-active-fg: #059669;
+    --nav-active-border: #A7F3D0;
+
+    --overlay-backdrop: rgba(15, 23, 42, 0.45);
+    --ring-focus: rgba(5, 150, 105, 0.25);
+}
+
+[data-theme="dark"] {
+    --bg-canvas: #0B0F19;
+    --bg-surface: #111827;
+    --bg-elevated: #1F2937;
+    --border-subtle: #2D3748;
+
+    --text-primary: #F9FAFB;
+    --text-secondary: #9CA3AF;
+
+    --cta-primary: #10B981;
+    --cta-hover: #34D399;
+    --cta-text: #052E16;
+
+    --accent-secondary: #F9FAFB;
+    --accent-secondary-text: #0F172A;
+    --accent-highlight: #F59E0B;
+
+    /* Semantic & Payment Status */
+    --status-success-fg: #4ADE80;
+    --status-success-bg: #052E16;
+    --status-pending-fg: #FBBF24;
+    --status-pending-bg: #451A03;
+    --status-failed-fg: #F87171;
+    --status-failed-bg: #450A0A;
+
+    --nav-active-bg: rgba(16, 185, 129, 0.12);
+    --nav-active-fg: #34D399;
+    --nav-active-border: rgba(16, 185, 129, 0.28);
+
+    --overlay-backdrop: rgba(0, 0, 0, 0.72);
+    --ring-focus: rgba(16, 185, 129, 0.28);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
