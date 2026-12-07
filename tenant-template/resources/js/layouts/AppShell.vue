@@ -116,11 +116,12 @@ import {
 } from 'lucide-vue-next';
 import { BaseButton, BaseToast } from '../components/ui';
 import { useTheme } from '../composables/useTheme';
+import { getTenantName } from '../services/api';
 
 const props = defineProps({
     brandName: {
         type: String,
-        default: 'PesaCounter',
+        default: () => getTenantName(),
     },
     pageTitle: {
         type: String,
