@@ -1,9 +1,17 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuth } from '../composables/useAuth';
+import { isNativePlatform, hasSavedTenantUrl } from '../services/api';
+import SetupView from '../views/SetupView.vue';
 import LoginView from '../views/LoginView.vue';
 import PosPlaceholderView from '../views/PosPlaceholderView.vue';
 
 const routes = [
+    {
+        path: '/setup',
+        name: 'setup',
+        component: SetupView,
+        meta: { public: true, title: 'Store Setup' },
+    },
     {
         path: '/login',
         name: 'login',
@@ -52,6 +60,10 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
+    if (isNativePlatform() && !hasSavedTenantUrl() && to.name !== 'setup') {
+        return '/setup';
+    }
+
     const { isAuthenticated, isAdmin, user, fetchUser, clearSession } = useAuth();
 
     if (isAuthenticated.value && !user.value) {
