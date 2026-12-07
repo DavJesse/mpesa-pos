@@ -205,5 +205,40 @@ api.interceptors.response.use(
     }
 );
 
+const SAFE_CLIENT_STATUSES = [400, 401, 403, 404, 422, 429];
+const SENSITIVE_PATTERN = /SQLSTATE|SELECT\s|INSERT\s|UPDATE\s|DELETE\s|Stack trace|vendor\/laravel/i;
+
+export function getSafeErrorMessage(err, fallback = 'Something went wrong. Please try again.') {
+    if (err?.code === 'ECONNABORTED') {
+        return 'Request timed out. Please try again.';
+    }
+
+    if (err?.isAxiosError && !err?.response) {
+        return 'Could not reach the server. Please check your connection.';
+    }
+
+    if (err?.response) {
+        const status = err.response.status;
+        if (status >= 500) {
+            return 'A server error occurred. Please try again shortly.';
+        }
+
+        if (SAFE_CLIENT_STATUSES.includes(status)) {
+            const msg = err.response.data?.message;
+            if (typeof msg === 'string' && msg.trim() && !SENSITIVE_PATTERN.test(msg)) {
+                return msg.trim();
+            }
+        }
+
+        return fallback;
+    }
+
+    if (err instanceof Error && err.message && !SENSITIVE_PATTERN.test(err.message)) {
+        return err.message;
+    }
+
+    return fallback;
+}
+
 export default api;
 export { TOKEN_KEY, TENANT_URL_KEY, TENANT_NAME_KEY };
