@@ -207,4 +207,23 @@ class AuthApiTest extends TestCase
             'pos_pin' => '0000',
         ])->assertStatus(429);
     }
+
+    public function test_api_sanitizes_database_and_unexpected_server_errors_even_when_debug_is_enabled()
+    {
+        config(['app.debug' => true]);
+
+        \Illuminate\Support\Facades\Route::get('/api/v1/_test-db-error', function () {
+            \Illuminate\Support\Facades\DB::select('SELECT * FROM non_existent_table_xyz');
+        });
+
+        $response = $this->getJson('/api/v1/_test-db-error');
+
+        $response->assertStatus(500)
+            ->assertExactJson([
+                'message' => 'A server error occurred. Please try again.',
+            ]);
+
+        $this->assertStringNotContainsString('SQLSTATE', $response->getContent());
+        $this->assertStringNotContainsString('non_existent_table_xyz', $response->getContent());
+    }
 }
