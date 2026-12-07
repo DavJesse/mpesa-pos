@@ -24351,17 +24351,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
-/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/credit-card.js");
-/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/receipt.js");
-/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/users.js");
-/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/building-2.js");
-/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/settings.js");
-/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/lock.js");
-/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/menu.js");
-/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/sun.js");
-/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/moon.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/credit-card.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/receipt.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/users.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/building-2.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/settings.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/lock.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/menu.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/sun.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/moon.js");
 /* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/ui */ "./resources/js/components/ui/index.js");
 /* harmony import */ var _composables_useTheme__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../composables/useTheme */ "./resources/js/composables/useTheme.js");
+/* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
+
 
 
 
@@ -24371,7 +24373,9 @@ __webpack_require__.r(__webpack_exports__);
   props: {
     brandName: {
       type: String,
-      "default": 'PesaCounter'
+      "default": function _default() {
+        return (0,_services_api__WEBPACK_IMPORTED_MODULE_3__.getTenantName)();
+      }
     },
     pageTitle: {
       type: String,
@@ -24401,24 +24405,24 @@ __webpack_require__.r(__webpack_exports__);
     var primaryNav = [{
       key: 'pos',
       label: 'POS Terminal',
-      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_3__["default"]
+      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_4__["default"]
     }, {
       key: 'transactions',
       label: 'Transactions',
-      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_4__["default"]
+      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_5__["default"]
     }, {
       key: 'contacts',
       label: 'Contacts',
-      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_5__["default"]
+      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_6__["default"]
     }];
     var adminNav = [{
       key: 'admin-team',
       label: 'Branches & Team',
-      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_6__["default"]
+      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__["default"]
     }, {
       key: 'admin-settings',
       label: 'Daraja Settings',
-      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__["default"]
+      icon: lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__["default"]
     }];
     var isAdmin = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
       var _props$user;
@@ -24461,31 +24465,31 @@ __webpack_require__.r(__webpack_exports__);
       ref: vue__WEBPACK_IMPORTED_MODULE_0__.ref,
       computed: vue__WEBPACK_IMPORTED_MODULE_0__.computed,
       get CreditCard() {
-        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_3__["default"];
-      },
-      get Receipt() {
         return lucide_vue_next__WEBPACK_IMPORTED_MODULE_4__["default"];
       },
-      get Users() {
+      get Receipt() {
         return lucide_vue_next__WEBPACK_IMPORTED_MODULE_5__["default"];
       },
-      get Building2() {
+      get Users() {
         return lucide_vue_next__WEBPACK_IMPORTED_MODULE_6__["default"];
       },
-      get Settings() {
+      get Building2() {
         return lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__["default"];
       },
-      get Lock() {
+      get Settings() {
         return lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__["default"];
       },
-      get Menu() {
+      get Lock() {
         return lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__["default"];
       },
-      get Sun() {
+      get Menu() {
         return lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__["default"];
       },
-      get Moon() {
+      get Sun() {
         return lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__["default"];
+      },
+      get Moon() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__["default"];
       },
       get BaseButton() {
         return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseButton;
@@ -24495,6 +24499,9 @@ __webpack_require__.r(__webpack_exports__);
       },
       get useTheme() {
         return _composables_useTheme__WEBPACK_IMPORTED_MODULE_2__.useTheme;
+      },
+      get getTenantName() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_3__.getTenantName;
       }
     };
     Object.defineProperty(__returned__, '__isScriptSetup', {
@@ -24580,9 +24587,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       }
     });
     var storeName = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
-      var sub = tenantHost.value.split('.')[0] || 'Store';
-      if (sub === 'localhost' || sub === '127') return 'PesaCounter';
-      return sub.charAt(0).toUpperCase() + sub.slice(1);
+      return (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantName)();
     });
     var passwordInputRef = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
     var showPassword = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
@@ -24837,6 +24842,9 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       },
       get getTenantBaseUrl() {
         return _services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantBaseUrl;
+      },
+      get getTenantName() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantName;
       },
       get isNativePlatform() {
         return _services_api__WEBPACK_IMPORTED_MODULE_5__.isNativePlatform;
@@ -25838,6 +25846,9 @@ var _hoisted_38 = {
   "class": "login-showcase__body"
 };
 var _hoisted_39 = {
+  "class": "login-showcase__eyebrow"
+};
+var _hoisted_40 = {
   "class": "login-showcase__title"
 };
 function render(_ctx, _cache, $props, $setup, $data, $options) {
@@ -26038,14 +26049,12 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         return $setup.selectCounterAccount(account);
       }
     }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_32, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.initials(account.name)), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_33, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_34, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(account.name), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_35, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formatRole(account.role)), 1 /* TEXT */)])], 10 /* CLASS, PROPS */, _hoisted_31);
-  }), 128 /* KEYED_FRAGMENT */))])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Right Column: Showcase Panel "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_37, [_cache[19] || (_cache[19] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  }), 128 /* KEYED_FRAGMENT */))])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Right Column: Showcase Panel "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_37, [_cache[18] || (_cache[18] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
     "class": "login-showcase__mark",
     "aria-hidden": "true"
   }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
     "class": "login-showcase__triangle"
-  }, "▲")], -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_38, [_cache[17] || (_cache[17] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-    "class": "login-showcase__eyebrow"
-  }, "PesaCounter POS", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h2", _hoisted_39, "Welcome to " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.storeName) + " Counter", 1 /* TEXT */), _cache[18] || (_cache[18] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createStaticVNode)("<p class=\"login-showcase__desc\" data-v-29e9cc9f> Accept M-Pesa STK Push payments in under three taps, monitor branch confirmations in real time, and reconcile daily till totals cleanly. </p><p class=\"login-showcase__meta\" data-v-29e9cc9f>Real-time Daraja confirmation · Branch-scoped feeds</p><div class=\"login-showcase__card\" data-v-29e9cc9f><p class=\"login-showcase__card-title\" data-v-29e9cc9f>Fast shift handovers across every till</p><p class=\"login-showcase__card-desc\" data-v-29e9cc9f> Switch between tellers, branch managers, and admins seamlessly with 4-digit PIN unlock. </p></div>", 3))])])])])]);
+  }, "▲")], -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_38, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_39, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.storeName), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h2", _hoisted_40, "Welcome to " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.storeName) + " Counter", 1 /* TEXT */), _cache[17] || (_cache[17] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createStaticVNode)("<p class=\"login-showcase__desc\" data-v-29e9cc9f> Accept M-Pesa STK Push payments in under three taps, monitor branch confirmations in real time, and reconcile daily till totals cleanly. </p><p class=\"login-showcase__meta\" data-v-29e9cc9f>Real-time Daraja confirmation · Branch-scoped feeds</p><div class=\"login-showcase__card\" data-v-29e9cc9f><p class=\"login-showcase__card-title\" data-v-29e9cc9f>Fast shift handovers across every till</p><p class=\"login-showcase__card-desc\" data-v-29e9cc9f> Switch between tellers, branch managers, and admins seamlessly with 4-digit PIN unlock. </p></div>", 3))])])])])]);
 }
 
 /***/ }),
@@ -26263,8 +26272,8 @@ function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 
 
-var USER_KEY = 'pesacounter_user';
-var REMEMBERED_KEY = 'pesacounter_remembered_accounts';
+var USER_KEY = 'pos_user';
+var REMEMBERED_KEY = 'pos_remembered_accounts';
 function readJson(key, fallback) {
   try {
     var raw = localStorage.getItem(key);
@@ -26457,7 +26466,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
 
-var STORAGE_KEY = 'pesacounter_theme';
+var STORAGE_KEY = 'pos_theme';
 var theme = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(localStorage.getItem(STORAGE_KEY) || 'dark');
 function applyTheme(value) {
   if (typeof document !== 'undefined') {
@@ -26719,23 +26728,40 @@ router.beforeEach(/*#__PURE__*/function () {
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TENANT_NAME_KEY: () => (/* binding */ TENANT_NAME_KEY),
 /* harmony export */   TENANT_URL_KEY: () => (/* binding */ TENANT_URL_KEY),
 /* harmony export */   TOKEN_KEY: () => (/* binding */ TOKEN_KEY),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
 /* harmony export */   getTenantBaseUrl: () => (/* binding */ getTenantBaseUrl),
+/* harmony export */   getTenantName: () => (/* binding */ getTenantName),
 /* harmony export */   isNativePlatform: () => (/* binding */ isNativePlatform)
 /* harmony export */ });
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
 
-var TOKEN_KEY = 'pesacounter_token';
-var TENANT_URL_KEY = 'pesacounter_tenant_url';
+var TOKEN_KEY = 'pos_token';
+var TENANT_URL_KEY = 'pos_tenant_url';
+var TENANT_NAME_KEY = 'pos_tenant_name';
 function getTenantBaseUrl() {
   var saved = localStorage.getItem(TENANT_URL_KEY);
   if (saved) {
     return saved.replace(/\/+$/, '');
   }
   return window.location.origin;
+}
+function getTenantName() {
+  var saved = localStorage.getItem(TENANT_NAME_KEY);
+  if (saved) {
+    return saved;
+  }
+  if (typeof document !== 'undefined') {
+    var _document$querySelect;
+    var metaName = (_document$querySelect = document.querySelector('meta[name="app-name"]')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.getAttribute('content');
+    if (metaName) {
+      return metaName;
+    }
+  }
+  return 'POS Terminal';
 }
 function isNativePlatform() {
   var _window$Capacitor, _window$Capacitor$isN;
