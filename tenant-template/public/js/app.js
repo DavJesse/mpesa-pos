@@ -6916,6 +6916,264 @@ function parse(template, options = {}) {
 
 /***/ }),
 
+/***/ "./node_modules/@vue/devtools-api/lib/esm/const.js":
+/*!*********************************************************!*\
+  !*** ./node_modules/@vue/devtools-api/lib/esm/const.js ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   HOOK_PLUGIN_SETTINGS_SET: () => (/* binding */ HOOK_PLUGIN_SETTINGS_SET),
+/* harmony export */   HOOK_SETUP: () => (/* binding */ HOOK_SETUP)
+/* harmony export */ });
+const HOOK_SETUP = 'devtools-plugin:setup';
+const HOOK_PLUGIN_SETTINGS_SET = 'plugin:settings:set';
+
+
+/***/ }),
+
+/***/ "./node_modules/@vue/devtools-api/lib/esm/env.js":
+/*!*******************************************************!*\
+  !*** ./node_modules/@vue/devtools-api/lib/esm/env.js ***!
+  \*******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getDevtoolsGlobalHook: () => (/* binding */ getDevtoolsGlobalHook),
+/* harmony export */   getTarget: () => (/* binding */ getTarget),
+/* harmony export */   isProxyAvailable: () => (/* binding */ isProxyAvailable)
+/* harmony export */ });
+function getDevtoolsGlobalHook() {
+    return getTarget().__VUE_DEVTOOLS_GLOBAL_HOOK__;
+}
+function getTarget() {
+    // @ts-expect-error navigator and windows are not available in all environments
+    return (typeof navigator !== 'undefined' && typeof window !== 'undefined')
+        ? window
+        : typeof globalThis !== 'undefined'
+            ? globalThis
+            : {};
+}
+const isProxyAvailable = typeof Proxy === 'function';
+
+
+/***/ }),
+
+/***/ "./node_modules/@vue/devtools-api/lib/esm/index.js":
+/*!*********************************************************!*\
+  !*** ./node_modules/@vue/devtools-api/lib/esm/index.js ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isPerformanceSupported: () => (/* reexport safe */ _time_js__WEBPACK_IMPORTED_MODULE_0__.isPerformanceSupported),
+/* harmony export */   now: () => (/* reexport safe */ _time_js__WEBPACK_IMPORTED_MODULE_0__.now),
+/* harmony export */   setupDevtoolsPlugin: () => (/* binding */ setupDevtoolsPlugin)
+/* harmony export */ });
+/* harmony import */ var _env_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./env.js */ "./node_modules/@vue/devtools-api/lib/esm/env.js");
+/* harmony import */ var _const_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./const.js */ "./node_modules/@vue/devtools-api/lib/esm/const.js");
+/* harmony import */ var _proxy_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./proxy.js */ "./node_modules/@vue/devtools-api/lib/esm/proxy.js");
+/* harmony import */ var _time_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./time.js */ "./node_modules/@vue/devtools-api/lib/esm/time.js");
+
+
+
+
+
+
+function setupDevtoolsPlugin(pluginDescriptor, setupFn) {
+    const descriptor = pluginDescriptor;
+    const target = (0,_env_js__WEBPACK_IMPORTED_MODULE_1__.getTarget)();
+    const hook = (0,_env_js__WEBPACK_IMPORTED_MODULE_1__.getDevtoolsGlobalHook)();
+    const enableProxy = _env_js__WEBPACK_IMPORTED_MODULE_1__.isProxyAvailable && descriptor.enableEarlyProxy;
+    if (hook && (target.__VUE_DEVTOOLS_PLUGIN_API_AVAILABLE__ || !enableProxy)) {
+        hook.emit(_const_js__WEBPACK_IMPORTED_MODULE_2__.HOOK_SETUP, pluginDescriptor, setupFn);
+    }
+    else {
+        const proxy = enableProxy ? new _proxy_js__WEBPACK_IMPORTED_MODULE_3__.ApiProxy(descriptor, hook) : null;
+        const list = target.__VUE_DEVTOOLS_PLUGINS__ = target.__VUE_DEVTOOLS_PLUGINS__ || [];
+        list.push({
+            pluginDescriptor: descriptor,
+            setupFn,
+            proxy,
+        });
+        if (proxy) {
+            setupFn(proxy.proxiedTarget);
+        }
+    }
+}
+
+
+/***/ }),
+
+/***/ "./node_modules/@vue/devtools-api/lib/esm/proxy.js":
+/*!*********************************************************!*\
+  !*** ./node_modules/@vue/devtools-api/lib/esm/proxy.js ***!
+  \*********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ApiProxy: () => (/* binding */ ApiProxy)
+/* harmony export */ });
+/* harmony import */ var _const_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./const.js */ "./node_modules/@vue/devtools-api/lib/esm/const.js");
+/* harmony import */ var _time_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./time.js */ "./node_modules/@vue/devtools-api/lib/esm/time.js");
+
+
+class ApiProxy {
+    constructor(plugin, hook) {
+        this.target = null;
+        this.targetQueue = [];
+        this.onQueue = [];
+        this.plugin = plugin;
+        this.hook = hook;
+        const defaultSettings = {};
+        if (plugin.settings) {
+            for (const id in plugin.settings) {
+                const item = plugin.settings[id];
+                defaultSettings[id] = item.defaultValue;
+            }
+        }
+        const localSettingsSaveId = `__vue-devtools-plugin-settings__${plugin.id}`;
+        let currentSettings = Object.assign({}, defaultSettings);
+        try {
+            const raw = localStorage.getItem(localSettingsSaveId);
+            const data = JSON.parse(raw);
+            Object.assign(currentSettings, data);
+        }
+        catch (e) {
+            // noop
+        }
+        this.fallbacks = {
+            getSettings() {
+                return currentSettings;
+            },
+            setSettings(value) {
+                try {
+                    localStorage.setItem(localSettingsSaveId, JSON.stringify(value));
+                }
+                catch (e) {
+                    // noop
+                }
+                currentSettings = value;
+            },
+            now() {
+                return (0,_time_js__WEBPACK_IMPORTED_MODULE_0__.now)();
+            },
+        };
+        if (hook) {
+            hook.on(_const_js__WEBPACK_IMPORTED_MODULE_1__.HOOK_PLUGIN_SETTINGS_SET, (pluginId, value) => {
+                if (pluginId === this.plugin.id) {
+                    this.fallbacks.setSettings(value);
+                }
+            });
+        }
+        this.proxiedOn = new Proxy({}, {
+            get: (_target, prop) => {
+                if (this.target) {
+                    return this.target.on[prop];
+                }
+                else {
+                    return (...args) => {
+                        this.onQueue.push({
+                            method: prop,
+                            args,
+                        });
+                    };
+                }
+            },
+        });
+        this.proxiedTarget = new Proxy({}, {
+            get: (_target, prop) => {
+                if (this.target) {
+                    return this.target[prop];
+                }
+                else if (prop === 'on') {
+                    return this.proxiedOn;
+                }
+                else if (Object.keys(this.fallbacks).includes(prop)) {
+                    return (...args) => {
+                        this.targetQueue.push({
+                            method: prop,
+                            args,
+                            resolve: () => { },
+                        });
+                        return this.fallbacks[prop](...args);
+                    };
+                }
+                else {
+                    return (...args) => {
+                        return new Promise((resolve) => {
+                            this.targetQueue.push({
+                                method: prop,
+                                args,
+                                resolve,
+                            });
+                        });
+                    };
+                }
+            },
+        });
+    }
+    async setRealTarget(target) {
+        this.target = target;
+        for (const item of this.onQueue) {
+            this.target.on[item.method](...item.args);
+        }
+        for (const item of this.targetQueue) {
+            item.resolve(await this.target[item.method](...item.args));
+        }
+    }
+}
+
+
+/***/ }),
+
+/***/ "./node_modules/@vue/devtools-api/lib/esm/time.js":
+/*!********************************************************!*\
+  !*** ./node_modules/@vue/devtools-api/lib/esm/time.js ***!
+  \********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isPerformanceSupported: () => (/* binding */ isPerformanceSupported),
+/* harmony export */   now: () => (/* binding */ now)
+/* harmony export */ });
+let supported;
+let perf;
+function isPerformanceSupported() {
+    var _a;
+    if (supported !== undefined) {
+        return supported;
+    }
+    if (typeof window !== 'undefined' && window.performance) {
+        supported = true;
+        perf = window.performance;
+    }
+    else if (typeof globalThis !== 'undefined' && ((_a = globalThis.perf_hooks) === null || _a === void 0 ? void 0 : _a.performance)) {
+        supported = true;
+        perf = globalThis.perf_hooks.performance;
+    }
+    else {
+        supported = false;
+    }
+    return supported;
+}
+function now() {
+    return isPerformanceSupported() ? perf.now() : Date.now();
+}
+
+
+/***/ }),
+
 /***/ "./node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js":
 /*!*********************************************************************!*\
   !*** ./node_modules/@vue/reactivity/dist/reactivity.esm-bundler.js ***!
@@ -23415,6 +23673,39 @@ module.exports = {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/App.vue?vue&type=script&setup=true&lang=js":
+/*!*********************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/App.vue?vue&type=script&setup=true&lang=js ***!
+  \*********************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./components/ui */ "./resources/js/components/ui/index.js");
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  __name: 'App',
+  setup: function setup(__props, _ref) {
+    var __expose = _ref.expose;
+    __expose();
+    var __returned__ = {
+      get BaseToast() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_0__.BaseToast;
+      }
+    };
+    Object.defineProperty(__returned__, '__isScriptSetup', {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/components/ui/BaseBadge.vue?vue&type=script&setup=true&lang=js":
 /*!*****************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/components/ui/BaseBadge.vue?vue&type=script&setup=true&lang=js ***!
@@ -24216,6 +24507,475 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js":
+/*!*********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js ***!
+  \*********************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/mail.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/lock.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/eye.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/eye-off.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/sun.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/moon.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/delete.js");
+/* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/ui */ "./resources/js/components/ui/index.js");
+/* harmony import */ var _composables_useTheme__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../composables/useTheme */ "./resources/js/composables/useTheme.js");
+/* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
+/* harmony import */ var _composables_useToast__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../composables/useToast */ "./resources/js/composables/useToast.js");
+/* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  __name: 'LoginView',
+  setup: function setup(__props, _ref) {
+    var _rememberedAccounts$v;
+    var __expose = _ref.expose;
+    __expose();
+    var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_6__.useRouter)();
+    var route = (0,vue_router__WEBPACK_IMPORTED_MODULE_6__.useRoute)();
+    var _useTheme = (0,_composables_useTheme__WEBPACK_IMPORTED_MODULE_2__.useTheme)(),
+      isDark = _useTheme.isDark,
+      themeLabel = _useTheme.themeLabel,
+      toggleTheme = _useTheme.toggleTheme;
+    var _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_3__.useAuth)(),
+      rememberedAccounts = _useAuth.rememberedAccounts,
+      loginWithEmail = _useAuth.loginWithEmail,
+      loginWithPin = _useAuth.loginWithPin;
+    var toast = (0,_composables_useToast__WEBPACK_IMPORTED_MODULE_4__.useToast)();
+    var authMode = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(route.query.mode === 'pin' ? 'pin' : 'email');
+    var modeOptions = [{
+      value: 'email',
+      label: 'Email Login'
+    }, {
+      value: 'pin',
+      label: 'Quick POS PIN'
+    }];
+    var showSwitchStore = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      return (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.isNativePlatform)();
+    });
+    var tenantHost = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      try {
+        return new URL((0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantBaseUrl)()).host;
+      } catch (_unused) {
+        return window.location.host;
+      }
+    });
+    var storeName = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      var sub = tenantHost.value.split('.')[0] || 'Store';
+      if (sub === 'localhost' || sub === '127') return 'PesaCounter';
+      return sub.charAt(0).toUpperCase() + sub.slice(1);
+    });
+    var passwordInputRef = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
+    var showPassword = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var submitting = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var formError = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var errors = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)({
+      email: '',
+      password: ''
+    });
+    var emailForm = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)({
+      email: ((_rememberedAccounts$v = rememberedAccounts.value[0]) === null || _rememberedAccounts$v === void 0 ? void 0 : _rememberedAccounts$v.email) || '',
+      password: '',
+      rememberCounter: true
+    });
+    var selectedAccount = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(rememberedAccounts.value[0] || null);
+    var pinEmail = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var pinDigits = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    function initials() {
+      var name = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+      return name.split(' ').map(function (part) {
+        return part[0];
+      }).join('').slice(0, 2).toUpperCase() || 'U';
+    }
+    function formatRole() {
+      var role = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'teller';
+      return role.charAt(0).toUpperCase() + role.slice(1);
+    }
+    function selectCounterAccount(account) {
+      selectedAccount.value = account;
+      emailForm.value.email = account.email;
+      authMode.value = 'pin';
+      pinDigits.value = '';
+      formError.value = '';
+    }
+    function clearSelectedAccount() {
+      selectedAccount.value = null;
+      pinDigits.value = '';
+      formError.value = '';
+    }
+    function handleEmailLogin() {
+      return _handleEmailLogin.apply(this, arguments);
+    }
+    function _handleEmailLogin() {
+      _handleEmailLogin = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+        var _res$data, res, _res$data$errors$emai, _res$data$errors$pass, _res$data2, _t2;
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.p = _context2.n) {
+            case 0:
+              errors.value = {
+                email: '',
+                password: ''
+              };
+              formError.value = '';
+              if (emailForm.value.email) {
+                _context2.n = 1;
+                break;
+              }
+              errors.value.email = 'Email address is required.';
+              return _context2.a(2);
+            case 1:
+              if (emailForm.value.password) {
+                _context2.n = 2;
+                break;
+              }
+              errors.value.password = 'Password is required.';
+              return _context2.a(2);
+            case 2:
+              submitting.value = true;
+              _context2.p = 3;
+              _context2.n = 4;
+              return loginWithEmail(emailForm.value);
+            case 4:
+              toast.success('Signed in', 'Welcome back to the counter.');
+              router.replace('/');
+              _context2.n = 6;
+              break;
+            case 5:
+              _context2.p = 5;
+              _t2 = _context2.v;
+              res = _t2.response;
+              if ((res === null || res === void 0 ? void 0 : res.status) === 422 && (_res$data = res.data) !== null && _res$data !== void 0 && _res$data.errors) {
+                errors.value.email = ((_res$data$errors$emai = res.data.errors.email) === null || _res$data$errors$emai === void 0 ? void 0 : _res$data$errors$emai[0]) || '';
+                errors.value.password = ((_res$data$errors$pass = res.data.errors.password) === null || _res$data$errors$pass === void 0 ? void 0 : _res$data$errors$pass[0]) || '';
+              } else {
+                formError.value = (res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.message) || 'Unable to sign in. Please check your credentials.';
+              }
+            case 6:
+              _context2.p = 6;
+              submitting.value = false;
+              return _context2.f(6);
+            case 7:
+              return _context2.a(2);
+          }
+        }, _callee2, null, [[3, 5, 6, 7]]);
+      }));
+      return _handleEmailLogin.apply(this, arguments);
+    }
+    function appendPinDigit(digit) {
+      if (submitting.value || pinDigits.value.length >= 4) return;
+      formError.value = '';
+      pinDigits.value += digit;
+    }
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(pinDigits, /*#__PURE__*/function () {
+      var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(val) {
+        var _selectedAccount$valu, _err$response, _t;
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.p = _context.n) {
+            case 0:
+              if (!(val.length !== 4 || submitting.value)) {
+                _context.n = 1;
+                break;
+              }
+              return _context.a(2);
+            case 1:
+              if (!(!selectedAccount.value && !pinEmail.value)) {
+                _context.n = 2;
+                break;
+              }
+              formError.value = 'Select a staff account or enter your staff email first.';
+              pinDigits.value = '';
+              return _context.a(2);
+            case 2:
+              submitting.value = true;
+              _context.p = 3;
+              _context.n = 4;
+              return loginWithPin({
+                user_id: (_selectedAccount$valu = selectedAccount.value) === null || _selectedAccount$valu === void 0 ? void 0 : _selectedAccount$valu.id,
+                email: selectedAccount.value ? undefined : pinEmail.value,
+                pos_pin: val
+              });
+            case 4:
+              toast.success('Counter unlocked');
+              router.replace('/');
+              _context.n = 6;
+              break;
+            case 5:
+              _context.p = 5;
+              _t = _context.v;
+              formError.value = ((_err$response = _t.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Invalid POS PIN.';
+              pinDigits.value = '';
+            case 6:
+              _context.p = 6;
+              submitting.value = false;
+              return _context.f(6);
+            case 7:
+              return _context.a(2);
+          }
+        }, _callee, null, [[3, 5, 6, 7]]);
+      }));
+      return function (_x) {
+        return _ref2.apply(this, arguments);
+      };
+    }());
+    function handlePinKeydown(event) {
+      var _document$activeEleme;
+      if (authMode.value !== 'pin' || submitting.value) return;
+      if (((_document$activeEleme = document.activeElement) === null || _document$activeEleme === void 0 ? void 0 : _document$activeEleme.tagName) === 'INPUT') return;
+      if (/^\d$/.test(event.key)) {
+        appendPinDigit(event.key);
+      } else if (event.key === 'Backspace') {
+        pinDigits.value = pinDigits.value.slice(0, -1);
+      } else if (event.key === 'Escape') {
+        pinDigits.value = '';
+      }
+    }
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(function () {
+      return window.addEventListener('keydown', handlePinKeydown);
+    });
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.onBeforeUnmount)(function () {
+      return window.removeEventListener('keydown', handlePinKeydown);
+    });
+    var __returned__ = {
+      router: router,
+      route: route,
+      isDark: isDark,
+      themeLabel: themeLabel,
+      toggleTheme: toggleTheme,
+      rememberedAccounts: rememberedAccounts,
+      loginWithEmail: loginWithEmail,
+      loginWithPin: loginWithPin,
+      toast: toast,
+      authMode: authMode,
+      modeOptions: modeOptions,
+      showSwitchStore: showSwitchStore,
+      tenantHost: tenantHost,
+      storeName: storeName,
+      passwordInputRef: passwordInputRef,
+      showPassword: showPassword,
+      submitting: submitting,
+      formError: formError,
+      errors: errors,
+      emailForm: emailForm,
+      selectedAccount: selectedAccount,
+      pinEmail: pinEmail,
+      pinDigits: pinDigits,
+      initials: initials,
+      formatRole: formatRole,
+      selectCounterAccount: selectCounterAccount,
+      clearSelectedAccount: clearSelectedAccount,
+      handleEmailLogin: handleEmailLogin,
+      appendPinDigit: appendPinDigit,
+      handlePinKeydown: handlePinKeydown,
+      ref: vue__WEBPACK_IMPORTED_MODULE_0__.ref,
+      computed: vue__WEBPACK_IMPORTED_MODULE_0__.computed,
+      watch: vue__WEBPACK_IMPORTED_MODULE_0__.watch,
+      onMounted: vue__WEBPACK_IMPORTED_MODULE_0__.onMounted,
+      onBeforeUnmount: vue__WEBPACK_IMPORTED_MODULE_0__.onBeforeUnmount,
+      get useRouter() {
+        return vue_router__WEBPACK_IMPORTED_MODULE_6__.useRouter;
+      },
+      get useRoute() {
+        return vue_router__WEBPACK_IMPORTED_MODULE_6__.useRoute;
+      },
+      get Mail() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__["default"];
+      },
+      get Lock() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__["default"];
+      },
+      get Eye() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__["default"];
+      },
+      get EyeOff() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__["default"];
+      },
+      get Sun() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__["default"];
+      },
+      get Moon() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__["default"];
+      },
+      get Delete() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_13__["default"];
+      },
+      get BaseButton() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseButton;
+      },
+      get BaseInput() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseInput;
+      },
+      get BaseSegmentedControl() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseSegmentedControl;
+      },
+      get useTheme() {
+        return _composables_useTheme__WEBPACK_IMPORTED_MODULE_2__.useTheme;
+      },
+      get useAuth() {
+        return _composables_useAuth__WEBPACK_IMPORTED_MODULE_3__.useAuth;
+      },
+      get useToast() {
+        return _composables_useToast__WEBPACK_IMPORTED_MODULE_4__.useToast;
+      },
+      get getTenantBaseUrl() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantBaseUrl;
+      },
+      get isNativePlatform() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.isNativePlatform;
+      }
+    };
+    Object.defineProperty(__returned__, '__isScriptSetup', {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/PosPlaceholderView.vue?vue&type=script&setup=true&lang=js":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/PosPlaceholderView.vue?vue&type=script&setup=true&lang=js ***!
+  \******************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  __name: 'PosPlaceholderView',
+  setup: function setup(__props, _ref) {
+    var __expose = _ref.expose;
+    __expose();
+    var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_2__.useRouter)();
+    var route = (0,vue_router__WEBPACK_IMPORTED_MODULE_2__.useRoute)();
+    var _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_1__.useAuth)(),
+      user = _useAuth.user,
+      logout = _useAuth.logout,
+      clearSession = _useAuth.clearSession;
+    var activeRoute = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      return String(route.name || 'pos');
+    });
+    var pageTitle = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      var _route$meta;
+      return ((_route$meta = route.meta) === null || _route$meta === void 0 ? void 0 : _route$meta.title) || 'POS Terminal';
+    });
+    function handleNavigate(routeKey) {
+      var map = {
+        pos: '/',
+        transactions: '/transactions',
+        contacts: '/contacts',
+        'admin-team': '/admin/team',
+        'admin-settings': '/admin/settings'
+      };
+      router.push(map[routeKey] || '/');
+    }
+    function handleLock() {
+      clearSession();
+      router.push('/login?mode=pin');
+    }
+    function handleLogout() {
+      return _handleLogout.apply(this, arguments);
+    }
+    function _handleLogout() {
+      _handleLogout = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.n) {
+            case 0:
+              _context.n = 1;
+              return logout();
+            case 1:
+              router.push('/login');
+            case 2:
+              return _context.a(2);
+          }
+        }, _callee);
+      }));
+      return _handleLogout.apply(this, arguments);
+    }
+    var __returned__ = {
+      router: router,
+      route: route,
+      user: user,
+      logout: logout,
+      clearSession: clearSession,
+      activeRoute: activeRoute,
+      pageTitle: pageTitle,
+      handleNavigate: handleNavigate,
+      handleLock: handleLock,
+      handleLogout: handleLogout,
+      computed: vue__WEBPACK_IMPORTED_MODULE_0__.computed,
+      get useRouter() {
+        return vue_router__WEBPACK_IMPORTED_MODULE_2__.useRouter;
+      },
+      get useRoute() {
+        return vue_router__WEBPACK_IMPORTED_MODULE_2__.useRoute;
+      },
+      get useAuth() {
+        return _composables_useAuth__WEBPACK_IMPORTED_MODULE_1__.useAuth;
+      }
+    };
+    Object.defineProperty(__returned__, '__isScriptSetup', {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/App.vue?vue&type=template&id=f348271a":
+/*!**************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/App.vue?vue&type=template&id=f348271a ***!
+  \**************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_router_view = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("router-view");
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_router_view), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseToast"])], 64 /* STABLE_FRAGMENT */);
+}
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/components/ui/BaseBadge.vue?vue&type=template&id=aed4b47c&scoped=true":
 /*!**********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/components/ui/BaseBadge.vue?vue&type=template&id=aed4b47c&scoped=true ***!
@@ -24951,6 +25711,414 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
+var _hoisted_1 = {
+  "class": "login-page"
+};
+var _hoisted_2 = {
+  "class": "login-page__topbar"
+};
+var _hoisted_3 = {
+  "class": "login-grid"
+};
+var _hoisted_4 = {
+  "class": "login-form-col"
+};
+var _hoisted_5 = {
+  "class": "login-form-wrap"
+};
+var _hoisted_6 = {
+  "class": "login-store-header"
+};
+var _hoisted_7 = {
+  "class": "login-store-brand"
+};
+var _hoisted_8 = {
+  "class": "login-store-name"
+};
+var _hoisted_9 = {
+  "class": "login-store-host"
+};
+var _hoisted_10 = ["aria-label"];
+var _hoisted_11 = {
+  "class": "login-options-row"
+};
+var _hoisted_12 = {
+  "class": "login-checkbox"
+};
+var _hoisted_13 = {
+  key: 0,
+  "class": "login-form-error"
+};
+var _hoisted_14 = {
+  "class": "login-form"
+};
+var _hoisted_15 = {
+  key: 0,
+  "class": "login-selected-user"
+};
+var _hoisted_16 = {
+  "class": "login-avatar"
+};
+var _hoisted_17 = {
+  "class": "login-selected-meta"
+};
+var _hoisted_18 = {
+  "class": "login-selected-name"
+};
+var _hoisted_19 = {
+  "class": "login-selected-role"
+};
+var _hoisted_20 = {
+  key: 0
+};
+var _hoisted_21 = {
+  "class": "pin-display",
+  "aria-label": "4-digit POS PIN"
+};
+var _hoisted_22 = {
+  key: 0,
+  "class": "pin-dot"
+};
+var _hoisted_23 = {
+  key: 2,
+  "class": "login-form-error"
+};
+var _hoisted_24 = {
+  "class": "pin-keypad"
+};
+var _hoisted_25 = ["disabled", "onClick"];
+var _hoisted_26 = ["disabled"];
+var _hoisted_27 = ["disabled"];
+var _hoisted_28 = ["disabled"];
+var _hoisted_29 = {
+  key: 2,
+  "class": "login-remembered"
+};
+var _hoisted_30 = {
+  "class": "login-remembered__grid"
+};
+var _hoisted_31 = ["onClick"];
+var _hoisted_32 = {
+  "class": "login-avatar"
+};
+var _hoisted_33 = {
+  "class": "login-account-meta"
+};
+var _hoisted_34 = {
+  "class": "login-account-name"
+};
+var _hoisted_35 = {
+  "class": "login-account-role"
+};
+var _hoisted_36 = {
+  "class": "login-brand-col"
+};
+var _hoisted_37 = {
+  "class": "login-showcase"
+};
+var _hoisted_38 = {
+  "class": "login-showcase__body"
+};
+var _hoisted_39 = {
+  "class": "login-showcase__title"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+    variant: "outline",
+    size: "sm",
+    onClick: $setup.toggleTheme
+  }, {
+    "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [$setup.isDark ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Sun"], {
+        key: 0,
+        size: 14
+      })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Moon"], {
+        key: 1,
+        size: 14
+      }))];
+    }),
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.themeLabel), 1 /* TEXT */)];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["onClick"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Left Column: Auth Form "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_4, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_5, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("header", _hoisted_6, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_7, [_cache[12] || (_cache[12] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+    "class": "login-store-mark",
+    "aria-hidden": "true"
+  }, "▲", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_8, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.storeName), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_9, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.tenantHost), 1 /* TEXT */)])]), $setup.showSwitchStore ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
+    key: 0,
+    type: "button",
+    "class": "login-link-muted",
+    onClick: _cache[0] || (_cache[0] = function ($event) {
+      return _ctx.$router.push('/setup');
+    })
+  }, " Switch Store ")) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), _cache[16] || (_cache[16] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h1", {
+    "class": "login-title"
+  }, "Sign in", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseSegmentedControl"], {
+    modelValue: $setup.authMode,
+    "onUpdate:modelValue": _cache[1] || (_cache[1] = function ($event) {
+      return $setup.authMode = $event;
+    }),
+    options: $setup.modeOptions,
+    block: ""
+  }, null, 8 /* PROPS */, ["modelValue"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Email & Password Login "), $setup.authMode === 'email' ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("form", {
+    key: 0,
+    "class": "login-form",
+    onSubmit: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($setup.handleEmailLogin, ["prevent"])
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+    modelValue: $setup.emailForm.email,
+    "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
+      return $setup.emailForm.email = $event;
+    }),
+    type: "email",
+    label: "Email Address",
+    placeholder: "teller@store.co.ke",
+    autocomplete: "email",
+    error: $setup.errors.email,
+    autofocus: "",
+    onEnter: _cache[3] || (_cache[3] = function ($event) {
+      var _$setup$passwordInput;
+      return (_$setup$passwordInput = $setup.passwordInputRef) === null || _$setup$passwordInput === void 0 ? void 0 : _$setup$passwordInput.focus();
+    })
+  }, {
+    "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Mail"], {
+        size: 16
+      })];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["modelValue", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+    ref: "passwordInputRef",
+    modelValue: $setup.emailForm.password,
+    "onUpdate:modelValue": _cache[5] || (_cache[5] = function ($event) {
+      return $setup.emailForm.password = $event;
+    }),
+    type: $setup.showPassword ? 'text' : 'password',
+    label: "Password",
+    placeholder: "••••••••••••",
+    autocomplete: "current-password",
+    error: $setup.errors.password
+  }, {
+    "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Lock"], {
+        size: 16
+      })];
+    }),
+    suffix: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        type: "button",
+        "class": "login-eye-btn",
+        "aria-label": $setup.showPassword ? 'Hide password' : 'Show password',
+        onClick: _cache[4] || (_cache[4] = function ($event) {
+          return $setup.showPassword = !$setup.showPassword;
+        })
+      }, [$setup.showPassword ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["EyeOff"], {
+        key: 0,
+        size: 16
+      })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Eye"], {
+        key: 1,
+        size: 16
+      }))], 8 /* PROPS */, _hoisted_10)];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["modelValue", "type", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_11, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", _hoisted_12, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+    "onUpdate:modelValue": _cache[6] || (_cache[6] = function ($event) {
+      return $setup.emailForm.rememberCounter = $event;
+    }),
+    type: "checkbox"
+  }, null, 512 /* NEED_PATCH */), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelCheckbox, $setup.emailForm.rememberCounter]]), _cache[13] || (_cache[13] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", null, "Remember this counter", -1 /* CACHED */))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    type: "button",
+    "class": "login-link-emerald",
+    onClick: _cache[7] || (_cache[7] = function ($event) {
+      return $setup.authMode = 'pin';
+    })
+  }, " Use 4-digit PIN ")]), $setup.formError ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_13, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formError), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+    type: "submit",
+    variant: "secondary",
+    size: "lg",
+    block: "",
+    loading: $setup.submitting
+  }, {
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return _toConsumableArray(_cache[14] || (_cache[14] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Sign in ", -1 /* CACHED */)]));
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["loading"])], 32 /* NEED_HYDRATION */)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+    key: 1
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Quick POS PIN Login "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_14, [$setup.selectedAccount ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_15, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.initials($setup.selectedAccount.name)), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_17, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_18, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.selectedAccount.name), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_19, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)((0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formatRole($setup.selectedAccount.role)) + " ", 1 /* TEXT */), $setup.selectedAccount.branch ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_20, " · " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.selectedAccount.branch), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    type: "button",
+    "class": "login-link-muted",
+    onClick: $setup.clearSelectedAccount
+  }, " Change ")])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["BaseInput"], {
+    key: 1,
+    modelValue: $setup.pinEmail,
+    "onUpdate:modelValue": _cache[8] || (_cache[8] = function ($event) {
+      return $setup.pinEmail = $event;
+    }),
+    type: "email",
+    label: "Staff Email",
+    placeholder: "teller@store.co.ke",
+    autocomplete: "email"
+  }, {
+    "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Mail"], {
+        size: 16
+      })];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["modelValue"])), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_21, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(4, function (slot) {
+    return (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+      key: slot,
+      "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(['pin-dot-box', {
+        'pin-dot-box--filled': $setup.pinDigits.length >= slot
+      }])
+    }, [$setup.pinDigits.length >= slot ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_22)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 2 /* CLASS */);
+  }), 64 /* STABLE_FRAGMENT */))]), $setup.formError ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_23, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formError), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_24, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(['1', '2', '3', '4', '5', '6', '7', '8', '9'], function (digit) {
+    return (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      key: digit,
+      type: "button",
+      "class": "pin-key tabular-nums",
+      disabled: $setup.submitting,
+      onClick: function onClick($event) {
+        return $setup.appendPinDigit(digit);
+      }
+    }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(digit), 9 /* TEXT, PROPS */, _hoisted_25);
+  }), 64 /* STABLE_FRAGMENT */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    type: "button",
+    "class": "pin-key pin-key--muted",
+    disabled: $setup.submitting,
+    onClick: _cache[9] || (_cache[9] = function ($event) {
+      return $setup.pinDigits = '';
+    })
+  }, " Clear ", 8 /* PROPS */, _hoisted_26), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    type: "button",
+    "class": "pin-key tabular-nums",
+    disabled: $setup.submitting,
+    onClick: _cache[10] || (_cache[10] = function ($event) {
+      return $setup.appendPinDigit('0');
+    })
+  }, " 0 ", 8 /* PROPS */, _hoisted_27), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    type: "button",
+    "class": "pin-key pin-key--muted",
+    disabled: $setup.submitting,
+    "aria-label": "Backspace",
+    onClick: _cache[11] || (_cache[11] = function ($event) {
+      return $setup.pinDigits = $setup.pinDigits.slice(0, -1);
+    })
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Delete"], {
+    size: 18
+  })], 8 /* PROPS */, _hoisted_28)])])], 2112 /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Remembered Counter Accounts "), $setup.rememberedAccounts.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_29, [_cache[15] || (_cache[15] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+    "class": "login-remembered__title"
+  }, "Quick Counter Accounts", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_30, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.rememberedAccounts, function (account) {
+    var _$setup$selectedAccou;
+    return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
+      key: account.id,
+      type: "button",
+      "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(['login-account-card', {
+        'login-account-card--active': ((_$setup$selectedAccou = $setup.selectedAccount) === null || _$setup$selectedAccou === void 0 ? void 0 : _$setup$selectedAccou.id) === account.id && $setup.authMode === 'pin'
+      }]),
+      onClick: function onClick($event) {
+        return $setup.selectCounterAccount(account);
+      }
+    }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_32, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.initials(account.name)), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_33, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_34, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(account.name), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_35, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formatRole(account.role)), 1 /* TEXT */)])], 10 /* CLASS, PROPS */, _hoisted_31);
+  }), 128 /* KEYED_FRAGMENT */))])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Right Column: Showcase Panel "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_37, [_cache[19] || (_cache[19] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+    "class": "login-showcase__mark",
+    "aria-hidden": "true"
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+    "class": "login-showcase__triangle"
+  }, "▲")], -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_38, [_cache[17] || (_cache[17] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+    "class": "login-showcase__eyebrow"
+  }, "PesaCounter POS", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h2", _hoisted_39, "Welcome to " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.storeName) + " Counter", 1 /* TEXT */), _cache[18] || (_cache[18] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createStaticVNode)("<p class=\"login-showcase__desc\" data-v-29e9cc9f> Accept M-Pesa STK Push payments in under three taps, monitor branch confirmations in real time, and reconcile daily till totals cleanly. </p><p class=\"login-showcase__meta\" data-v-29e9cc9f>Real-time Daraja confirmation · Branch-scoped feeds</p><div class=\"login-showcase__card\" data-v-29e9cc9f><p class=\"login-showcase__card-title\" data-v-29e9cc9f>Fast shift handovers across every till</p><p class=\"login-showcase__card-desc\" data-v-29e9cc9f> Switch between tellers, branch managers, and admins seamlessly with 4-digit PIN unlock. </p></div>", 3))])])])])]);
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/PosPlaceholderView.vue?vue&type=template&id=256f5b23":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/PosPlaceholderView.vue?vue&type=template&id=256f5b23 ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
+var _hoisted_1 = {
+  style: {
+    "margin": "0",
+    "color": "var(--text-secondary)"
+  }
+};
+var _hoisted_2 = {
+  key: 0
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_BaseButton = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("BaseButton");
+  var _component_BaseCard = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("BaseCard");
+  var _component_AppShell = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("AppShell");
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_AppShell, {
+    "page-title": $setup.pageTitle,
+    "active-route": $setup.activeRoute,
+    user: $setup.user,
+    onNavigate: $setup.handleNavigate,
+    onLock: $setup.handleLock
+  }, {
+    "top-actions": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_BaseButton, {
+        variant: "outline",
+        size: "sm",
+        onClick: $setup.handleLogout
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return _toConsumableArray(_cache[0] || (_cache[0] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Sign Out ", -1 /* CACHED */)]));
+        }),
+        _: 1 /* STABLE */
+      })];
+    }),
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      var _$setup$user;
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_BaseCard, {
+        title: "Welcome, ".concat(((_$setup$user = $setup.user) === null || _$setup$user === void 0 ? void 0 : _$setup$user.name) || 'Teller'),
+        subtitle: "Authentication is active. POS Terminal and management views will be mounted here."
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          var _$setup$user2, _$setup$user3;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_1, [_cache[2] || (_cache[2] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Signed in as ", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(((_$setup$user2 = $setup.user) === null || _$setup$user2 === void 0 || (_$setup$user2 = _$setup$user2.role) === null || _$setup$user2 === void 0 ? void 0 : _$setup$user2.name) || 'teller'), 1 /* TEXT */), (_$setup$user3 = $setup.user) !== null && _$setup$user3 !== void 0 && (_$setup$user3 = _$setup$user3.branch) !== null && _$setup$user3 !== void 0 && _$setup$user3.name ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_2, [_cache[1] || (_cache[1] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" at ", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.user.branch.name), 1 /* TEXT */)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _cache[3] || (_cache[3] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(". ", -1 /* CACHED */))])];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["title"])];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["page-title", "active-route", "user"]);
+}
+
+/***/ }),
+
 /***/ "./resources/js/app.js":
 /*!*****************************!*\
   !*** ./resources/js/app.js ***!
@@ -24962,8 +26130,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _bootstrap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 /* harmony import */ var _bootstrap__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_bootstrap__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
-/* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/ui */ "./resources/js/components/ui/index.js");
-/* harmony import */ var _layouts_AppShell_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./layouts/AppShell.vue */ "./resources/js/layouts/AppShell.vue");
+/* harmony import */ var _App_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./App.vue */ "./resources/js/App.vue");
+/* harmony import */ var _router__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./router */ "./resources/js/router/index.js");
+/* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/ui */ "./resources/js/components/ui/index.js");
+/* harmony import */ var _layouts_AppShell_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./layouts/AppShell.vue */ "./resources/js/layouts/AppShell.vue");
 function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -24973,14 +26143,17 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
 
 
 
-var app = (0,vue__WEBPACK_IMPORTED_MODULE_1__.createApp)({});
-Object.entries(_components_ui__WEBPACK_IMPORTED_MODULE_2__).forEach(function (_ref) {
+
+
+var app = (0,vue__WEBPACK_IMPORTED_MODULE_1__.createApp)(_App_vue__WEBPACK_IMPORTED_MODULE_2__["default"]);
+Object.entries(_components_ui__WEBPACK_IMPORTED_MODULE_4__).forEach(function (_ref) {
   var _ref2 = _slicedToArray(_ref, 2),
     name = _ref2[0],
     component = _ref2[1];
   app.component(name, component);
 });
-app.component('AppShell', _layouts_AppShell_vue__WEBPACK_IMPORTED_MODULE_3__["default"]);
+app.component('AppShell', _layouts_AppShell_vue__WEBPACK_IMPORTED_MODULE_5__["default"]);
+app.use(_router__WEBPACK_IMPORTED_MODULE_3__["default"]);
 if (document.getElementById('app')) {
   app.mount('#app');
 }
@@ -25066,6 +26239,211 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/composables/useAuth.js":
+/*!*********************************************!*\
+  !*** ./resources/js/composables/useAuth.js ***!
+  \*********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useAuth: () => (/* binding */ useAuth)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
+
+var USER_KEY = 'pesacounter_user';
+var REMEMBERED_KEY = 'pesacounter_remembered_accounts';
+function readJson(key, fallback) {
+  try {
+    var raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_unused) {
+    return fallback;
+  }
+}
+var token = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(localStorage.getItem(_services_api__WEBPACK_IMPORTED_MODULE_1__.TOKEN_KEY) || '');
+var user = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(readJson(USER_KEY, null));
+var rememberedAccounts = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(readJson(REMEMBERED_KEY, []));
+function useAuth() {
+  var isAuthenticated = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+    return Boolean(token.value);
+  });
+  var isAdmin = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+    var _user$value;
+    return ((_user$value = user.value) === null || _user$value === void 0 || (_user$value = _user$value.role) === null || _user$value === void 0 ? void 0 : _user$value.name) === 'admin';
+  });
+  function setSession(newToken, newUser) {
+    token.value = newToken;
+    user.value = newUser;
+    localStorage.setItem(_services_api__WEBPACK_IMPORTED_MODULE_1__.TOKEN_KEY, newToken);
+    localStorage.setItem(USER_KEY, JSON.stringify(newUser));
+  }
+  function clearSession() {
+    token.value = '';
+    user.value = null;
+    localStorage.removeItem(_services_api__WEBPACK_IMPORTED_MODULE_1__.TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+  }
+  function rememberAccount(account) {
+    var _account$role, _account$branch;
+    if (!(account !== null && account !== void 0 && account.id)) return;
+    var entry = {
+      id: account.id,
+      name: account.name,
+      email: account.email,
+      role: ((_account$role = account.role) === null || _account$role === void 0 ? void 0 : _account$role.name) || 'teller',
+      branch: ((_account$branch = account.branch) === null || _account$branch === void 0 ? void 0 : _account$branch.name) || ''
+    };
+    var filtered = rememberedAccounts.value.filter(function (item) {
+      return item.id !== entry.id;
+    });
+    var updated = [entry].concat(_toConsumableArray(filtered)).slice(0, 6);
+    rememberedAccounts.value = updated;
+    localStorage.setItem(REMEMBERED_KEY, JSON.stringify(updated));
+  }
+  function loginWithEmail(_x) {
+    return _loginWithEmail.apply(this, arguments);
+  }
+  function _loginWithEmail() {
+    _loginWithEmail = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(_ref) {
+      var email, password, _ref$rememberCounter, rememberCounter, _yield$api$post, data;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.n) {
+          case 0:
+            email = _ref.email, password = _ref.password, _ref$rememberCounter = _ref.rememberCounter, rememberCounter = _ref$rememberCounter === void 0 ? false : _ref$rememberCounter;
+            _context.n = 1;
+            return _services_api__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/v1/auth/login', {
+              email: email,
+              password: password,
+              device_name: 'pos-web'
+            });
+          case 1:
+            _yield$api$post = _context.v;
+            data = _yield$api$post.data;
+            setSession(data.token, data.user);
+            if (rememberCounter) {
+              rememberAccount(data.user);
+            }
+            return _context.a(2, data.user);
+        }
+      }, _callee);
+    }));
+    return _loginWithEmail.apply(this, arguments);
+  }
+  function loginWithPin(_x2) {
+    return _loginWithPin.apply(this, arguments);
+  }
+  function _loginWithPin() {
+    _loginWithPin = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(_ref2) {
+      var user_id, email, pos_pin, payload, _yield$api$post2, data;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.n) {
+          case 0:
+            user_id = _ref2.user_id, email = _ref2.email, pos_pin = _ref2.pos_pin;
+            payload = {
+              pos_pin: pos_pin,
+              device_name: 'pos-pin-web'
+            };
+            if (user_id) {
+              payload.user_id = user_id;
+            } else {
+              payload.email = email;
+            }
+            _context2.n = 1;
+            return _services_api__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/v1/auth/pin-login', payload);
+          case 1:
+            _yield$api$post2 = _context2.v;
+            data = _yield$api$post2.data;
+            setSession(data.token, data.user);
+            rememberAccount(data.user);
+            return _context2.a(2, data.user);
+        }
+      }, _callee2);
+    }));
+    return _loginWithPin.apply(this, arguments);
+  }
+  function fetchUser() {
+    return _fetchUser.apply(this, arguments);
+  }
+  function _fetchUser() {
+    _fetchUser = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+      var _yield$api$get, data;
+      return _regenerator().w(function (_context3) {
+        while (1) switch (_context3.n) {
+          case 0:
+            if (token.value) {
+              _context3.n = 1;
+              break;
+            }
+            return _context3.a(2, null);
+          case 1:
+            _context3.n = 2;
+            return _services_api__WEBPACK_IMPORTED_MODULE_1__["default"].get('/api/v1/user');
+          case 2:
+            _yield$api$get = _context3.v;
+            data = _yield$api$get.data;
+            user.value = data;
+            localStorage.setItem(USER_KEY, JSON.stringify(data));
+            return _context3.a(2, data);
+        }
+      }, _callee3);
+    }));
+    return _fetchUser.apply(this, arguments);
+  }
+  function logout() {
+    return _logout.apply(this, arguments);
+  }
+  function _logout() {
+    _logout = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+      return _regenerator().w(function (_context4) {
+        while (1) switch (_context4.p = _context4.n) {
+          case 0:
+            _context4.p = 0;
+            if (!token.value) {
+              _context4.n = 1;
+              break;
+            }
+            _context4.n = 1;
+            return _services_api__WEBPACK_IMPORTED_MODULE_1__["default"].post('/api/v1/auth/logout');
+          case 1:
+            _context4.p = 1;
+            clearSession();
+            return _context4.f(1);
+          case 2:
+            return _context4.a(2);
+        }
+      }, _callee4, null, [[0,, 1, 2]]);
+    }));
+    return _logout.apply(this, arguments);
+  }
+  return {
+    token: token,
+    user: user,
+    rememberedAccounts: rememberedAccounts,
+    isAuthenticated: isAuthenticated,
+    isAdmin: isAdmin,
+    loginWithEmail: loginWithEmail,
+    loginWithPin: loginWithPin,
+    fetchUser: fetchUser,
+    logout: logout,
+    clearSession: clearSession
+  };
+}
+
+/***/ }),
+
 /***/ "./resources/js/composables/useTheme.js":
 /*!**********************************************!*\
   !*** ./resources/js/composables/useTheme.js ***!
@@ -25092,7 +26470,7 @@ function useTheme() {
     return theme.value === 'dark';
   });
   var themeLabel = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
-    return isDark.value ? 'Alabaster' : 'Obsidian';
+    return isDark.value ? 'Light Mode' : 'Dark Mode';
   });
   function setTheme(value) {
     theme.value = value === 'light' ? 'light' : 'dark';
@@ -25195,6 +26573,206 @@ function useToast() {
     }
   };
 }
+
+/***/ }),
+
+/***/ "./resources/js/router/index.js":
+/*!**************************************!*\
+  !*** ./resources/js/router/index.js ***!
+  \**************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
+/* harmony import */ var _views_LoginView_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../views/LoginView.vue */ "./resources/js/views/LoginView.vue");
+/* harmony import */ var _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../views/PosPlaceholderView.vue */ "./resources/js/views/PosPlaceholderView.vue");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+
+var routes = [{
+  path: '/login',
+  name: 'login',
+  component: _views_LoginView_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+  meta: {
+    guestOnly: true,
+    title: 'Sign In'
+  }
+}, {
+  path: '/',
+  name: 'pos',
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  meta: {
+    requiresAuth: true,
+    title: 'POS Terminal'
+  }
+}, {
+  path: '/transactions',
+  name: 'transactions',
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  meta: {
+    requiresAuth: true,
+    title: 'Transactions Ledger'
+  }
+}, {
+  path: '/contacts',
+  name: 'contacts',
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  meta: {
+    requiresAuth: true,
+    title: 'Contacts Directory'
+  }
+}, {
+  path: '/admin/team',
+  name: 'admin-team',
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  meta: {
+    requiresAuth: true,
+    requiresAdmin: true,
+    title: 'Branches & Team'
+  }
+}, {
+  path: '/admin/settings',
+  name: 'admin-settings',
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  meta: {
+    requiresAuth: true,
+    requiresAdmin: true,
+    title: 'Daraja M-Pesa Settings'
+  }
+}, {
+  path: '/:pathMatch(.*)*',
+  redirect: '/'
+}];
+var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_3__.createRouter)({
+  history: (0,vue_router__WEBPACK_IMPORTED_MODULE_3__.createWebHistory)(),
+  routes: routes
+});
+router.beforeEach(/*#__PURE__*/function () {
+  var _ref = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(to) {
+    var _useAuth, isAuthenticated, isAdmin, user, fetchUser, clearSession, _t;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.p = _context.n) {
+        case 0:
+          _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_0__.useAuth)(), isAuthenticated = _useAuth.isAuthenticated, isAdmin = _useAuth.isAdmin, user = _useAuth.user, fetchUser = _useAuth.fetchUser, clearSession = _useAuth.clearSession;
+          if (!(isAuthenticated.value && !user.value)) {
+            _context.n = 4;
+            break;
+          }
+          _context.p = 1;
+          _context.n = 2;
+          return fetchUser();
+        case 2:
+          _context.n = 4;
+          break;
+        case 3:
+          _context.p = 3;
+          _t = _context.v;
+          clearSession();
+          return _context.a(2, '/login');
+        case 4:
+          if (!(to.meta.requiresAuth && !isAuthenticated.value)) {
+            _context.n = 5;
+            break;
+          }
+          return _context.a(2, '/login');
+        case 5:
+          if (!(to.meta.guestOnly && isAuthenticated.value)) {
+            _context.n = 6;
+            break;
+          }
+          return _context.a(2, '/');
+        case 6:
+          if (!(to.meta.requiresAdmin && !isAdmin.value)) {
+            _context.n = 7;
+            break;
+          }
+          return _context.a(2, '/');
+        case 7:
+          return _context.a(2, true);
+      }
+    }, _callee, null, [[1, 3]]);
+  }));
+  return function (_x) {
+    return _ref.apply(this, arguments);
+  };
+}());
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (router);
+
+/***/ }),
+
+/***/ "./resources/js/services/api.js":
+/*!**************************************!*\
+  !*** ./resources/js/services/api.js ***!
+  \**************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   TENANT_URL_KEY: () => (/* binding */ TENANT_URL_KEY),
+/* harmony export */   TOKEN_KEY: () => (/* binding */ TOKEN_KEY),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   getTenantBaseUrl: () => (/* binding */ getTenantBaseUrl),
+/* harmony export */   isNativePlatform: () => (/* binding */ isNativePlatform)
+/* harmony export */ });
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
+
+var TOKEN_KEY = 'pesacounter_token';
+var TENANT_URL_KEY = 'pesacounter_tenant_url';
+function getTenantBaseUrl() {
+  var saved = localStorage.getItem(TENANT_URL_KEY);
+  if (saved) {
+    return saved.replace(/\/+$/, '');
+  }
+  return window.location.origin;
+}
+function isNativePlatform() {
+  var _window$Capacitor, _window$Capacitor$isN;
+  return typeof window !== 'undefined' && (window.location.protocol === 'capacitor:' || Boolean((_window$Capacitor = window.Capacitor) === null || _window$Capacitor === void 0 || (_window$Capacitor$isN = _window$Capacitor.isNativePlatform) === null || _window$Capacitor$isN === void 0 ? void 0 : _window$Capacitor$isN.call(_window$Capacitor)));
+}
+var api = axios__WEBPACK_IMPORTED_MODULE_0___default().create({
+  baseURL: getTenantBaseUrl(),
+  headers: {
+    Accept: 'application/json',
+    'X-Requested-With': 'XMLHttpRequest'
+  }
+});
+api.interceptors.request.use(function (config) {
+  config.baseURL = getTenantBaseUrl();
+  var token = localStorage.getItem(TOKEN_KEY);
+  if (token) {
+    config.headers.Authorization = "Bearer ".concat(token);
+  }
+  return config;
+});
+api.interceptors.response.use(function (response) {
+  return response;
+}, function (error) {
+  var _error$response, _error$config;
+  var status = (_error$response = error.response) === null || _error$response === void 0 ? void 0 : _error$response.status;
+  var url = ((_error$config = error.config) === null || _error$config === void 0 ? void 0 : _error$config.url) || '';
+  var isAuthAttempt = url.includes('/auth/login') || url.includes('/auth/pin-login');
+  if (status === 401 && !isAuthAttempt) {
+    localStorage.removeItem(TOKEN_KEY);
+    if (window.location.pathname !== '/login') {
+      window.location.assign('/login');
+    }
+  }
+  return Promise.reject(error);
+});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (api);
+
 
 /***/ }),
 
@@ -25456,6 +27034,30 @@ __webpack_require__.r(__webpack_exports__);
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, "\n.app-shell[data-v-554a111a] {\n    display: flex;\n    min-height: 100vh;\n    background-color: var(--bg-canvas);\n    color: var(--text-primary);\n}\n.app-shell__backdrop[data-v-554a111a] {\n    display: none;\n    position: fixed;\n    inset: 0;\n    z-index: 35;\n    background-color: var(--overlay-backdrop);\n}\n.app-sidebar[data-v-554a111a] {\n    width: 240px;\n    flex-shrink: 0;\n    display: flex;\n    flex-direction: column;\n    background-color: var(--bg-surface);\n    border-right: 1px solid var(--border-subtle);\n}\n.app-sidebar__brand[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    height: 60px;\n    padding: 0 20px;\n    border-bottom: 1px solid var(--border-subtle);\n}\n.app-sidebar__logo[data-v-554a111a] {\n    color: var(--cta-primary);\n    font-size: 18px;\n    line-height: 1;\n}\n.app-sidebar__brand-name[data-v-554a111a] {\n    font-size: 16px;\n    font-weight: 700;\n    letter-spacing: -0.01em;\n}\n.app-sidebar__nav[data-v-554a111a] {\n    flex: 1;\n    padding: 16px 12px;\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n}\n.app-sidebar__divider[data-v-554a111a] {\n    height: 1px;\n    background-color: var(--border-subtle);\n    margin: 12px 8px;\n}\n.app-sidebar__section[data-v-554a111a] {\n    margin: 0 0 6px;\n    padding: 0 10px;\n    font-size: 11px;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.04em;\n    color: var(--text-secondary);\n}\n.app-nav-item[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    width: 100%;\n    padding: 10px 12px;\n    border-radius: 8px;\n    border: 1px solid transparent;\n    background: transparent;\n    color: var(--text-secondary);\n    font-family: inherit;\n    font-size: 14px;\n    font-weight: 500;\n    text-align: left;\n    cursor: pointer;\n    transition: background-color 0.15s ease, color 0.15s ease;\n}\n.app-nav-item[data-v-554a111a]:hover:not(.app-nav-item--active) {\n    background-color: var(--bg-elevated);\n    color: var(--text-primary);\n}\n.app-nav-item--active[data-v-554a111a] {\n    background-color: var(--nav-active-bg);\n    color: var(--nav-active-fg);\n    border-color: var(--nav-active-border);\n    font-weight: 600;\n}\n.app-sidebar__footer[data-v-554a111a] {\n    padding: 12px;\n    border-top: 1px solid var(--border-subtle);\n}\n.app-user-card[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 8px;\n    border-radius: 10px;\n    background-color: var(--bg-elevated);\n}\n.app-user-card__avatar[data-v-554a111a] {\n    width: 34px;\n    height: 34px;\n    border-radius: 50%;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background-color: var(--bg-surface);\n    border: 1px solid var(--border-subtle);\n    font-size: 12px;\n    font-weight: 700;\n    flex-shrink: 0;\n}\n.app-user-card__meta[data-v-554a111a] {\n    flex: 1;\n    min-width: 0;\n}\n.app-user-card__name[data-v-554a111a] {\n    margin: 0;\n    font-size: 13px;\n    font-weight: 600;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.app-user-card__role[data-v-554a111a] {\n    margin: 0;\n    font-size: 11px;\n    color: var(--text-secondary);\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.app-user-card__lock[data-v-554a111a] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 30px;\n    height: 30px;\n    border-radius: 8px;\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    cursor: pointer;\n}\n.app-user-card__lock[data-v-554a111a]:hover {\n    background-color: var(--bg-surface);\n    color: var(--text-primary);\n}\n.app-main[data-v-554a111a] {\n    flex: 1;\n    min-width: 0;\n    display: flex;\n    flex-direction: column;\n}\n.app-topbar[data-v-554a111a] {\n    height: 60px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 16px;\n    padding: 0 24px;\n    background-color: var(--bg-surface);\n    border-bottom: 1px solid var(--border-subtle);\n}\n.app-topbar__left[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n}\n.app-topbar__menu-btn[data-v-554a111a] {\n    display: none;\n    align-items: center;\n    justify-content: center;\n    width: 36px;\n    height: 36px;\n    border-radius: 8px;\n    border: 1px solid var(--border-subtle);\n    background: transparent;\n    color: var(--text-primary);\n    cursor: pointer;\n}\n.app-breadcrumb[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 14px;\n}\n.app-breadcrumb__branch[data-v-554a111a] {\n    color: var(--text-secondary);\n}\n.app-breadcrumb__sep[data-v-554a111a] {\n    color: var(--border-subtle);\n}\n.app-breadcrumb__page[data-v-554a111a] {\n    font-weight: 600;\n    color: var(--text-primary);\n}\n.app-topbar__actions[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n.app-content[data-v-554a111a] {\n    flex: 1;\n    padding: 24px;\n    max-width: 1320px;\n    width: 100%;\n    margin: 0 auto;\n}\n@media (max-width: 900px) {\n.app-shell__backdrop[data-v-554a111a] {\n        display: block;\n}\n.app-sidebar[data-v-554a111a] {\n        position: fixed;\n        top: 0;\n        bottom: 0;\n        left: 0;\n        z-index: 40;\n        transform: translateX(-100%);\n        transition: transform 0.2s ease;\n}\n.app-sidebar--open[data-v-554a111a] {\n        transform: translateX(0);\n}\n.app-topbar[data-v-554a111a] {\n        padding: 0 16px;\n}\n.app-topbar__menu-btn[data-v-554a111a] {\n        display: inline-flex;\n}\n.app-content[data-v-554a111a] {\n        padding: 16px;\n}\n}\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.login-page[data-v-29e9cc9f] {\n    min-height: 100vh;\n    background-color: var(--bg-canvas);\n    color: var(--text-primary);\n    display: flex;\n    flex-direction: column;\n    padding: 20px 24px;\n}\n.login-page__topbar[data-v-29e9cc9f] {\n    display: flex;\n    justify-content: flex-end;\n    margin-bottom: 12px;\n}\n.login-grid[data-v-29e9cc9f] {\n    flex: 1;\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 32px;\n    max-width: 1120px;\n    width: 100%;\n    margin: 0 auto;\n    align-items: center;\n}\n.login-form-col[data-v-29e9cc9f] {\n    display: flex;\n    justify-content: center;\n}\n.login-form-wrap[data-v-29e9cc9f] {\n    width: 100%;\n    max-width: 420px;\n    display: flex;\n    flex-direction: column;\n    gap: 20px;\n}\n.login-store-header[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n}\n.login-store-brand[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n.login-store-mark[data-v-29e9cc9f] {\n    font-size: 20px;\n    color: var(--cta-primary);\n}\n.login-store-name[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 15px;\n    font-weight: 700;\n}\n.login-store-host[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 12px;\n    color: var(--text-secondary);\n}\n.login-title[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 28px;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n}\n.login-form[data-v-29e9cc9f] {\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n}\n.login-eye-btn[data-v-29e9cc9f] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    cursor: pointer;\n    padding: 4px;\n}\n.login-options-row[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    font-size: 13px;\n}\n.login-checkbox[data-v-29e9cc9f] {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    color: var(--text-secondary);\n    cursor: pointer;\n}\n.login-checkbox input[data-v-29e9cc9f] {\n    accent-color: var(--cta-primary);\n    width: 15px;\n    height: 15px;\n}\n.login-link-emerald[data-v-29e9cc9f] {\n    border: none;\n    background: transparent;\n    color: var(--cta-primary);\n    font-family: inherit;\n    font-size: 13px;\n    font-weight: 600;\n    cursor: pointer;\n    padding: 0;\n}\n.login-link-muted[data-v-29e9cc9f] {\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    font-family: inherit;\n    font-size: 12px;\n    font-weight: 500;\n    cursor: pointer;\n    padding: 0;\n}\n.login-link-muted[data-v-29e9cc9f]:hover {\n    color: var(--text-primary);\n}\n.login-form-error[data-v-29e9cc9f] {\n    margin: 0;\n    padding: 10px 12px;\n    border-radius: 8px;\n    font-size: 13px;\n    background-color: var(--status-failed-bg);\n    color: var(--status-failed-fg);\n}\n.login-selected-user[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n    padding: 10px 12px;\n    background-color: var(--bg-surface);\n    border: 1px solid var(--border-subtle);\n    border-radius: 10px;\n}\n.login-selected-meta[data-v-29e9cc9f] {\n    flex: 1;\n    min-width: 0;\n}\n.login-selected-name[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 14px;\n    font-weight: 600;\n}\n.login-selected-role[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 12px;\n    color: var(--text-secondary);\n}\n.pin-display[data-v-29e9cc9f] {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 12px;\n}\n.pin-dot-box[data-v-29e9cc9f] {\n    height: 52px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background-color: var(--bg-surface);\n    border: 1px solid var(--border-subtle);\n    border-radius: 10px;\n}\n.pin-dot-box--filled[data-v-29e9cc9f] {\n    border-color: var(--cta-primary);\n}\n.pin-dot[data-v-29e9cc9f] {\n    width: 12px;\n    height: 12px;\n    border-radius: 50%;\n    background-color: var(--text-primary);\n}\n.pin-keypad[data-v-29e9cc9f] {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 10px;\n}\n.pin-key[data-v-29e9cc9f] {\n    height: 50px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 10px;\n    border: 1px solid var(--border-subtle);\n    background-color: var(--bg-surface);\n    color: var(--text-primary);\n    font-family: inherit;\n    font-size: 18px;\n    font-weight: 600;\n    cursor: pointer;\n    transition: background-color 0.12s ease;\n}\n.pin-key[data-v-29e9cc9f]:hover:not(:disabled) {\n    background-color: var(--bg-elevated);\n}\n.pin-key--muted[data-v-29e9cc9f] {\n    font-size: 13px;\n    color: var(--text-secondary);\n}\n.login-remembered[data-v-29e9cc9f] {\n    padding-top: 14px;\n    border-top: 1px solid var(--border-subtle);\n}\n.login-remembered__title[data-v-29e9cc9f] {\n    margin: 0 0 10px;\n    font-size: 12px;\n    font-weight: 500;\n    color: var(--text-secondary);\n}\n.login-remembered__grid[data-v-29e9cc9f] {\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    gap: 10px;\n}\n.login-account-card[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 10px;\n    background-color: var(--bg-surface);\n    border: 1px solid var(--border-subtle);\n    border-radius: 10px;\n    text-align: left;\n    color: var(--text-primary);\n    font-family: inherit;\n    cursor: pointer;\n}\n.login-account-card[data-v-29e9cc9f]:hover {\n    background-color: var(--bg-elevated);\n}\n.login-account-card--active[data-v-29e9cc9f] {\n    border-color: var(--cta-primary);\n}\n.login-avatar[data-v-29e9cc9f] {\n    width: 34px;\n    height: 34px;\n    border-radius: 50%;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background-color: var(--bg-elevated);\n    border: 1px solid var(--border-subtle);\n    font-size: 12px;\n    font-weight: 700;\n    flex-shrink: 0;\n}\n.login-account-meta[data-v-29e9cc9f] {\n    display: flex;\n    flex-direction: column;\n    min-width: 0;\n}\n.login-account-name[data-v-29e9cc9f] {\n    font-size: 13px;\n    font-weight: 600;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.login-account-role[data-v-29e9cc9f] {\n    font-size: 11px;\n    color: var(--text-secondary);\n}\n\n/* Right Showcase Panel (always deep Midnight Obsidian styling) */\n.login-brand-col[data-v-29e9cc9f] {\n    display: flex;\n    justify-content: center;\n}\n.login-showcase[data-v-29e9cc9f] {\n    width: 100%;\n    max-width: 480px;\n    min-height: 580px;\n    padding: 36px;\n    border-radius: 20px;\n    background: radial-gradient(circle at 65% 20%, rgba(16, 185, 129, 0.12), transparent 55%), #0B0F19;\n    border: 1px solid #1F2937;\n    color: #F9FAFB;\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n}\n.login-showcase__mark[data-v-29e9cc9f] {\n    flex: 1;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n.login-showcase__triangle[data-v-29e9cc9f] {\n    font-size: 110px;\n    line-height: 1;\n    color: #10B981;\n    opacity: 0.9;\n}\n.login-showcase__eyebrow[data-v-29e9cc9f] {\n    margin: 0 0 6px;\n    font-size: 12px;\n    font-weight: 600;\n    color: #9CA3AF;\n}\n.login-showcase__title[data-v-29e9cc9f] {\n    margin: 0 0 10px;\n    font-size: 24px;\n    font-weight: 700;\n}\n.login-showcase__desc[data-v-29e9cc9f] {\n    margin: 0 0 12px;\n    font-size: 14px;\n    color: #9CA3AF;\n    line-height: 1.55;\n}\n.login-showcase__meta[data-v-29e9cc9f] {\n    margin: 0 0 20px;\n    font-size: 12px;\n    color: #D1D5DB;\n    font-weight: 500;\n}\n.login-showcase__card[data-v-29e9cc9f] {\n    padding: 18px 20px;\n    border-radius: 12px;\n    background-color: #111827;\n    border: 1px solid #2D3748;\n}\n.login-showcase__card-title[data-v-29e9cc9f] {\n    margin: 0 0 6px;\n    font-size: 15px;\n    font-weight: 600;\n}\n.login-showcase__card-desc[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 13px;\n    color: #9CA3AF;\n}\n@media (max-width: 960px) {\n.login-grid[data-v-29e9cc9f] {\n        grid-template-columns: 1fr;\n}\n.login-brand-col[data-v-29e9cc9f] {\n        display: none;\n}\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -43022,6 +44624,114 @@ const CreditCard = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default
 
 /***/ }),
 
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/delete.js":
+/*!***************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/delete.js ***!
+  \***************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Delete)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Delete = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("DeleteIcon", [
+  ["path", { d: "M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z", key: "1oy587" }],
+  ["line", { x1: "18", x2: "12", y1: "9", y2: "15", key: "1olkx5" }],
+  ["line", { x1: "12", x2: "18", y1: "9", y2: "15", key: "1n50pc" }]
+]);
+
+
+//# sourceMappingURL=delete.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/eye-off.js":
+/*!****************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/eye-off.js ***!
+  \****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ EyeOff)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const EyeOff = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("EyeOffIcon", [
+  ["path", { d: "M9.88 9.88a3 3 0 1 0 4.24 4.24", key: "1jxqfv" }],
+  [
+    "path",
+    {
+      d: "M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68",
+      key: "9wicm4"
+    }
+  ],
+  [
+    "path",
+    { d: "M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61", key: "1jreej" }
+  ],
+  ["line", { x1: "2", x2: "22", y1: "2", y2: "22", key: "a6p6uj" }]
+]);
+
+
+//# sourceMappingURL=eye-off.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/eye.js":
+/*!************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/eye.js ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Eye)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Eye = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("EyeIcon", [
+  ["path", { d: "M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z", key: "rwhkz3" }],
+  ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
+]);
+
+
+//# sourceMappingURL=eye.js.map
+
+
+/***/ }),
+
 /***/ "./node_modules/lucide-vue-next/dist/esm/icons/lock.js":
 /*!*************************************************************!*\
   !*** ./node_modules/lucide-vue-next/dist/esm/icons/lock.js ***!
@@ -43050,6 +44760,38 @@ const Lock = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("L
 
 
 //# sourceMappingURL=lock.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/mail.js":
+/*!*************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/mail.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Mail)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Mail = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("MailIcon", [
+  ["rect", { width: "20", height: "16", x: "2", y: "4", rx: "2", key: "18n3k1" }],
+  ["path", { d: "m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7", key: "1ocrg3" }]
+]);
+
+
+//# sourceMappingURL=mail.js.map
 
 
 /***/ }),
@@ -43860,6 +45602,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 /***/ }),
 
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_style_index_0_id_29e9cc9f_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_style_index_0_id_29e9cc9f_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_style_index_0_id_29e9cc9f_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
 /***/ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js":
 /*!****************************************************************************!*\
   !*** ./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js ***!
@@ -44158,6 +45930,34 @@ exports["default"] = (sfc, props) => {
     return target;
 };
 
+
+/***/ }),
+
+/***/ "./resources/js/App.vue":
+/*!******************************!*\
+  !*** ./resources/js/App.vue ***!
+  \******************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _App_vue_vue_type_template_id_f348271a__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./App.vue?vue&type=template&id=f348271a */ "./resources/js/App.vue?vue&type=template&id=f348271a");
+/* harmony import */ var _App_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./App.vue?vue&type=script&setup=true&lang=js */ "./resources/js/App.vue?vue&type=script&setup=true&lang=js");
+/* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_App_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_App_vue_vue_type_template_id_f348271a__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/App.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
 
 /***/ }),
 
@@ -44502,6 +46302,81 @@ if (false) {}
 
 /***/ }),
 
+/***/ "./resources/js/views/LoginView.vue":
+/*!******************************************!*\
+  !*** ./resources/js/views/LoginView.vue ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _LoginView_vue_vue_type_template_id_29e9cc9f_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true */ "./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true");
+/* harmony import */ var _LoginView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./LoginView.vue?vue&type=script&setup=true&lang=js */ "./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js");
+/* harmony import */ var _LoginView_vue_vue_type_style_index_0_id_29e9cc9f_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css */ "./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+
+
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_LoginView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_LoginView_vue_vue_type_template_id_29e9cc9f_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render],['__scopeId',"data-v-29e9cc9f"],['__file',"resources/js/views/LoginView.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
+/***/ "./resources/js/views/PosPlaceholderView.vue":
+/*!***************************************************!*\
+  !*** ./resources/js/views/PosPlaceholderView.vue ***!
+  \***************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _PosPlaceholderView_vue_vue_type_template_id_256f5b23__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PosPlaceholderView.vue?vue&type=template&id=256f5b23 */ "./resources/js/views/PosPlaceholderView.vue?vue&type=template&id=256f5b23");
+/* harmony import */ var _PosPlaceholderView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./PosPlaceholderView.vue?vue&type=script&setup=true&lang=js */ "./resources/js/views/PosPlaceholderView.vue?vue&type=script&setup=true&lang=js");
+/* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_PosPlaceholderView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_PosPlaceholderView_vue_vue_type_template_id_256f5b23__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/views/PosPlaceholderView.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
+/***/ "./resources/js/App.vue?vue&type=script&setup=true&lang=js":
+/*!*****************************************************************!*\
+  !*** ./resources/js/App.vue?vue&type=script&setup=true&lang=js ***!
+  \*****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_App_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_App_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./App.vue?vue&type=script&setup=true&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/App.vue?vue&type=script&setup=true&lang=js");
+ 
+
+/***/ }),
+
 /***/ "./resources/js/components/ui/BaseBadge.vue?vue&type=script&setup=true&lang=js":
 /*!*************************************************************************************!*\
   !*** ./resources/js/components/ui/BaseBadge.vue?vue&type=script&setup=true&lang=js ***!
@@ -44675,6 +46550,54 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AppShell_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./AppShell.vue?vue&type=script&setup=true&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/layouts/AppShell.vue?vue&type=script&setup=true&lang=js");
  
+
+/***/ }),
+
+/***/ "./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js":
+/*!*****************************************************************************!*\
+  !*** ./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./LoginView.vue?vue&type=script&setup=true&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/views/PosPlaceholderView.vue?vue&type=script&setup=true&lang=js":
+/*!**************************************************************************************!*\
+  !*** ./resources/js/views/PosPlaceholderView.vue?vue&type=script&setup=true&lang=js ***!
+  \**************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_PosPlaceholderView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_PosPlaceholderView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./PosPlaceholderView.vue?vue&type=script&setup=true&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/PosPlaceholderView.vue?vue&type=script&setup=true&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/App.vue?vue&type=template&id=f348271a":
+/*!************************************************************!*\
+  !*** ./resources/js/App.vue?vue&type=template&id=f348271a ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_App_vue_vue_type_template_id_f348271a__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_App_vue_vue_type_template_id_f348271a__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./App.vue?vue&type=template&id=f348271a */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/App.vue?vue&type=template&id=f348271a");
+
 
 /***/ }),
 
@@ -44854,6 +46777,38 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true":
+/*!************************************************************************************!*\
+  !*** ./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true ***!
+  \************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_template_id_29e9cc9f_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_template_id_29e9cc9f_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true");
+
+
+/***/ }),
+
+/***/ "./resources/js/views/PosPlaceholderView.vue?vue&type=template&id=256f5b23":
+/*!*********************************************************************************!*\
+  !*** ./resources/js/views/PosPlaceholderView.vue?vue&type=template&id=256f5b23 ***!
+  \*********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_PosPlaceholderView_vue_vue_type_template_id_256f5b23__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_PosPlaceholderView_vue_vue_type_template_id_256f5b23__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./PosPlaceholderView.vue?vue&type=template&id=256f5b23 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/PosPlaceholderView.vue?vue&type=template&id=256f5b23");
+
+
+/***/ }),
+
 /***/ "./resources/js/components/ui/BaseBadge.vue?vue&type=style&index=0&id=aed4b47c&scoped=true&lang=css":
 /*!**********************************************************************************************************!*\
   !*** ./resources/js/components/ui/BaseBadge.vue?vue&type=style&index=0&id=aed4b47c&scoped=true&lang=css ***!
@@ -44993,6 +46948,19 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AppShell_vue_vue_type_style_index_0_id_554a111a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./AppShell.vue?vue&type=style&index=0&id=554a111a&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/layouts/AppShell.vue?vue&type=style&index=0&id=554a111a&scoped=true&lang=css");
+
+
+/***/ }),
+
+/***/ "./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css":
+/*!**************************************************************************************************!*\
+  !*** ./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css ***!
+  \**************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_style_index_0_id_29e9cc9f_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css");
 
 
 /***/ }),
@@ -45253,6 +47221,2890 @@ ${codeFrame}` : message);
 (0,_vue_runtime_dom__WEBPACK_IMPORTED_MODULE_1__.registerRuntimeCompiler)(compileToFunction);
 
 
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-router/dist/devtools-C3Hva4Qk.mjs":
+/*!************************************************************!*\
+  !*** ./node_modules/vue-router/dist/devtools-C3Hva4Qk.mjs ***!
+  \************************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   $: () => (/* binding */ isBrowser),
+/* harmony export */   A: () => (/* binding */ START),
+/* harmony export */   B: () => (/* binding */ stringifyURL),
+/* harmony export */   C: () => (/* binding */ computeScrollPosition),
+/* harmony export */   D: () => (/* binding */ scrollToPosition),
+/* harmony export */   E: () => (/* binding */ saveScrollPosition),
+/* harmony export */   F: () => (/* binding */ isSameRouteLocation),
+/* harmony export */   G: () => (/* binding */ encodePath),
+/* harmony export */   H: () => (/* binding */ decode),
+/* harmony export */   I: () => (/* binding */ isSameRouteLocationParams),
+/* harmony export */   J: () => (/* binding */ assign),
+/* harmony export */   K: () => (/* binding */ warn$1),
+/* harmony export */   L: () => (/* binding */ isSameRouteRecord),
+/* harmony export */   M: () => (/* binding */ normalizeBase),
+/* harmony export */   N: () => (/* binding */ NEW_stringifyURL),
+/* harmony export */   O: () => (/* binding */ NavigationDirection),
+/* harmony export */   P: () => (/* binding */ START_LOCATION_NORMALIZED),
+/* harmony export */   Q: () => (/* binding */ noop),
+/* harmony export */   R: () => (/* binding */ parseURL),
+/* harmony export */   S: () => (/* binding */ isRouteName),
+/* harmony export */   T: () => (/* binding */ getScrollKey),
+/* harmony export */   U: () => (/* binding */ encodeHash),
+/* harmony export */   V: () => (/* binding */ stripBase),
+/* harmony export */   W: () => (/* binding */ encodeParam),
+/* harmony export */   X: () => (/* binding */ isArray),
+/* harmony export */   Y: () => (/* binding */ identityFn),
+/* harmony export */   Z: () => (/* binding */ mergeOptions),
+/* harmony export */   _: () => (/* binding */ ErrorTypes),
+/* harmony export */   a: () => (/* binding */ loadRouteLocation),
+/* harmony export */   b: () => (/* binding */ isNavigationFailure),
+/* harmony export */   c: () => (/* binding */ useCallbacks),
+/* harmony export */   d: () => (/* binding */ routerKey),
+/* harmony export */   f: () => (/* binding */ routerViewLocationKey),
+/* harmony export */   g: () => (/* binding */ stringifyQuery),
+/* harmony export */   h: () => (/* binding */ parseQuery),
+/* harmony export */   i: () => (/* binding */ guardToPromiseFn),
+/* harmony export */   j: () => (/* binding */ createHref),
+/* harmony export */   k: () => (/* binding */ NavigationType),
+/* harmony export */   l: () => (/* binding */ matchedRouteKey),
+/* harmony export */   m: () => (/* binding */ normalizeQuery),
+/* harmony export */   n: () => (/* binding */ extractChangingRecords),
+/* harmony export */   o: () => (/* binding */ onBeforeRouteLeave),
+/* harmony export */   p: () => (/* binding */ viewDepthKey),
+/* harmony export */   q: () => (/* binding */ applyToParams),
+/* harmony export */   r: () => (/* binding */ extractComponentsGuards),
+/* harmony export */   s: () => (/* binding */ onBeforeRouteUpdate),
+/* harmony export */   t: () => (/* binding */ addDevtools),
+/* harmony export */   u: () => (/* binding */ routeLocationKey),
+/* harmony export */   v: () => (/* binding */ NavigationFailureType),
+/* harmony export */   w: () => (/* binding */ getSavedScrollPosition),
+/* harmony export */   x: () => (/* binding */ isRouteLocation),
+/* harmony export */   y: () => (/* binding */ createRouterError),
+/* harmony export */   z: () => (/* binding */ resolveRelativePath)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var _vue_devtools_api__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @vue/devtools-api */ "./node_modules/@vue/devtools-api/lib/esm/index.js");
+/*!
+ * vue-router v4.6.5
+ * (c) 2026 Eduardo San Martin Morote
+ * @license MIT
+ */
+
+
+
+//#region src/utils/env.ts
+const isBrowser = typeof document !== "undefined";
+
+//#endregion
+//#region src/utils/index.ts
+/**
+* Identity function that returns the value as is.
+*
+* @param v - the value to return
+*
+* @internal
+*/
+const identityFn = (v) => v;
+/**
+* Allows differentiating lazy components from functional components and vue-class-component
+* @internal
+*
+* @param component
+*/
+function isRouteComponent(component) {
+	return typeof component === "object" || "displayName" in component || "props" in component || "__vccOpts" in component;
+}
+function isESModule(obj) {
+	return obj.__esModule || obj[Symbol.toStringTag] === "Module" || obj.default && isRouteComponent(obj.default);
+}
+const assign = Object.assign;
+function applyToParams(fn, params) {
+	const newParams = {};
+	for (const key in params) {
+		const value = params[key];
+		newParams[key] = isArray(value) ? value.map(fn) : fn(value);
+	}
+	return newParams;
+}
+const noop = () => {};
+/**
+* Typesafe alternative to Array.isArray
+* https://github.com/microsoft/TypeScript/pull/48228
+*
+* @internal
+*/
+const isArray = Array.isArray;
+function mergeOptions(defaults, partialOptions) {
+	const options = {};
+	for (const key in defaults) options[key] = key in partialOptions ? partialOptions[key] : defaults[key];
+	return options;
+}
+
+//#endregion
+//#region src/warning.ts
+function warn$1(msg) {
+	const args = Array.from(arguments).slice(1);
+	console.warn.apply(console, ["[Vue Router warn]: " + msg].concat(args));
+}
+
+//#endregion
+//#region src/encoding.ts
+/**
+* Encoding Rules (␣ = Space)
+* - Path: ␣ " < > # ? { }
+* - Query: ␣ " < > # & =
+* - Hash: ␣ " < > `
+*
+* On top of that, the RFC3986 (https://tools.ietf.org/html/rfc3986#section-2.2)
+* defines some extra characters to be encoded. Most browsers do not encode them
+* in encodeURI https://github.com/whatwg/url/issues/369, so it may be safer to
+* also encode `!'()*`. Leaving un-encoded only ASCII alphanumeric(`a-zA-Z0-9`)
+* plus `-._~`. This extra safety should be applied to query by patching the
+* string returned by encodeURIComponent encodeURI also encodes `[\]^`. `\`
+* should be encoded to avoid ambiguity. Browsers (IE, FF, C) transform a `\`
+* into a `/` if directly typed in. The _backtick_ (`````) should also be
+* encoded everywhere because some browsers like FF encode it when directly
+* written while others don't. Safari and IE don't encode ``"<>{}``` in hash.
+*/
+const HASH_RE = /#/g;
+const AMPERSAND_RE = /&/g;
+const SLASH_RE = /\//g;
+const EQUAL_RE = /=/g;
+const IM_RE = /\?/g;
+const PLUS_RE = /\+/g;
+/**
+* NOTE: It's not clear to me if we should encode the + symbol in queries, it
+* seems to be less flexible than not doing so and I can't find out the legacy
+* systems requiring this for regular requests like text/html. In the standard,
+* the encoding of the plus character is only mentioned for
+* application/x-www-form-urlencoded
+* (https://url.spec.whatwg.org/#urlencoded-parsing) and most browsers seems lo
+* leave the plus character as is in queries. To be more flexible, we allow the
+* plus character on the query, but it can also be manually encoded by the user.
+*
+* Resources:
+* - https://url.spec.whatwg.org/#urlencoded-parsing
+* - https://stackoverflow.com/questions/1634271/url-encoding-the-space-character-or-20
+*/
+const ENC_BRACKET_OPEN_RE = /%5B/g;
+const ENC_BRACKET_CLOSE_RE = /%5D/g;
+const ENC_CARET_RE = /%5E/g;
+const ENC_BACKTICK_RE = /%60/g;
+const ENC_CURLY_OPEN_RE = /%7B/g;
+const ENC_PIPE_RE = /%7C/g;
+const ENC_CURLY_CLOSE_RE = /%7D/g;
+const ENC_SPACE_RE = /%20/g;
+/**
+* Encode characters that need to be encoded on the path, search and hash
+* sections of the URL.
+*
+* @internal
+* @param text - string to encode
+* @returns encoded string
+*/
+function commonEncode(text) {
+	return text == null ? "" : encodeURI("" + text).replace(ENC_PIPE_RE, "|").replace(ENC_BRACKET_OPEN_RE, "[").replace(ENC_BRACKET_CLOSE_RE, "]");
+}
+/**
+* Encode characters that need to be encoded on the hash section of the URL.
+*
+* @param text - string to encode
+* @returns encoded string
+*/
+function encodeHash(text) {
+	return commonEncode(text).replace(ENC_CURLY_OPEN_RE, "{").replace(ENC_CURLY_CLOSE_RE, "}").replace(ENC_CARET_RE, "^");
+}
+/**
+* Encode characters that need to be encoded query values on the query
+* section of the URL.
+*
+* @param text - string to encode
+* @returns encoded string
+*/
+function encodeQueryValue(text) {
+	return commonEncode(text).replace(PLUS_RE, "%2B").replace(ENC_SPACE_RE, "+").replace(HASH_RE, "%23").replace(AMPERSAND_RE, "%26").replace(ENC_BACKTICK_RE, "`").replace(ENC_CURLY_OPEN_RE, "{").replace(ENC_CURLY_CLOSE_RE, "}").replace(ENC_CARET_RE, "^");
+}
+/**
+* Like `encodeQueryValue` but also encodes the `=` character.
+*
+* @param text - string to encode
+*/
+function encodeQueryKey(text) {
+	return encodeQueryValue(text).replace(EQUAL_RE, "%3D");
+}
+/**
+* Encode characters that need to be encoded on the path section of the URL.
+*
+* @param text - string to encode
+* @returns encoded string
+*/
+function encodePath(text) {
+	return commonEncode(text).replace(HASH_RE, "%23").replace(IM_RE, "%3F");
+}
+/**
+* Encode characters that need to be encoded on the path section of the URL as a
+* param. This function encodes everything {@link encodePath} does plus the
+* slash (`/`) character. If `text` is `null` or `undefined`, returns an empty
+* string instead.
+*
+* @param text - string to encode
+* @returns encoded string
+*/
+function encodeParam(text) {
+	return encodePath(text).replace(SLASH_RE, "%2F");
+}
+function decode(text) {
+	if (text == null) return null;
+	try {
+		return decodeURIComponent("" + text);
+	} catch (err) {
+		 true && warn$1(`Error decoding "${text}". Using original value`);
+	}
+	return "" + text;
+}
+
+//#endregion
+//#region src/location.ts
+const TRAILING_SLASH_RE = /\/$/;
+const removeTrailingSlash = (path) => path.replace(TRAILING_SLASH_RE, "");
+/**
+* Transforms a URI into a normalized history location
+*
+* @param parseQuery
+* @param location - URI to normalize
+* @param currentLocation - current absolute location. Allows resolving relative
+* paths. Must start with `/`. Defaults to `/`
+* @returns a normalized history location
+*/
+function parseURL(parseQuery$1, location, currentLocation = "/") {
+	let path, query = {}, searchString = "", hash = "";
+	const hashPos = location.indexOf("#");
+	let searchPos = location.indexOf("?");
+	searchPos = hashPos >= 0 && searchPos > hashPos ? -1 : searchPos;
+	if (searchPos >= 0) {
+		path = location.slice(0, searchPos);
+		searchString = location.slice(searchPos, hashPos > 0 ? hashPos : location.length);
+		query = parseQuery$1(searchString.slice(1));
+	}
+	if (hashPos >= 0) {
+		path = path || location.slice(0, hashPos);
+		hash = location.slice(hashPos, location.length);
+	}
+	path = resolveRelativePath(path != null ? path : location, currentLocation);
+	return {
+		fullPath: path + searchString + hash,
+		path,
+		query,
+		hash: decode(hash)
+	};
+}
+function NEW_stringifyURL(stringifyQuery$1, path, query, hash = "") {
+	const searchText = stringifyQuery$1(query);
+	return path + (searchText && "?") + searchText + encodeHash(hash);
+}
+/**
+* Stringifies a URL object
+*
+* @param stringifyQuery
+* @param location
+*/
+function stringifyURL(stringifyQuery$1, location) {
+	const query = location.query ? stringifyQuery$1(location.query) : "";
+	return location.path + (query && "?") + query + (location.hash || "");
+}
+/**
+* Strips off the base from the beginning of a location.pathname in a non-case-sensitive way.
+*
+* @param pathname - location.pathname
+* @param base - base to strip off
+*/
+function stripBase(pathname, base) {
+	if (!base || !pathname.toLowerCase().startsWith(base.toLowerCase())) return pathname;
+	return pathname.slice(base.length) || "/";
+}
+/**
+* Checks if two RouteLocation are equal. This means that both locations are
+* pointing towards the same {@link RouteRecord} and that all `params`, `query`
+* parameters and `hash` are the same
+*
+* @param stringifyQuery - A function that takes a query object of type LocationQueryRaw and returns a string representation of it.
+* @param a - first {@link RouteLocation}
+* @param b - second {@link RouteLocation}
+*/
+function isSameRouteLocation(stringifyQuery$1, a, b) {
+	const aLastIndex = a.matched.length - 1;
+	const bLastIndex = b.matched.length - 1;
+	return aLastIndex > -1 && aLastIndex === bLastIndex && isSameRouteRecord(a.matched[aLastIndex], b.matched[bLastIndex]) && isSameRouteLocationParams(a.params, b.params) && stringifyQuery$1(a.query) === stringifyQuery$1(b.query) && a.hash === b.hash;
+}
+/**
+* Check if two `RouteRecords` are equal. Takes into account aliases: they are
+* considered equal to the `RouteRecord` they are aliasing.
+*
+* @param a - first {@link RouteRecord}
+* @param b - second {@link RouteRecord}
+*/
+function isSameRouteRecord(a, b) {
+	return (a.aliasOf || a) === (b.aliasOf || b);
+}
+function isSameRouteLocationParams(a, b) {
+	if (Object.keys(a).length !== Object.keys(b).length) return false;
+	for (var key in a) if (!isSameRouteLocationParamsValue(a[key], b[key])) return false;
+	return true;
+}
+function isSameRouteLocationParamsValue(a, b) {
+	return isArray(a) ? isEquivalentArray(a, b) : isArray(b) ? isEquivalentArray(b, a) : a?.valueOf() === b?.valueOf();
+}
+/**
+* Check if two arrays are the same or if an array with one single entry is the
+* same as another primitive value. Used to check query and parameters
+*
+* @param a - array of values
+* @param b - array of values or a single value
+*/
+function isEquivalentArray(a, b) {
+	return isArray(b) ? a.length === b.length && a.every((value, i) => value === b[i]) : a.length === 1 && a[0] === b;
+}
+/**
+* Resolves a relative path that starts with `.`.
+*
+* @param to - path location we are resolving
+* @param from - currentLocation.path, should start with `/`
+*/
+function resolveRelativePath(to, from) {
+	if (to.startsWith("/")) return to;
+	if ( true && !from.startsWith("/")) {
+		warn$1(`Cannot resolve a relative location without an absolute path. Trying to resolve "${to}" from "${from}". It should look like "/${from}".`);
+		return to;
+	}
+	if (!to) return from;
+	const fromSegments = from.split("/");
+	const toSegments = to.split("/");
+	const lastToSegment = toSegments[toSegments.length - 1];
+	if (lastToSegment === ".." || lastToSegment === ".") toSegments.push("");
+	let position = fromSegments.length - 1;
+	let toPosition;
+	let segment;
+	for (toPosition = 0; toPosition < toSegments.length; toPosition++) {
+		segment = toSegments[toPosition];
+		if (segment === ".") continue;
+		if (segment === "..") {
+			if (position > 1) position--;
+		} else break;
+	}
+	return fromSegments.slice(0, position).join("/") + "/" + toSegments.slice(toPosition).join("/");
+}
+/**
+* Initial route location where the router is. Can be used in navigation guards
+* to differentiate the initial navigation.
+*
+* @example
+* ```js
+* import { START_LOCATION } from 'vue-router'
+*
+* router.beforeEach((to, from) => {
+*   if (from === START_LOCATION) {
+*     // initial navigation
+*   }
+* })
+* ```
+*/
+const START_LOCATION_NORMALIZED = {
+	path: "/",
+	name: void 0,
+	params: {},
+	query: {},
+	hash: "",
+	fullPath: "/",
+	matched: [],
+	meta: {},
+	redirectedFrom: void 0
+};
+
+//#endregion
+//#region src/history/common.ts
+let NavigationType = /* @__PURE__ */ function(NavigationType$1) {
+	NavigationType$1["pop"] = "pop";
+	NavigationType$1["push"] = "push";
+	return NavigationType$1;
+}({});
+let NavigationDirection = /* @__PURE__ */ function(NavigationDirection$1) {
+	NavigationDirection$1["back"] = "back";
+	NavigationDirection$1["forward"] = "forward";
+	NavigationDirection$1["unknown"] = "";
+	return NavigationDirection$1;
+}({});
+/**
+* Starting location for Histories
+*/
+const START = "";
+/**
+* Normalizes a base by removing any trailing slash and reading the base tag if
+* present.
+*
+* @param base - base to normalize
+*/
+function normalizeBase(base) {
+	if (!base) if (isBrowser) {
+		const baseEl = document.querySelector("base");
+		base = baseEl && baseEl.getAttribute("href") || "/";
+		base = base.replace(/^\w+:\/\/[^\/]+/, "");
+	} else base = "/";
+	if (base[0] !== "/" && base[0] !== "#") base = "/" + base;
+	return removeTrailingSlash(base);
+}
+const BEFORE_HASH_RE = /^[^#]+#/;
+function createHref(base, location) {
+	return base.replace(BEFORE_HASH_RE, "#") + location;
+}
+
+//#endregion
+//#region src/scrollBehavior.ts
+function getElementPosition(el, offset) {
+	const docRect = document.documentElement.getBoundingClientRect();
+	const elRect = el.getBoundingClientRect();
+	return {
+		behavior: offset.behavior,
+		left: elRect.left - docRect.left - (offset.left || 0),
+		top: elRect.top - docRect.top - (offset.top || 0)
+	};
+}
+const computeScrollPosition = () => ({
+	left: window.scrollX,
+	top: window.scrollY
+});
+function scrollToPosition(position) {
+	let scrollToOptions;
+	if ("el" in position) {
+		const positionEl = position.el;
+		const isIdSelector = typeof positionEl === "string" && positionEl.startsWith("#");
+		/**
+		* `id`s can accept pretty much any characters, including CSS combinators
+		* like `>` or `~`. It's still possible to retrieve elements using
+		* `document.getElementById('~')` but it needs to be escaped when using
+		* `document.querySelector('#\\~')` for it to be valid. The only
+		* requirements for `id`s are them to be unique on the page and to not be
+		* empty (`id=""`). Because of that, when passing an id selector, it should
+		* be properly escaped for it to work with `querySelector`. We could check
+		* for the id selector to be simple (no CSS combinators `+ >~`) but that
+		* would make things inconsistent since they are valid characters for an
+		* `id` but would need to be escaped when using `querySelector`, breaking
+		* their usage and ending up in no selector returned. Selectors need to be
+		* escaped:
+		*
+		* - `#1-thing` becomes `#\31 -thing`
+		* - `#with~symbols` becomes `#with\\~symbols`
+		*
+		* - More information about  the topic can be found at
+		*   https://mathiasbynens.be/notes/html5-id-class.
+		* - Practical example: https://mathiasbynens.be/demo/html5-id
+		*/
+		if ( true && typeof position.el === "string") {
+			if (!isIdSelector || !document.getElementById(position.el.slice(1))) try {
+				const foundEl = document.querySelector(position.el);
+				if (isIdSelector && foundEl) {
+					warn$1(`The selector "${position.el}" should be passed as "el: document.querySelector('${position.el}')" because it starts with "#".`);
+					return;
+				}
+			} catch (err) {
+				warn$1(`The selector "${position.el}" is invalid. If you are using an id selector, make sure to escape it. You can find more information about escaping characters in selectors at https://mathiasbynens.be/notes/css-escapes or use CSS.escape (https://developer.mozilla.org/en-US/docs/Web/API/CSS/escape).`);
+				return;
+			}
+		}
+		const el = typeof positionEl === "string" ? isIdSelector ? document.getElementById(positionEl.slice(1)) : document.querySelector(positionEl) : positionEl;
+		if (!el) {
+			 true && warn$1(`Couldn't find element using selector "${position.el}" returned by scrollBehavior.`);
+			return;
+		}
+		scrollToOptions = getElementPosition(el, position);
+	} else scrollToOptions = position;
+	if ("scrollBehavior" in document.documentElement.style) window.scrollTo(scrollToOptions);
+	else window.scrollTo(scrollToOptions.left != null ? scrollToOptions.left : window.scrollX, scrollToOptions.top != null ? scrollToOptions.top : window.scrollY);
+}
+function getScrollKey(path, delta) {
+	return (history.state ? history.state.position - delta : -1) + path;
+}
+const scrollPositions = /* @__PURE__ */ new Map();
+function saveScrollPosition(key, scrollPosition) {
+	scrollPositions.set(key, scrollPosition);
+}
+function getSavedScrollPosition(key) {
+	const scroll = scrollPositions.get(key);
+	scrollPositions.delete(key);
+	return scroll;
+}
+/**
+* ScrollBehavior instance used by the router to compute and restore the scroll
+* position when navigating.
+*/
+
+//#endregion
+//#region src/types/typeGuards.ts
+function isRouteLocation(route) {
+	return typeof route === "string" || route && typeof route === "object";
+}
+function isRouteName(name) {
+	return typeof name === "string" || typeof name === "symbol";
+}
+
+//#endregion
+//#region src/errors.ts
+/**
+* Flags so we can combine them when checking for multiple errors. This is the internal version of
+* {@link NavigationFailureType}.
+*
+* @internal
+*/
+let ErrorTypes = /* @__PURE__ */ function(ErrorTypes$1) {
+	ErrorTypes$1[ErrorTypes$1["MATCHER_NOT_FOUND"] = 1] = "MATCHER_NOT_FOUND";
+	ErrorTypes$1[ErrorTypes$1["NAVIGATION_GUARD_REDIRECT"] = 2] = "NAVIGATION_GUARD_REDIRECT";
+	ErrorTypes$1[ErrorTypes$1["NAVIGATION_ABORTED"] = 4] = "NAVIGATION_ABORTED";
+	ErrorTypes$1[ErrorTypes$1["NAVIGATION_CANCELLED"] = 8] = "NAVIGATION_CANCELLED";
+	ErrorTypes$1[ErrorTypes$1["NAVIGATION_DUPLICATED"] = 16] = "NAVIGATION_DUPLICATED";
+	return ErrorTypes$1;
+}({});
+const NavigationFailureSymbol = Symbol( true ? "navigation failure" : 0);
+/**
+* Enumeration with all possible types for navigation failures. Can be passed to
+* {@link isNavigationFailure} to check for specific failures.
+*/
+let NavigationFailureType = /* @__PURE__ */ function(NavigationFailureType$1) {
+	/**
+	* An aborted navigation is a navigation that failed because a navigation
+	* guard returned `false` or called `next(false)`
+	*/
+	NavigationFailureType$1[NavigationFailureType$1["aborted"] = 4] = "aborted";
+	/**
+	* A cancelled navigation is a navigation that failed because a more recent
+	* navigation finished started (not necessarily finished).
+	*/
+	NavigationFailureType$1[NavigationFailureType$1["cancelled"] = 8] = "cancelled";
+	/**
+	* A duplicated navigation is a navigation that failed because it was
+	* initiated while already being at the exact same location.
+	*/
+	NavigationFailureType$1[NavigationFailureType$1["duplicated"] = 16] = "duplicated";
+	return NavigationFailureType$1;
+}({});
+const ErrorTypeMessages = {
+	[ErrorTypes.MATCHER_NOT_FOUND]({ location, currentLocation }) {
+		return `No match for\n ${JSON.stringify(location)}${currentLocation ? "\nwhile being at\n" + JSON.stringify(currentLocation) : ""}`;
+	},
+	[ErrorTypes.NAVIGATION_GUARD_REDIRECT]({ from, to }) {
+		return `Redirected from "${from.fullPath}" to "${stringifyRoute(to)}" via a navigation guard.`;
+	},
+	[ErrorTypes.NAVIGATION_ABORTED]({ from, to }) {
+		return `Navigation aborted from "${from.fullPath}" to "${to.fullPath}" via a navigation guard.`;
+	},
+	[ErrorTypes.NAVIGATION_CANCELLED]({ from, to }) {
+		return `Navigation cancelled from "${from.fullPath}" to "${to.fullPath}" with a new navigation.`;
+	},
+	[ErrorTypes.NAVIGATION_DUPLICATED]({ from, to }) {
+		return `Avoided redundant navigation to current location: "${from.fullPath}".`;
+	}
+};
+/**
+* Creates a typed NavigationFailure object.
+* @internal
+* @param type - NavigationFailureType
+* @param params - { from, to }
+*/
+function createRouterError(type, params) {
+	if (true) return assign(new Error(ErrorTypeMessages[type](params)), {
+		type,
+		[NavigationFailureSymbol]: true
+	}, params);
+	else {}
+}
+function isNavigationFailure(error, type) {
+	return error instanceof Error && NavigationFailureSymbol in error && (type == null || !!(error.type & type));
+}
+const propertiesToLog = [
+	"params",
+	"query",
+	"hash"
+];
+function stringifyRoute(to) {
+	if (typeof to === "string") return to;
+	if (to.path != null) return to.path;
+	const location = {};
+	for (const key of propertiesToLog) if (key in to) location[key] = to[key];
+	return JSON.stringify(location, null, 2);
+}
+
+//#endregion
+//#region src/query.ts
+/**
+* Transforms a queryString into a {@link LocationQuery} object. Accept both, a
+* version with the leading `?` and without Should work as URLSearchParams
+
+* @internal
+*
+* @param search - search string to parse
+* @returns a query object
+*/
+function parseQuery(search) {
+	const query = {};
+	if (search === "" || search === "?") return query;
+	const searchParams = (search[0] === "?" ? search.slice(1) : search).split("&");
+	for (let i = 0; i < searchParams.length; ++i) {
+		const searchParam = searchParams[i].replace(PLUS_RE, " ");
+		const eqPos = searchParam.indexOf("=");
+		const key = decode(eqPos < 0 ? searchParam : searchParam.slice(0, eqPos));
+		const value = eqPos < 0 ? null : decode(searchParam.slice(eqPos + 1));
+		if (key in query) {
+			let currentValue = query[key];
+			if (!isArray(currentValue)) currentValue = query[key] = [currentValue];
+			currentValue.push(value);
+		} else query[key] = value;
+	}
+	return query;
+}
+/**
+* Stringifies a {@link LocationQueryRaw} object. Like `URLSearchParams`, it
+* doesn't prepend a `?`
+*
+* @internal
+*
+* @param query - query object to stringify
+* @returns string version of the query without the leading `?`
+*/
+function stringifyQuery(query) {
+	let search = "";
+	for (let key in query) {
+		const value = query[key];
+		key = encodeQueryKey(key);
+		if (value == null) {
+			if (value !== void 0) search += (search.length ? "&" : "") + key;
+			continue;
+		}
+		(isArray(value) ? value.map((v) => v && encodeQueryValue(v)) : [value && encodeQueryValue(value)]).forEach((value$1) => {
+			if (value$1 !== void 0) {
+				search += (search.length ? "&" : "") + key;
+				if (value$1 != null) search += "=" + value$1;
+			}
+		});
+	}
+	return search;
+}
+/**
+* Transforms a {@link LocationQueryRaw} into a {@link LocationQuery} by casting
+* numbers into strings, removing keys with an undefined value and replacing
+* undefined with null in arrays
+*
+* @param query - query object to normalize
+* @returns a normalized query object
+*/
+function normalizeQuery(query) {
+	const normalizedQuery = {};
+	for (const key in query) {
+		const value = query[key];
+		if (value !== void 0) normalizedQuery[key] = isArray(value) ? value.map((v) => v == null ? null : "" + v) : value == null ? value : "" + value;
+	}
+	return normalizedQuery;
+}
+
+//#endregion
+//#region src/injectionSymbols.ts
+/**
+* RouteRecord being rendered by the closest ancestor Router View. Used for
+* `onBeforeRouteUpdate` and `onBeforeRouteLeave`. rvlm stands for Router View
+* Location Matched
+*
+* @internal
+*/
+const matchedRouteKey = Symbol( true ? "router view location matched" : 0);
+/**
+* Allows overriding the router view depth to control which component in
+* `matched` is rendered. rvd stands for Router View Depth
+*
+* @internal
+*/
+const viewDepthKey = Symbol( true ? "router view depth" : 0);
+/**
+* Allows overriding the router instance returned by `useRouter` in tests. r
+* stands for router
+*
+* @internal
+*/
+const routerKey = Symbol( true ? "router" : 0);
+/**
+* Allows overriding the current route returned by `useRoute` in tests. rl
+* stands for route location
+*
+* @internal
+*/
+const routeLocationKey = Symbol( true ? "route location" : 0);
+/**
+* Allows overriding the current route used by router-view. Internally this is
+* used when the `route` prop is passed.
+*
+* @internal
+*/
+const routerViewLocationKey = Symbol( true ? "router view location" : 0);
+
+//#endregion
+//#region src/utils/callbacks.ts
+/**
+* Create a list of callbacks that can be reset. Used to create before and after navigation guards list
+*/
+function useCallbacks() {
+	let handlers = [];
+	function add(handler) {
+		handlers.push(handler);
+		return () => {
+			const i = handlers.indexOf(handler);
+			if (i > -1) handlers.splice(i, 1);
+		};
+	}
+	function reset() {
+		handlers = [];
+	}
+	return {
+		add,
+		list: () => handlers.slice(),
+		reset
+	};
+}
+
+//#endregion
+//#region src/navigationGuards.ts
+function registerGuard(record, name, guard) {
+	const removeFromList = () => {
+		record[name].delete(guard);
+	};
+	(0,vue__WEBPACK_IMPORTED_MODULE_0__.onUnmounted)(removeFromList);
+	(0,vue__WEBPACK_IMPORTED_MODULE_0__.onDeactivated)(removeFromList);
+	(0,vue__WEBPACK_IMPORTED_MODULE_0__.onActivated)(() => {
+		record[name].add(guard);
+	});
+	record[name].add(guard);
+}
+/**
+* Add a navigation guard that triggers whenever the component for the current
+* location is about to be left. Similar to {@link beforeRouteLeave} but can be
+* used in any component. The guard is removed when the component is unmounted.
+*
+* @param leaveGuard - {@link NavigationGuard}
+*/
+function onBeforeRouteLeave(leaveGuard) {
+	if ( true && !(0,vue__WEBPACK_IMPORTED_MODULE_0__.getCurrentInstance)()) {
+		warn$1("getCurrentInstance() returned null. onBeforeRouteLeave() must be called at the top of a setup function");
+		return;
+	}
+	const activeRecord = (0,vue__WEBPACK_IMPORTED_MODULE_0__.inject)(matchedRouteKey, {}).value;
+	if (!activeRecord) {
+		 true && warn$1("No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?");
+		return;
+	}
+	registerGuard(activeRecord, "leaveGuards", leaveGuard);
+}
+/**
+* Add a navigation guard that triggers whenever the current location is about
+* to be updated. Similar to {@link beforeRouteUpdate} but can be used in any
+* component. The guard is removed when the component is unmounted.
+*
+* @param updateGuard - {@link NavigationGuard}
+*/
+function onBeforeRouteUpdate(updateGuard) {
+	if ( true && !(0,vue__WEBPACK_IMPORTED_MODULE_0__.getCurrentInstance)()) {
+		warn$1("getCurrentInstance() returned null. onBeforeRouteUpdate() must be called at the top of a setup function");
+		return;
+	}
+	const activeRecord = (0,vue__WEBPACK_IMPORTED_MODULE_0__.inject)(matchedRouteKey, {}).value;
+	if (!activeRecord) {
+		 true && warn$1("No active route record was found when calling `onBeforeRouteUpdate()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?");
+		return;
+	}
+	registerGuard(activeRecord, "updateGuards", updateGuard);
+}
+function guardToPromiseFn(guard, to, from, record, name, runWithContext = (fn) => fn()) {
+	const enterCallbackArray = record && (record.enterCallbacks[name] = record.enterCallbacks[name] || []);
+	return () => new Promise((resolve, reject) => {
+		const next = (valid) => {
+			if (valid === false) reject(createRouterError(ErrorTypes.NAVIGATION_ABORTED, {
+				from,
+				to
+			}));
+			else if (valid instanceof Error) reject(valid);
+			else if (isRouteLocation(valid)) reject(createRouterError(ErrorTypes.NAVIGATION_GUARD_REDIRECT, {
+				from: to,
+				to: valid
+			}));
+			else {
+				if (enterCallbackArray && record.enterCallbacks[name] === enterCallbackArray && typeof valid === "function") enterCallbackArray.push(valid);
+				resolve();
+			}
+		};
+		const guardReturn = runWithContext(() => guard.call(record && record.instances[name], to, from,  true ? canOnlyBeCalledOnce(next, to, from) : 0));
+		let guardCall = Promise.resolve(guardReturn);
+		if (guard.length < 3) guardCall = guardCall.then(next);
+		if ( true && guard.length > 2) {
+			const message = `The "next" callback was never called inside of ${guard.name ? "\"" + guard.name + "\"" : ""}:\n${guard.toString()}\n. If you are returning a value instead of calling "next", make sure to remove the "next" parameter from your function.`;
+			if (typeof guardReturn === "object" && "then" in guardReturn) guardCall = guardCall.then((resolvedValue) => {
+				if (!next._called) {
+					warn$1(message);
+					return Promise.reject(/* @__PURE__ */ new Error("Invalid navigation guard"));
+				}
+				return resolvedValue;
+			});
+			else if (guardReturn !== void 0) {
+				if (!next._called) {
+					warn$1(message);
+					reject(/* @__PURE__ */ new Error("Invalid navigation guard"));
+					return;
+				}
+			}
+		}
+		guardCall.catch((err) => reject(err));
+	});
+}
+function canOnlyBeCalledOnce(next, to, from) {
+	let called = 0;
+	return function() {
+		if (called++ === 1) warn$1(`The "next" callback was called more than once in one navigation guard when going from "${from.fullPath}" to "${to.fullPath}". It should be called exactly one time in each navigation guard. This will fail in production.`);
+		next._called = true;
+		if (called === 1) next.apply(null, arguments);
+	};
+}
+function extractComponentsGuards(matched, guardType, to, from, runWithContext = (fn) => fn()) {
+	const guards = [];
+	for (const record of matched) {
+		if ( true && !record.components && record.children && !record.children.length) warn$1(`Record with path "${record.path}" is either missing a "component(s)" or "children" property.`);
+		for (const name in record.components) {
+			let rawComponent = record.components[name];
+			if (true) {
+				if (!rawComponent || typeof rawComponent !== "object" && typeof rawComponent !== "function") {
+					warn$1(`Component "${name}" in record with path "${record.path}" is not a valid component. Received "${String(rawComponent)}".`);
+					throw new Error("Invalid route component");
+				} else if ("then" in rawComponent) {
+					warn$1(`Component "${name}" in record with path "${record.path}" is a Promise instead of a function that returns a Promise. Did you write "import('./MyPage.vue')" instead of "() => import('./MyPage.vue')" ? This will break in production if not fixed.`);
+					const promise = rawComponent;
+					rawComponent = () => promise;
+				} else if (rawComponent.__asyncLoader && !rawComponent.__warnedDefineAsync) {
+					rawComponent.__warnedDefineAsync = true;
+					warn$1(`Component "${name}" in record with path "${record.path}" is defined using "defineAsyncComponent()". Write "() => import('./MyPage.vue')" instead of "defineAsyncComponent(() => import('./MyPage.vue'))".`);
+				}
+			}
+			if (guardType !== "beforeRouteEnter" && !record.instances[name]) continue;
+			if (isRouteComponent(rawComponent)) {
+				const guard = (rawComponent.__vccOpts || rawComponent)[guardType];
+				guard && guards.push(guardToPromiseFn(guard, to, from, record, name, runWithContext));
+			} else {
+				let componentPromise = rawComponent();
+				if ( true && !("catch" in componentPromise)) {
+					warn$1(`Component "${name}" in record with path "${record.path}" is a function that does not return a Promise. If you were passing a functional component, make sure to add a "displayName" to the component. This will break in production if not fixed.`);
+					componentPromise = Promise.resolve(componentPromise);
+				}
+				guards.push(() => componentPromise.then((resolved) => {
+					if (!resolved) throw new Error(`Couldn't resolve component "${name}" at "${record.path}"`);
+					const resolvedComponent = isESModule(resolved) ? resolved.default : resolved;
+					record.mods[name] = resolved;
+					record.components[name] = resolvedComponent;
+					const guard = (resolvedComponent.__vccOpts || resolvedComponent)[guardType];
+					return guard && guardToPromiseFn(guard, to, from, record, name, runWithContext)();
+				}));
+			}
+		}
+	}
+	return guards;
+}
+/**
+* Ensures a route is loaded, so it can be passed as o prop to `<RouterView>`.
+*
+* @param route - resolved route to load
+*/
+function loadRouteLocation(route) {
+	return route.matched.every((record) => record.redirect) ? Promise.reject(/* @__PURE__ */ new Error("Cannot load a route that redirects.")) : Promise.all(route.matched.map((record) => record.components && Promise.all(Object.keys(record.components).reduce((promises, name) => {
+		const rawComponent = record.components[name];
+		if (typeof rawComponent === "function" && !("displayName" in rawComponent)) promises.push(rawComponent().then((resolved) => {
+			if (!resolved) return Promise.reject(/* @__PURE__ */ new Error(`Couldn't resolve component "${name}" at "${record.path}". Ensure you passed a function that returns a promise.`));
+			const resolvedComponent = isESModule(resolved) ? resolved.default : resolved;
+			record.mods[name] = resolved;
+			record.components[name] = resolvedComponent;
+		}));
+		return promises;
+	}, [])))).then(() => route);
+}
+/**
+* Split the leaving, updating, and entering records.
+* @internal
+*
+* @param  to - Location we are navigating to
+* @param from - Location we are navigating from
+*/
+function extractChangingRecords(to, from) {
+	const leavingRecords = [];
+	const updatingRecords = [];
+	const enteringRecords = [];
+	const len = Math.max(from.matched.length, to.matched.length);
+	for (let i = 0; i < len; i++) {
+		const recordFrom = from.matched[i];
+		if (recordFrom) if (to.matched.find((record) => isSameRouteRecord(record, recordFrom))) updatingRecords.push(recordFrom);
+		else leavingRecords.push(recordFrom);
+		const recordTo = to.matched[i];
+		if (recordTo) {
+			if (!from.matched.find((record) => isSameRouteRecord(record, recordTo))) enteringRecords.push(recordTo);
+		}
+	}
+	return [
+		leavingRecords,
+		updatingRecords,
+		enteringRecords
+	];
+}
+
+//#endregion
+//#region src/devtools.ts
+/**
+* Copies a route location and removes any problematic properties that cannot be shown in devtools (e.g. Vue instances).
+*
+* @param routeLocation - routeLocation to format
+* @param tooltip - optional tooltip
+* @returns a copy of the routeLocation
+*/
+function formatRouteLocation(routeLocation, tooltip) {
+	const copy = assign({}, routeLocation, { matched: routeLocation.matched.map((matched) => omit(matched, [
+		"instances",
+		"children",
+		"aliasOf"
+	])) });
+	return { _custom: {
+		type: null,
+		readOnly: true,
+		display: routeLocation.fullPath,
+		tooltip,
+		value: copy
+	} };
+}
+function formatDisplay(display) {
+	return { _custom: { display } };
+}
+let routerId = 0;
+function addDevtools(app, router, matcher) {
+	if (router.__hasDevtools) return;
+	router.__hasDevtools = true;
+	const id = routerId++;
+	(0,_vue_devtools_api__WEBPACK_IMPORTED_MODULE_1__.setupDevtoolsPlugin)({
+		id: "org.vuejs.router" + (id ? "." + id : ""),
+		label: "Vue Router",
+		packageName: "vue-router",
+		homepage: "https://router.vuejs.org",
+		logo: "https://router.vuejs.org/logo.png",
+		componentStateTypes: ["Routing"],
+		app
+	}, (api) => {
+		if (typeof api.now !== "function") warn$1("[Vue Router]: You seem to be using an outdated version of Vue Devtools. Are you still using the Beta release instead of the stable one? You can find the links at https://devtools.vuejs.org/guide/installation.html.");
+		api.on.inspectComponent((payload, ctx) => {
+			if (payload.instanceData) payload.instanceData.state.push({
+				type: "Routing",
+				key: "$route",
+				editable: false,
+				value: formatRouteLocation(router.currentRoute.value, "Current Route")
+			});
+		});
+		api.on.visitComponentTree(({ treeNode: node, componentInstance }) => {
+			if (componentInstance.__vrv_devtools) {
+				const info = componentInstance.__vrv_devtools;
+				node.tags.push({
+					label: (info.name ? `${info.name.toString()}: ` : "") + info.path,
+					textColor: 0,
+					tooltip: "This component is rendered by &lt;router-view&gt;",
+					backgroundColor: PINK_500
+				});
+			}
+			if (isArray(componentInstance.__vrl_devtools)) {
+				componentInstance.__devtoolsApi = api;
+				componentInstance.__vrl_devtools.forEach((devtoolsData) => {
+					let label = devtoolsData.route.path;
+					let backgroundColor = ORANGE_400;
+					let tooltip = "";
+					let textColor = 0;
+					if (devtoolsData.error) {
+						label = devtoolsData.error;
+						backgroundColor = RED_100;
+						textColor = RED_700;
+					} else if (devtoolsData.isExactActive) {
+						backgroundColor = LIME_500;
+						tooltip = "This is exactly active";
+					} else if (devtoolsData.isActive) {
+						backgroundColor = BLUE_600;
+						tooltip = "This link is active";
+					}
+					node.tags.push({
+						label,
+						textColor,
+						tooltip,
+						backgroundColor
+					});
+				});
+			}
+		});
+		(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(router.currentRoute, () => {
+			refreshRoutesView();
+			api.notifyComponentUpdate();
+			api.sendInspectorTree(routerInspectorId);
+			api.sendInspectorState(routerInspectorId);
+		});
+		const navigationsLayerId = "router:navigations:" + id;
+		api.addTimelineLayer({
+			id: navigationsLayerId,
+			label: `Router${id ? " " + id : ""} Navigations`,
+			color: 4237508
+		});
+		router.onError((error, to) => {
+			api.addTimelineEvent({
+				layerId: navigationsLayerId,
+				event: {
+					title: "Error during Navigation",
+					subtitle: to.fullPath,
+					logType: "error",
+					time: api.now(),
+					data: { error },
+					groupId: to.meta.__navigationId
+				}
+			});
+		});
+		let navigationId = 0;
+		router.beforeEach((to, from) => {
+			const data = {
+				guard: formatDisplay("beforeEach"),
+				from: formatRouteLocation(from, "Current Location during this navigation"),
+				to: formatRouteLocation(to, "Target location")
+			};
+			Object.defineProperty(to.meta, "__navigationId", { value: navigationId++ });
+			api.addTimelineEvent({
+				layerId: navigationsLayerId,
+				event: {
+					time: api.now(),
+					title: "Start of navigation",
+					subtitle: to.fullPath,
+					data,
+					groupId: to.meta.__navigationId
+				}
+			});
+		});
+		router.afterEach((to, from, failure) => {
+			const data = { guard: formatDisplay("afterEach") };
+			if (failure) {
+				data.failure = { _custom: {
+					type: Error,
+					readOnly: true,
+					display: failure ? failure.message : "",
+					tooltip: "Navigation Failure",
+					value: failure
+				} };
+				data.status = formatDisplay("❌");
+			} else data.status = formatDisplay("✅");
+			data.from = formatRouteLocation(from, "Current Location during this navigation");
+			data.to = formatRouteLocation(to, "Target location");
+			api.addTimelineEvent({
+				layerId: navigationsLayerId,
+				event: {
+					title: "End of navigation",
+					subtitle: to.fullPath,
+					time: api.now(),
+					data,
+					logType: failure ? "warning" : "default",
+					groupId: to.meta.__navigationId
+				}
+			});
+		});
+		/**
+		* Inspector of Existing routes
+		*/
+		const routerInspectorId = "router-inspector:" + id;
+		api.addInspector({
+			id: routerInspectorId,
+			label: "Routes" + (id ? " " + id : ""),
+			icon: "book",
+			treeFilterPlaceholder: "Search routes"
+		});
+		function refreshRoutesView() {
+			if (!activeRoutesPayload) return;
+			const payload = activeRoutesPayload;
+			let routes = matcher.getRoutes().filter((route) => !route.parent || !route.parent.record.components);
+			routes.forEach(resetMatchStateOnRouteRecord);
+			if (payload.filter) routes = routes.filter((route) => isRouteMatching(route, payload.filter.toLowerCase()));
+			routes.forEach((route) => markRouteRecordActive(route, router.currentRoute.value));
+			payload.rootNodes = routes.map(formatRouteRecordForInspector);
+		}
+		let activeRoutesPayload;
+		api.on.getInspectorTree((payload) => {
+			activeRoutesPayload = payload;
+			if (payload.app === app && payload.inspectorId === routerInspectorId) refreshRoutesView();
+		});
+		/**
+		* Display information about the currently selected route record
+		*/
+		api.on.getInspectorState((payload) => {
+			if (payload.app === app && payload.inspectorId === routerInspectorId) {
+				const route = matcher.getRoutes().find((route$1) => route$1.record.__vd_id === payload.nodeId);
+				if (route) payload.state = { options: formatRouteRecordMatcherForStateInspector(route) };
+			}
+		});
+		api.sendInspectorTree(routerInspectorId);
+		api.sendInspectorState(routerInspectorId);
+	});
+}
+function modifierForKey(key) {
+	if (key.optional) return key.repeatable ? "*" : "?";
+	else return key.repeatable ? "+" : "";
+}
+function formatRouteRecordMatcherForStateInspector(route) {
+	const { record } = route;
+	const fields = [{
+		editable: false,
+		key: "path",
+		value: record.path
+	}];
+	if (record.name != null) fields.push({
+		editable: false,
+		key: "name",
+		value: record.name
+	});
+	fields.push({
+		editable: false,
+		key: "regexp",
+		value: route.re
+	});
+	if (route.keys.length) fields.push({
+		editable: false,
+		key: "keys",
+		value: { _custom: {
+			type: null,
+			readOnly: true,
+			display: route.keys.map((key) => `${key.name}${modifierForKey(key)}`).join(" "),
+			tooltip: "Param keys",
+			value: route.keys
+		} }
+	});
+	if (record.redirect != null) fields.push({
+		editable: false,
+		key: "redirect",
+		value: record.redirect
+	});
+	if (route.alias.length) fields.push({
+		editable: false,
+		key: "aliases",
+		value: route.alias.map((alias) => alias.record.path)
+	});
+	if (Object.keys(route.record.meta).length) fields.push({
+		editable: false,
+		key: "meta",
+		value: route.record.meta
+	});
+	fields.push({
+		key: "score",
+		editable: false,
+		value: { _custom: {
+			type: null,
+			readOnly: true,
+			display: route.score.map((score) => score.join(", ")).join(" | "),
+			tooltip: "Score used to sort routes",
+			value: route.score
+		} }
+	});
+	return fields;
+}
+/**
+* Extracted from tailwind palette
+*/
+const PINK_500 = 15485081;
+const BLUE_600 = 2450411;
+const LIME_500 = 8702998;
+const CYAN_400 = 2282478;
+const ORANGE_400 = 16486972;
+const DARK = 6710886;
+const RED_100 = 16704226;
+const RED_700 = 12131356;
+function formatRouteRecordForInspector(route) {
+	const tags = [];
+	const { record } = route;
+	if (record.name != null) tags.push({
+		label: String(record.name),
+		textColor: 0,
+		backgroundColor: CYAN_400
+	});
+	if (record.aliasOf) tags.push({
+		label: "alias",
+		textColor: 0,
+		backgroundColor: ORANGE_400
+	});
+	if (route.__vd_match) tags.push({
+		label: "matches",
+		textColor: 0,
+		backgroundColor: PINK_500
+	});
+	if (route.__vd_exactActive) tags.push({
+		label: "exact",
+		textColor: 0,
+		backgroundColor: LIME_500
+	});
+	if (route.__vd_active) tags.push({
+		label: "active",
+		textColor: 0,
+		backgroundColor: BLUE_600
+	});
+	if (record.redirect) tags.push({
+		label: typeof record.redirect === "string" ? `redirect: ${record.redirect}` : "redirects",
+		textColor: 16777215,
+		backgroundColor: DARK
+	});
+	let id = record.__vd_id;
+	if (id == null) {
+		id = String(routeRecordId++);
+		record.__vd_id = id;
+	}
+	return {
+		id,
+		label: record.path,
+		tags,
+		children: route.children.map(formatRouteRecordForInspector)
+	};
+}
+let routeRecordId = 0;
+const EXTRACT_REGEXP_RE = /^\/(.*)\/([a-z]*)$/;
+function markRouteRecordActive(route, currentRoute) {
+	const isExactActive = currentRoute.matched.length && isSameRouteRecord(currentRoute.matched[currentRoute.matched.length - 1], route.record);
+	route.__vd_exactActive = route.__vd_active = isExactActive;
+	if (!isExactActive) route.__vd_active = currentRoute.matched.some((match) => isSameRouteRecord(match, route.record));
+	route.children.forEach((childRoute) => markRouteRecordActive(childRoute, currentRoute));
+}
+function resetMatchStateOnRouteRecord(route) {
+	route.__vd_match = false;
+	route.children.forEach(resetMatchStateOnRouteRecord);
+}
+function isRouteMatching(route, filter) {
+	const found = String(route.re).match(EXTRACT_REGEXP_RE);
+	route.__vd_match = false;
+	if (!found || found.length < 3) return false;
+	if (new RegExp(found[1].replace(/\$$/, ""), found[2]).test(filter)) {
+		route.children.forEach((child) => isRouteMatching(child, filter));
+		if (route.record.path !== "/" || filter === "/") {
+			route.__vd_match = route.re.test(filter);
+			return true;
+		}
+		return false;
+	}
+	const path = route.record.path.toLowerCase();
+	const decodedPath = decode(path);
+	if (!filter.startsWith("/") && (decodedPath.includes(filter) || path.includes(filter))) return true;
+	if (decodedPath.startsWith(filter) || path.startsWith(filter)) return true;
+	if (route.record.name && String(route.record.name).includes(filter)) return true;
+	return route.children.some((child) => isRouteMatching(child, filter));
+}
+function omit(obj, keys) {
+	const ret = {};
+	for (const key in obj) if (!keys.includes(key)) ret[key] = obj[key];
+	return ret;
+}
+
+//#endregion
+
+
+/***/ }),
+
+/***/ "./node_modules/vue-router/dist/vue-router.mjs":
+/*!*****************************************************!*\
+  !*** ./node_modules/vue-router/dist/vue-router.mjs ***!
+  \*****************************************************/
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   NavigationFailureType: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.v),
+/* harmony export */   RouterLink: () => (/* binding */ RouterLink),
+/* harmony export */   RouterView: () => (/* binding */ RouterView),
+/* harmony export */   START_LOCATION: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.P),
+/* harmony export */   createMemoryHistory: () => (/* binding */ createMemoryHistory),
+/* harmony export */   createRouter: () => (/* binding */ createRouter),
+/* harmony export */   createRouterMatcher: () => (/* binding */ createRouterMatcher),
+/* harmony export */   createWebHashHistory: () => (/* binding */ createWebHashHistory),
+/* harmony export */   createWebHistory: () => (/* binding */ createWebHistory),
+/* harmony export */   isNavigationFailure: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b),
+/* harmony export */   loadRouteLocation: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.a),
+/* harmony export */   matchedRouteKey: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.l),
+/* harmony export */   onBeforeRouteLeave: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.o),
+/* harmony export */   onBeforeRouteUpdate: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.s),
+/* harmony export */   parseQuery: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.h),
+/* harmony export */   routeLocationKey: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.u),
+/* harmony export */   routerKey: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.d),
+/* harmony export */   routerViewLocationKey: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.f),
+/* harmony export */   stringifyQuery: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.g),
+/* harmony export */   useLink: () => (/* binding */ useLink),
+/* harmony export */   useRoute: () => (/* binding */ useRoute),
+/* harmony export */   useRouter: () => (/* binding */ useRouter),
+/* harmony export */   viewDepthKey: () => (/* reexport safe */ _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.p)
+/* harmony export */ });
+/* harmony import */ var _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./devtools-C3Hva4Qk.mjs */ "./node_modules/vue-router/dist/devtools-C3Hva4Qk.mjs");
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/*!
+ * vue-router v4.6.5
+ * (c) 2026 Eduardo San Martin Morote
+ * @license MIT
+ */
+
+
+
+//#region src/history/html5.ts
+let createBaseLocation = () => location.protocol + "//" + location.host;
+/**
+* Creates a normalized history location from a window.location object
+* @param base - The base path
+* @param location - The window.location object
+*/
+function createCurrentLocation(base, location$1) {
+	const { pathname, search, hash } = location$1;
+	const hashPos = base.indexOf("#");
+	if (hashPos > -1) {
+		let slicePos = hash.includes(base.slice(hashPos)) ? base.slice(hashPos).length : 1;
+		let pathFromHash = hash.slice(slicePos);
+		if (pathFromHash[0] !== "/") pathFromHash = "/" + pathFromHash;
+		return (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.V)(pathFromHash, "");
+	}
+	return (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.V)(pathname, base) + search + hash;
+}
+function useHistoryListeners(base, historyState, currentLocation, replace) {
+	let listeners = [];
+	let teardowns = [];
+	let pauseState = null;
+	const popStateHandler = ({ state }) => {
+		const to = createCurrentLocation(base, location);
+		const from = currentLocation.value;
+		const fromState = historyState.value;
+		let delta = 0;
+		if (state) {
+			currentLocation.value = to;
+			historyState.value = state;
+			if (pauseState && pauseState === from) {
+				pauseState = null;
+				return;
+			}
+			delta = fromState ? state.position - fromState.position : 0;
+		} else replace(to);
+		listeners.forEach((listener) => {
+			listener(currentLocation.value, from, {
+				delta,
+				type: _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.k.pop,
+				direction: delta ? delta > 0 ? _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.O.forward : _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.O.back : _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.O.unknown
+			});
+		});
+	};
+	function pauseListeners() {
+		pauseState = currentLocation.value;
+	}
+	function listen(callback) {
+		listeners.push(callback);
+		const teardown = () => {
+			const index = listeners.indexOf(callback);
+			if (index > -1) listeners.splice(index, 1);
+		};
+		teardowns.push(teardown);
+		return teardown;
+	}
+	function beforeUnloadListener() {
+		if (document.visibilityState === "hidden") {
+			const { history: history$1 } = window;
+			if (!history$1.state) return;
+			history$1.replaceState((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, history$1.state, { scroll: (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.C)() }), "");
+		}
+	}
+	function destroy() {
+		for (const teardown of teardowns) teardown();
+		teardowns = [];
+		window.removeEventListener("popstate", popStateHandler);
+		window.removeEventListener("pagehide", beforeUnloadListener);
+		document.removeEventListener("visibilitychange", beforeUnloadListener);
+	}
+	window.addEventListener("popstate", popStateHandler);
+	window.addEventListener("pagehide", beforeUnloadListener);
+	document.addEventListener("visibilitychange", beforeUnloadListener);
+	return {
+		pauseListeners,
+		listen,
+		destroy
+	};
+}
+/**
+* Creates a state object
+*/
+function buildState(back, current, forward, replaced = false, computeScroll = false) {
+	return {
+		back,
+		current,
+		forward,
+		replaced,
+		position: window.history.length,
+		scroll: computeScroll ? (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.C)() : null
+	};
+}
+function useHistoryStateNavigation(base) {
+	const { history: history$1, location: location$1 } = window;
+	const currentLocation = { value: createCurrentLocation(base, location$1) };
+	const historyState = { value: history$1.state };
+	if (!historyState.value) changeLocation(currentLocation.value, {
+		back: null,
+		current: currentLocation.value,
+		forward: null,
+		position: history$1.length - 1,
+		replaced: true,
+		scroll: null
+	}, true);
+	function changeLocation(to, state, replace$1) {
+		/**
+		* if a base tag is provided, and we are on a normal domain, we have to
+		* respect the provided `base` attribute because pushState() will use it and
+		* potentially erase anything before the `#` like at
+		* https://github.com/vuejs/router/issues/685 where a base of
+		* `/folder/#` but a base of `/` would erase the `/folder/` section. If
+		* there is no host, the `<base>` tag makes no sense and if there isn't a
+		* base tag we can just use everything after the `#`.
+		*/
+		const hashIndex = base.indexOf("#");
+		const url = hashIndex > -1 ? (location$1.host && document.querySelector("base") ? base : base.slice(hashIndex)) + to : createBaseLocation() + base + to;
+		try {
+			history$1[replace$1 ? "replaceState" : "pushState"](state, "", url);
+			historyState.value = state;
+		} catch (err) {
+			if (true) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)("Error with push/replace State", err);
+			else {}
+			location$1[replace$1 ? "replace" : "assign"](url);
+		}
+	}
+	function replace(to, data) {
+		changeLocation(to, (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, history$1.state, buildState(historyState.value.back, to, historyState.value.forward, true), data, { position: historyState.value.position }), true);
+		currentLocation.value = to;
+	}
+	function push(to, data) {
+		const currentState = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, historyState.value, history$1.state, {
+			forward: to,
+			scroll: (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.C)()
+		});
+		if ( true && !history$1.state) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)("history.state seems to have been manually replaced without preserving the necessary values. Make sure to preserve existing history state if you are manually calling history.replaceState:\n\nhistory.replaceState(history.state, '', url)\n\nYou can find more information at https://router.vuejs.org/guide/migration/#Usage-of-history-state");
+		changeLocation(currentState.current, currentState, true);
+		changeLocation(to, (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, buildState(currentLocation.value, to, null), { position: currentState.position + 1 }, data), false);
+		currentLocation.value = to;
+	}
+	return {
+		location: currentLocation,
+		state: historyState,
+		push,
+		replace
+	};
+}
+/**
+* Creates an HTML5 history. Most common history for single page applications.
+*
+* @param base -
+*/
+function createWebHistory(base) {
+	base = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.M)(base);
+	const historyNavigation = useHistoryStateNavigation(base);
+	const historyListeners = useHistoryListeners(base, historyNavigation.state, historyNavigation.location, historyNavigation.replace);
+	function go(delta, triggerListeners = true) {
+		if (!triggerListeners) historyListeners.pauseListeners();
+		history.go(delta);
+	}
+	const routerHistory = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({
+		location: "",
+		base,
+		go,
+		createHref: _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.j.bind(null, base)
+	}, historyNavigation, historyListeners);
+	Object.defineProperty(routerHistory, "location", {
+		enumerable: true,
+		get: () => historyNavigation.location.value
+	});
+	Object.defineProperty(routerHistory, "state", {
+		enumerable: true,
+		get: () => historyNavigation.state.value
+	});
+	return routerHistory;
+}
+
+//#endregion
+//#region src/history/memory.ts
+/**
+* Creates an in-memory based history. The main purpose of this history is to handle SSR. It starts in a special location that is nowhere.
+* It's up to the user to replace that location with the starter location by either calling `router.push` or `router.replace`.
+*
+* @param base - Base applied to all urls, defaults to '/'
+* @returns a history object that can be passed to the router constructor
+*/
+function createMemoryHistory(base = "") {
+	let listeners = [];
+	let queue = [[_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.A, {}]];
+	let position = 0;
+	base = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.M)(base);
+	function setLocation(location$1, state = {}) {
+		position++;
+		if (position !== queue.length) queue.splice(position);
+		queue.push([location$1, state]);
+	}
+	function triggerListeners(to, from, { direction, delta }) {
+		const info = {
+			direction,
+			delta,
+			type: _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.k.pop
+		};
+		for (const callback of listeners) callback(to, from, info);
+	}
+	const routerHistory = {
+		location: _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.A,
+		state: {},
+		base,
+		createHref: _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.j.bind(null, base),
+		replace(to, state) {
+			queue.splice(position--, 1);
+			setLocation(to, state);
+		},
+		push(to, state) {
+			setLocation(to, state);
+		},
+		listen(callback) {
+			listeners.push(callback);
+			return () => {
+				const index = listeners.indexOf(callback);
+				if (index > -1) listeners.splice(index, 1);
+			};
+		},
+		destroy() {
+			listeners = [];
+			queue = [[_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.A, {}]];
+			position = 0;
+		},
+		go(delta, shouldTrigger = true) {
+			const from = this.location;
+			const direction = delta < 0 ? _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.O.back : _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.O.forward;
+			position = Math.max(0, Math.min(position + delta, queue.length - 1));
+			if (shouldTrigger) triggerListeners(this.location, from, {
+				direction,
+				delta
+			});
+		}
+	};
+	Object.defineProperty(routerHistory, "location", {
+		enumerable: true,
+		get: () => queue[position][0]
+	});
+	Object.defineProperty(routerHistory, "state", {
+		enumerable: true,
+		get: () => queue[position][1]
+	});
+	return routerHistory;
+}
+
+//#endregion
+//#region src/history/hash.ts
+/**
+* Creates a hash history. Useful for web applications with no host (e.g. `file://`) or when configuring a server to
+* handle any URL is not possible.
+*
+* @param base - optional base to provide. Defaults to `location.pathname + location.search` If there is a `<base>` tag
+* in the `head`, its value will be ignored in favor of this parameter **but note it affects all the history.pushState()
+* calls**, meaning that if you use a `<base>` tag, it's `href` value **has to match this parameter** (ignoring anything
+* after the `#`).
+*
+* @example
+* ```js
+* // at https://example.com/folder
+* createWebHashHistory() // gives a url of `https://example.com/folder#`
+* createWebHashHistory('/folder/') // gives a url of `https://example.com/folder/#`
+* // if the `#` is provided in the base, it won't be added by `createWebHashHistory`
+* createWebHashHistory('/folder/#/app/') // gives a url of `https://example.com/folder/#/app/`
+* // you should avoid doing this because it changes the original url and breaks copying urls
+* createWebHashHistory('/other-folder/') // gives a url of `https://example.com/other-folder/#`
+*
+* // at file:///usr/etc/folder/index.html
+* // for locations with no `host`, the base is ignored
+* createWebHashHistory('/iAmIgnored') // gives a url of `file:///usr/etc/folder/index.html#`
+* ```
+*/
+function createWebHashHistory(base) {
+	base = location.host ? base || location.pathname + location.search : "";
+	if (!base.includes("#")) base += "#";
+	if ( true && !base.endsWith("#/") && !base.endsWith("#")) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`A hash base must end with a "#":\n"${base}" should be "${base.replace(/#.*$/, "#")}".`);
+	return createWebHistory(base);
+}
+
+//#endregion
+//#region src/matcher/pathTokenizer.ts
+let TokenType = /* @__PURE__ */ function(TokenType$1) {
+	TokenType$1[TokenType$1["Static"] = 0] = "Static";
+	TokenType$1[TokenType$1["Param"] = 1] = "Param";
+	TokenType$1[TokenType$1["Group"] = 2] = "Group";
+	return TokenType$1;
+}({});
+var TokenizerState = /* @__PURE__ */ function(TokenizerState$1) {
+	TokenizerState$1[TokenizerState$1["Static"] = 0] = "Static";
+	TokenizerState$1[TokenizerState$1["Param"] = 1] = "Param";
+	TokenizerState$1[TokenizerState$1["ParamRegExp"] = 2] = "ParamRegExp";
+	TokenizerState$1[TokenizerState$1["ParamRegExpEnd"] = 3] = "ParamRegExpEnd";
+	TokenizerState$1[TokenizerState$1["EscapeNext"] = 4] = "EscapeNext";
+	return TokenizerState$1;
+}(TokenizerState || {});
+const ROOT_TOKEN = {
+	type: TokenType.Static,
+	value: ""
+};
+const VALID_PARAM_RE = /[a-zA-Z0-9_]/;
+function tokenizePath(path) {
+	if (!path) return [[]];
+	if (path === "/") return [[ROOT_TOKEN]];
+	if (!path.startsWith("/")) throw new Error( true ? `Route paths should start with a "/": "${path}" should be "/${path}".` : 0);
+	function crash(message) {
+		throw new Error(`ERR (${state})/"${buffer}": ${message}`);
+	}
+	let state = TokenizerState.Static;
+	let previousState = state;
+	const tokens = [];
+	let segment;
+	function finalizeSegment() {
+		if (segment) tokens.push(segment);
+		segment = [];
+	}
+	let i = 0;
+	let char;
+	let buffer = "";
+	let customRe = "";
+	function consumeBuffer() {
+		if (!buffer) return;
+		if (state === TokenizerState.Static) segment.push({
+			type: TokenType.Static,
+			value: buffer
+		});
+		else if (state === TokenizerState.Param || state === TokenizerState.ParamRegExp || state === TokenizerState.ParamRegExpEnd) {
+			if (segment.length > 1 && (char === "*" || char === "+")) crash(`A repeatable param (${buffer}) must be alone in its segment. eg: '/:ids+.`);
+			segment.push({
+				type: TokenType.Param,
+				value: buffer,
+				regexp: customRe,
+				repeatable: char === "*" || char === "+",
+				optional: char === "*" || char === "?"
+			});
+		} else crash("Invalid state to consume buffer");
+		buffer = "";
+	}
+	function addCharToBuffer() {
+		buffer += char;
+	}
+	while (i < path.length) {
+		char = path[i++];
+		if (char === "\\" && state !== TokenizerState.ParamRegExp) {
+			previousState = state;
+			state = TokenizerState.EscapeNext;
+			continue;
+		}
+		switch (state) {
+			case TokenizerState.Static:
+				if (char === "/") {
+					if (buffer) consumeBuffer();
+					finalizeSegment();
+				} else if (char === ":") {
+					consumeBuffer();
+					state = TokenizerState.Param;
+				} else addCharToBuffer();
+				break;
+			case TokenizerState.EscapeNext:
+				addCharToBuffer();
+				state = previousState;
+				break;
+			case TokenizerState.Param:
+				if (char === "(") state = TokenizerState.ParamRegExp;
+				else if (VALID_PARAM_RE.test(char)) addCharToBuffer();
+				else {
+					consumeBuffer();
+					state = TokenizerState.Static;
+					if (char !== "*" && char !== "?" && char !== "+") i--;
+				}
+				break;
+			case TokenizerState.ParamRegExp:
+				if (char === ")") if (customRe[customRe.length - 1] == "\\") customRe = customRe.slice(0, -1) + char;
+				else state = TokenizerState.ParamRegExpEnd;
+				else customRe += char;
+				break;
+			case TokenizerState.ParamRegExpEnd:
+				consumeBuffer();
+				state = TokenizerState.Static;
+				if (char !== "*" && char !== "?" && char !== "+") i--;
+				customRe = "";
+				break;
+			default:
+				crash("Unknown state");
+				break;
+		}
+	}
+	if (state === TokenizerState.ParamRegExp) crash(`Unfinished custom RegExp for param "${buffer}"`);
+	consumeBuffer();
+	finalizeSegment();
+	return tokens;
+}
+
+//#endregion
+//#region src/matcher/pathParserRanker.ts
+const BASE_PARAM_PATTERN = "[^/]+?";
+const BASE_PATH_PARSER_OPTIONS = {
+	sensitive: false,
+	strict: false,
+	start: true,
+	end: true
+};
+var PathScore = /* @__PURE__ */ function(PathScore$1) {
+	PathScore$1[PathScore$1["_multiplier"] = 10] = "_multiplier";
+	PathScore$1[PathScore$1["Root"] = 90] = "Root";
+	PathScore$1[PathScore$1["Segment"] = 40] = "Segment";
+	PathScore$1[PathScore$1["SubSegment"] = 30] = "SubSegment";
+	PathScore$1[PathScore$1["Static"] = 40] = "Static";
+	PathScore$1[PathScore$1["Dynamic"] = 20] = "Dynamic";
+	PathScore$1[PathScore$1["BonusCustomRegExp"] = 10] = "BonusCustomRegExp";
+	PathScore$1[PathScore$1["BonusWildcard"] = -50] = "BonusWildcard";
+	PathScore$1[PathScore$1["BonusRepeatable"] = -20] = "BonusRepeatable";
+	PathScore$1[PathScore$1["BonusOptional"] = -8] = "BonusOptional";
+	PathScore$1[PathScore$1["BonusStrict"] = .7000000000000001] = "BonusStrict";
+	PathScore$1[PathScore$1["BonusCaseSensitive"] = .25] = "BonusCaseSensitive";
+	return PathScore$1;
+}(PathScore || {});
+const REGEX_CHARS_RE = /[.+*?^${}()[\]/\\|]/g;
+/**
+* Creates a path parser from an array of Segments (a segment is an array of Tokens)
+*
+* @param segments - array of segments returned by tokenizePath
+* @param extraOptions - optional options for the regexp
+* @returns a PathParser
+*/
+function tokensToParser(segments, extraOptions) {
+	const options = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, BASE_PATH_PARSER_OPTIONS, extraOptions);
+	const score = [];
+	let pattern = options.start ? "^" : "";
+	const keys = [];
+	const hasBackreference = segments.some((segment) => segment.some((token) => token.type === TokenType.Param && /\\[1-9k]/.test(token.regexp || "")));
+	for (const segment of segments) {
+		const segmentScores = segment.length ? [] : [PathScore.Root];
+		if (options.strict && !segment.length) pattern += "/";
+		for (let tokenIndex = 0; tokenIndex < segment.length; tokenIndex++) {
+			const token = segment[tokenIndex];
+			let subSegmentScore = PathScore.Segment + (options.sensitive ? PathScore.BonusCaseSensitive : 0);
+			if (token.type === TokenType.Static) {
+				if (!tokenIndex) pattern += "/";
+				pattern += token.value.replace(REGEX_CHARS_RE, "\\$&");
+				subSegmentScore += PathScore.Static;
+			} else if (token.type === TokenType.Param) {
+				const { value, repeatable, optional, regexp } = token;
+				keys.push({
+					name: value,
+					repeatable,
+					optional
+				});
+				const re$1 = regexp ? regexp : BASE_PARAM_PATTERN;
+				if (re$1 !== BASE_PARAM_PATTERN) {
+					subSegmentScore += PathScore.BonusCustomRegExp;
+					try {
+						`${re$1}`;
+					} catch (err) {
+						throw new Error(`Invalid custom RegExp for param "${value}" (${re$1}): ` + err.message);
+					}
+				}
+				let subPattern = repeatable ? `((?:${re$1})(?:/(?:${re$1}))*)` : `(${re$1})`;
+				const next = segment[tokenIndex + 1];
+				const afterNext = segment[tokenIndex + 2];
+				if (!hasBackreference && !regexp && !repeatable && afterNext && afterNext.type === TokenType.Param && !afterNext.regexp && next.type === TokenType.Static) subPattern = `([^/](?:(?!${next.value.replace(REGEX_CHARS_RE, "\\$&")})[^/])*)`;
+				if (!tokenIndex) subPattern = optional && segment.length < 2 ? `(?:/${subPattern})` : "/" + subPattern;
+				if (optional) subPattern += "?";
+				pattern += subPattern;
+				subSegmentScore += PathScore.Dynamic;
+				if (optional) subSegmentScore += PathScore.BonusOptional;
+				if (repeatable) subSegmentScore += PathScore.BonusRepeatable;
+				if (re$1 === ".*") subSegmentScore += PathScore.BonusWildcard;
+			}
+			segmentScores.push(subSegmentScore);
+		}
+		score.push(segmentScores);
+	}
+	if (options.strict && options.end) {
+		const i = score.length - 1;
+		score[i][score[i].length - 1] += PathScore.BonusStrict;
+	}
+	if (!options.strict) pattern += "/?";
+	if (options.end) pattern += "$";
+	else if (options.strict && !pattern.endsWith("/")) pattern += "(?:/|$)";
+	const re = new RegExp(pattern, options.sensitive ? "" : "i");
+	function parse(path) {
+		const match = path.match(re);
+		const params = {};
+		if (!match) return null;
+		for (let i = 1; i < match.length; i++) {
+			const value = match[i] || "";
+			const key = keys[i - 1];
+			params[key.name] = value && key.repeatable ? value.split("/") : value;
+		}
+		return params;
+	}
+	function stringify(params) {
+		let path = "";
+		let avoidDuplicatedSlash = false;
+		for (const segment of segments) {
+			if (!avoidDuplicatedSlash || !path.endsWith("/")) path += "/";
+			avoidDuplicatedSlash = false;
+			for (const token of segment) if (token.type === TokenType.Static) path += token.value;
+			else if (token.type === TokenType.Param) {
+				const { value, repeatable, optional } = token;
+				const param = value in params ? params[value] : "";
+				if ((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.X)(param) && !repeatable) throw new Error(`Provided param "${value}" is an array but it is not repeatable (* or + modifiers)`);
+				const text = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.X)(param) ? param.join("/") : param;
+				if (!text) if (optional) {
+					if (segment.length < 2) if (path.endsWith("/")) path = path.slice(0, -1);
+					else avoidDuplicatedSlash = true;
+				} else throw new Error(`Missing required param "${value}"`);
+				path += text;
+			}
+		}
+		return path || "/";
+	}
+	return {
+		re,
+		score,
+		keys,
+		parse,
+		stringify
+	};
+}
+/**
+* Compares an array of numbers as used in PathParser.score and returns a
+* number. This function can be used to `sort` an array
+*
+* @param a - first array of numbers
+* @param b - second array of numbers
+* @returns 0 if both are equal, < 0 if a should be sorted first, > 0 if b
+* should be sorted first
+*/
+function compareScoreArray(a, b) {
+	let i = 0;
+	while (i < a.length && i < b.length) {
+		const diff = b[i] - a[i];
+		if (diff) return diff;
+		i++;
+	}
+	if (a.length < b.length) return a.length === 1 && a[0] === PathScore.Static + PathScore.Segment ? -1 : 1;
+	else if (a.length > b.length) return b.length === 1 && b[0] === PathScore.Static + PathScore.Segment ? 1 : -1;
+	return 0;
+}
+/**
+* Compare function that can be used with `sort` to sort an array of PathParser
+*
+* @param a - first PathParser
+* @param b - second PathParser
+* @returns 0 if both are equal, < 0 if a should be sorted first, > 0 if b
+*/
+function comparePathParserScore(a, b) {
+	let i = 0;
+	const aScore = a.score;
+	const bScore = b.score;
+	while (i < aScore.length && i < bScore.length) {
+		const comp = compareScoreArray(aScore[i], bScore[i]);
+		if (comp) return comp;
+		i++;
+	}
+	if (Math.abs(bScore.length - aScore.length) === 1) {
+		if (isLastScoreNegative(aScore)) return 1;
+		if (isLastScoreNegative(bScore)) return -1;
+	}
+	return bScore.length - aScore.length;
+}
+/**
+* This allows detecting splats at the end of a path: /home/:id(.*)*
+*
+* @param score - score to check
+* @returns true if the last entry is negative
+*/
+function isLastScoreNegative(score) {
+	const last = score[score.length - 1];
+	return score.length > 0 && last[last.length - 1] < 0;
+}
+const PATH_PARSER_OPTIONS_DEFAULTS = {
+	strict: false,
+	end: true,
+	sensitive: false
+};
+
+//#endregion
+//#region src/matcher/pathMatcher.ts
+function createRouteRecordMatcher(record, parent, options) {
+	const parser = tokensToParser(tokenizePath(record.path), options);
+	if (true) {
+		const existingKeys = /* @__PURE__ */ new Set();
+		for (const key of parser.keys) {
+			if (existingKeys.has(key.name)) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Found duplicated params with name "${key.name}" for path "${record.path}". Only the last one will be available on "$route.params".`);
+			existingKeys.add(key.name);
+		}
+	}
+	const matcher = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)(parser, {
+		record,
+		parent,
+		children: [],
+		alias: []
+	});
+	if (parent) {
+		if (!matcher.record.aliasOf === !parent.record.aliasOf) parent.children.push(matcher);
+	}
+	return matcher;
+}
+
+//#endregion
+//#region src/matcher/index.ts
+/**
+* Creates a Router Matcher.
+*
+* @internal
+* @param routes - array of initial routes
+* @param globalOptions - global route options
+*/
+function createRouterMatcher(routes, globalOptions) {
+	const matchers = [];
+	const matcherMap = /* @__PURE__ */ new Map();
+	globalOptions = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.Z)(PATH_PARSER_OPTIONS_DEFAULTS, globalOptions);
+	function getRecordMatcher(name) {
+		return matcherMap.get(name);
+	}
+	function addRoute(record, parent, originalRecord) {
+		const isRootAdd = !originalRecord;
+		const mainNormalizedRecord = normalizeRouteRecord(record);
+		if (true) checkChildMissingNameWithEmptyPath(mainNormalizedRecord, parent);
+		mainNormalizedRecord.aliasOf = originalRecord && originalRecord.record;
+		const options = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.Z)(globalOptions, record);
+		const normalizedRecords = [mainNormalizedRecord];
+		if ("alias" in record) {
+			const aliases = typeof record.alias === "string" ? [record.alias] : record.alias;
+			for (const alias of aliases) normalizedRecords.push(normalizeRouteRecord((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, mainNormalizedRecord, {
+				components: originalRecord ? originalRecord.record.components : mainNormalizedRecord.components,
+				path: alias,
+				aliasOf: originalRecord ? originalRecord.record : mainNormalizedRecord
+			})));
+		}
+		let matcher;
+		let originalMatcher;
+		for (const normalizedRecord of normalizedRecords) {
+			const { path } = normalizedRecord;
+			if (parent && path[0] !== "/") {
+				const parentPath = parent.record.path;
+				const connectingSlash = parentPath[parentPath.length - 1] === "/" ? "" : "/";
+				normalizedRecord.path = parent.record.path + (path && connectingSlash + path);
+			}
+			if ( true && normalizedRecord.path === "*") throw new Error("Catch all routes (\"*\") must now be defined using a param with a custom regexp.\nSee more at https://router.vuejs.org/guide/migration/#Removed-star-or-catch-all-routes.");
+			matcher = createRouteRecordMatcher(normalizedRecord, parent, options);
+			if ( true && parent && path[0] === "/") checkMissingParamsInAbsolutePath(matcher, parent);
+			if (originalRecord) {
+				originalRecord.alias.push(matcher);
+				if (true) checkSameParams(originalRecord, matcher);
+			} else {
+				originalMatcher = originalMatcher || matcher;
+				if (originalMatcher !== matcher) originalMatcher.alias.push(matcher);
+				if (isRootAdd && record.name && !isAliasRecord(matcher)) {
+					if (true) checkSameNameAsAncestor(record, parent);
+					removeRoute(record.name);
+				}
+			}
+			if (isMatchable(matcher)) insertMatcher(matcher);
+			if (mainNormalizedRecord.children) {
+				const children = mainNormalizedRecord.children;
+				for (let i = 0; i < children.length; i++) addRoute(children[i], matcher, originalRecord && originalRecord.children[i]);
+			}
+			originalRecord = originalRecord || matcher;
+		}
+		return originalMatcher ? () => {
+			removeRoute(originalMatcher);
+		} : _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.Q;
+	}
+	function removeRoute(matcherRef) {
+		if ((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.S)(matcherRef)) {
+			const matcher = matcherMap.get(matcherRef);
+			if (matcher) {
+				matcherMap.delete(matcherRef);
+				matchers.splice(matchers.indexOf(matcher), 1);
+				matcher.children.forEach(removeRoute);
+				matcher.alias.forEach(removeRoute);
+			}
+		} else {
+			const index = matchers.indexOf(matcherRef);
+			if (index > -1) {
+				matchers.splice(index, 1);
+				if (matcherRef.record.name) matcherMap.delete(matcherRef.record.name);
+				matcherRef.children.forEach(removeRoute);
+				matcherRef.alias.forEach(removeRoute);
+			}
+		}
+	}
+	function getRoutes() {
+		return matchers;
+	}
+	function insertMatcher(matcher) {
+		const index = findInsertionIndex(matcher, matchers);
+		matchers.splice(index, 0, matcher);
+		if (matcher.record.name && !isAliasRecord(matcher)) matcherMap.set(matcher.record.name, matcher);
+	}
+	function resolve(location$1, currentLocation) {
+		let matcher;
+		let params = {};
+		let path;
+		let name;
+		if ("name" in location$1 && location$1.name) {
+			matcher = matcherMap.get(location$1.name);
+			if (!matcher) throw (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.y)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.MATCHER_NOT_FOUND, { location: location$1 });
+			if (true) {
+				const invalidParams = Object.keys(location$1.params || {}).filter((paramName) => !matcher.keys.find((k) => k.name === paramName));
+				if (invalidParams.length) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Discarded invalid param(s) "${invalidParams.join("\", \"")}" when navigating. See https://github.com/vuejs/router/blob/main/packages/router/CHANGELOG.md#414-2022-08-22 for more details.`);
+			}
+			name = matcher.record.name;
+			params = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)(pickParams(currentLocation.params, matcher.keys.filter((k) => !k.optional).concat(matcher.parent ? matcher.parent.keys.filter((k) => k.optional) : []).map((k) => k.name)), location$1.params && pickParams(location$1.params, matcher.keys.map((k) => k.name)));
+			path = matcher.stringify(params);
+		} else if (location$1.path != null) {
+			path = location$1.path;
+			if ( true && !path.startsWith("/")) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`The Matcher cannot resolve relative paths but received "${path}". Unless you directly called \`matcher.resolve("${path}")\`, this is probably a bug in vue-router. Please open an issue at https://github.com/vuejs/router/issues/new/choose.`);
+			matcher = matchers.find((m) => m.re.test(path));
+			if (matcher) {
+				params = matcher.parse(path);
+				name = matcher.record.name;
+			}
+		} else {
+			matcher = currentLocation.name ? matcherMap.get(currentLocation.name) : matchers.find((m) => m.re.test(currentLocation.path));
+			if (!matcher) throw (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.y)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.MATCHER_NOT_FOUND, {
+				location: location$1,
+				currentLocation
+			});
+			name = matcher.record.name;
+			params = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, currentLocation.params, location$1.params);
+			path = matcher.stringify(params);
+		}
+		const matched = [];
+		let parentMatcher = matcher;
+		while (parentMatcher) {
+			matched.unshift(parentMatcher.record);
+			parentMatcher = parentMatcher.parent;
+		}
+		return {
+			name,
+			path,
+			params,
+			matched,
+			meta: mergeMetaFields(matched)
+		};
+	}
+	routes.forEach((route) => addRoute(route));
+	function clearRoutes() {
+		matchers.length = 0;
+		matcherMap.clear();
+	}
+	return {
+		addRoute,
+		resolve,
+		removeRoute,
+		clearRoutes,
+		getRoutes,
+		getRecordMatcher
+	};
+}
+/**
+* Picks an object param to contain only specified keys.
+*
+* @param params - params object to pick from
+* @param keys - keys to pick
+*/
+function pickParams(params, keys) {
+	const newParams = {};
+	for (const key of keys) if (key in params) newParams[key] = params[key];
+	return newParams;
+}
+/**
+* Normalizes a RouteRecordRaw. Creates a copy
+*
+* @param record
+* @returns the normalized version
+*/
+function normalizeRouteRecord(record) {
+	const normalized = {
+		path: record.path,
+		redirect: record.redirect,
+		name: record.name,
+		meta: record.meta || {},
+		aliasOf: record.aliasOf,
+		beforeEnter: record.beforeEnter,
+		props: normalizeRecordProps(record),
+		children: record.children || [],
+		instances: {},
+		leaveGuards: /* @__PURE__ */ new Set(),
+		updateGuards: /* @__PURE__ */ new Set(),
+		enterCallbacks: {},
+		components: "components" in record ? record.components || null : record.component && { default: record.component }
+	};
+	Object.defineProperty(normalized, "mods", { value: {} });
+	return normalized;
+}
+/**
+* Normalize the optional `props` in a record to always be an object similar to
+* components. Also accept a boolean for components.
+* @param record
+*/
+function normalizeRecordProps(record) {
+	const propsObject = {};
+	const props = record.props || false;
+	if ("component" in record) propsObject.default = props;
+	else for (const name in record.components) propsObject[name] = typeof props === "object" ? props[name] : props;
+	return propsObject;
+}
+/**
+* Checks if a record or any of its parent is an alias
+* @param record
+*/
+function isAliasRecord(record) {
+	while (record) {
+		if (record.record.aliasOf) return true;
+		record = record.parent;
+	}
+	return false;
+}
+/**
+* Merge meta fields of an array of records
+*
+* @param matched - array of matched records
+*/
+function mergeMetaFields(matched) {
+	return matched.reduce((meta, record) => (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)(meta, record.meta), {});
+}
+function isSameParam(a, b) {
+	return a.name === b.name && a.optional === b.optional && a.repeatable === b.repeatable;
+}
+/**
+* Check if a path and its alias have the same required params
+*
+* @param a - original record
+* @param b - alias record
+*/
+function checkSameParams(a, b) {
+	for (const key of a.keys) if (!key.optional && !b.keys.find(isSameParam.bind(null, key))) return (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Alias "${b.record.path}" and the original record: "${a.record.path}" must have the exact same param named "${key.name}"`);
+	for (const key of b.keys) if (!key.optional && !a.keys.find(isSameParam.bind(null, key))) return (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Alias "${b.record.path}" and the original record: "${a.record.path}" must have the exact same param named "${key.name}"`);
+}
+/**
+* A route with a name and a child with an empty path without a name should warn when adding the route
+*
+* @param mainNormalizedRecord - RouteRecordNormalized
+* @param parent - RouteRecordMatcher
+*/
+function checkChildMissingNameWithEmptyPath(mainNormalizedRecord, parent) {
+	if (parent && parent.record.name && !mainNormalizedRecord.name && !mainNormalizedRecord.path) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`The route named "${String(parent.record.name)}" has a child without a name and an empty path. Using that name won't render the empty path child so you probably want to move the name to the child instead. If this is intentional, add a name to the child route to remove the warning.`);
+}
+function checkSameNameAsAncestor(record, parent) {
+	for (let ancestor = parent; ancestor; ancestor = ancestor.parent) if (ancestor.record.name === record.name) throw new Error(`A route named "${String(record.name)}" has been added as a ${parent === ancestor ? "child" : "descendant"} of a route with the same name. Route names must be unique and a nested route cannot use the same name as an ancestor.`);
+}
+function checkMissingParamsInAbsolutePath(record, parent) {
+	for (const key of parent.keys) if (!record.keys.find(isSameParam.bind(null, key))) return (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Absolute path "${record.record.path}" must have the exact same param named "${key.name}" as its parent "${parent.record.path}".`);
+}
+/**
+* Performs a binary search to find the correct insertion index for a new matcher.
+*
+* Matchers are primarily sorted by their score. If scores are tied then we also consider parent/child relationships,
+* with descendants coming before ancestors. If there's still a tie, new routes are inserted after existing routes.
+*
+* @param matcher - new matcher to be inserted
+* @param matchers - existing matchers
+*/
+function findInsertionIndex(matcher, matchers) {
+	let lower = 0;
+	let upper = matchers.length;
+	while (lower !== upper) {
+		const mid = lower + upper >> 1;
+		if (comparePathParserScore(matcher, matchers[mid]) < 0) upper = mid;
+		else lower = mid + 1;
+	}
+	const insertionAncestor = getInsertionAncestor(matcher);
+	if (insertionAncestor) {
+		upper = matchers.lastIndexOf(insertionAncestor, upper - 1);
+		if ( true && upper < 0) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Finding ancestor route "${insertionAncestor.record.path}" failed for "${matcher.record.path}"`);
+	}
+	return upper;
+}
+function getInsertionAncestor(matcher) {
+	let ancestor = matcher;
+	while (ancestor = ancestor.parent) if (isMatchable(ancestor) && comparePathParserScore(matcher, ancestor) === 0) return ancestor;
+}
+/**
+* Checks if a matcher can be reachable. This means if it's possible to reach it as a route. For example, routes without
+* a component, or name, or redirect, are just used to group other routes.
+* @param matcher
+* @param matcher.record record of the matcher
+* @returns
+*/
+function isMatchable({ record }) {
+	return !!(record.name || record.components && Object.keys(record.components).length || record.redirect);
+}
+
+//#endregion
+//#region src/RouterLink.ts
+/**
+* Returns the internal behavior of a {@link RouterLink} without the rendering part.
+*
+* @param props - a `to` location and an optional `replace` flag
+*/
+function useLink(props) {
+	const router = (0,vue__WEBPACK_IMPORTED_MODULE_0__.inject)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.d);
+	const currentRoute = (0,vue__WEBPACK_IMPORTED_MODULE_0__.inject)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.u);
+	let hasPrevious = false;
+	let previousTo = null;
+	const route = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => {
+		const to = (0,vue__WEBPACK_IMPORTED_MODULE_0__.unref)(props.to);
+		if ( true && (!hasPrevious || to !== previousTo)) {
+			if (!(0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.x)(to)) if (hasPrevious) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Invalid value for prop "to" in useLink()\n- to:`, to, `\n- previous to:`, previousTo, `\n- props:`, props);
+			else (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Invalid value for prop "to" in useLink()\n- to:`, to, `\n- props:`, props);
+			previousTo = to;
+			hasPrevious = true;
+		}
+		return router.resolve(to);
+	});
+	const activeRecordIndex = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => {
+		const { matched } = route.value;
+		const { length } = matched;
+		const routeMatched = matched[length - 1];
+		const currentMatched = currentRoute.matched;
+		if (!routeMatched || !currentMatched.length) return -1;
+		const index = currentMatched.findIndex(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.L.bind(null, routeMatched));
+		if (index > -1) return index;
+		const parentRecordPath = getOriginalPath(matched[length - 2]);
+		return length > 1 && getOriginalPath(routeMatched) === parentRecordPath && currentMatched[currentMatched.length - 1].path !== parentRecordPath ? currentMatched.findIndex(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.L.bind(null, matched[length - 2])) : index;
+	});
+	const isActive = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => activeRecordIndex.value > -1 && includesParams(currentRoute.params, route.value.params));
+	const isExactActive = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => activeRecordIndex.value > -1 && activeRecordIndex.value === currentRoute.matched.length - 1 && (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.I)(currentRoute.params, route.value.params));
+	function navigate(e = {}) {
+		if (guardEvent(e)) {
+			const p = router[(0,vue__WEBPACK_IMPORTED_MODULE_0__.unref)(props.replace) ? "replace" : "push"]((0,vue__WEBPACK_IMPORTED_MODULE_0__.unref)(props.to)).catch(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.Q);
+			if (props.viewTransition && typeof document !== "undefined" && "startViewTransition" in document) document.startViewTransition(() => p);
+			return p;
+		}
+		return Promise.resolve();
+	}
+	if (( true) && _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.$) {
+		const instance = (0,vue__WEBPACK_IMPORTED_MODULE_0__.getCurrentInstance)();
+		if (instance) {
+			const linkContextDevtools = {
+				route: route.value,
+				isActive: isActive.value,
+				isExactActive: isExactActive.value,
+				error: null
+			};
+			instance.__vrl_devtools = instance.__vrl_devtools || [];
+			instance.__vrl_devtools.push(linkContextDevtools);
+			(0,vue__WEBPACK_IMPORTED_MODULE_0__.watchEffect)(() => {
+				linkContextDevtools.route = route.value;
+				linkContextDevtools.isActive = isActive.value;
+				linkContextDevtools.isExactActive = isExactActive.value;
+				linkContextDevtools.error = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.x)((0,vue__WEBPACK_IMPORTED_MODULE_0__.unref)(props.to)) ? null : "Invalid \"to\" value";
+			}, { flush: "post" });
+		}
+	}
+	/**
+	* NOTE: update {@link _RouterLinkI}'s `$slots` type when updating this
+	*/
+	return {
+		route,
+		href: (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => route.value.href),
+		isActive,
+		isExactActive,
+		navigate
+	};
+}
+function preferSingleVNode(vnodes) {
+	return vnodes.length === 1 ? vnodes[0] : vnodes;
+}
+const RouterLinkImpl = /* @__PURE__ */ (0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+	name: "RouterLink",
+	compatConfig: { MODE: 3 },
+	props: {
+		to: {
+			type: [String, Object],
+			required: true
+		},
+		replace: Boolean,
+		activeClass: String,
+		exactActiveClass: String,
+		custom: Boolean,
+		ariaCurrentValue: {
+			type: String,
+			default: "page"
+		},
+		viewTransition: Boolean
+	},
+	useLink,
+	setup(props, { slots }) {
+		const link = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)(useLink(props));
+		const { options } = (0,vue__WEBPACK_IMPORTED_MODULE_0__.inject)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.d);
+		const elClass = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => ({
+			[getLinkClass(props.activeClass, options.linkActiveClass, "router-link-active")]: link.isActive,
+			[getLinkClass(props.exactActiveClass, options.linkExactActiveClass, "router-link-exact-active")]: link.isExactActive
+		}));
+		return () => {
+			const children = slots.default && preferSingleVNode(slots.default(link));
+			return props.custom ? children : (0,vue__WEBPACK_IMPORTED_MODULE_0__.h)("a", {
+				"aria-current": link.isExactActive ? props.ariaCurrentValue : null,
+				href: link.href,
+				onClick: link.navigate,
+				class: elClass.value
+			}, children);
+		};
+	}
+});
+/**
+* Component to render a link that triggers a navigation on click.
+*/
+const RouterLink = RouterLinkImpl;
+function guardEvent(e) {
+	if (e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) return;
+	if (e.defaultPrevented) return;
+	if (e.button !== void 0 && e.button !== 0) return;
+	if (e.currentTarget && e.currentTarget.getAttribute) {
+		const target = e.currentTarget.getAttribute("target");
+		if (/\b_blank\b/i.test(target)) return;
+	}
+	if (e.preventDefault) e.preventDefault();
+	return true;
+}
+function includesParams(outer, inner) {
+	for (const key in inner) {
+		const innerValue = inner[key];
+		const outerValue = outer[key];
+		if (typeof innerValue === "string") {
+			if (innerValue !== outerValue) return false;
+		} else if (!(0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.X)(outerValue) || outerValue.length !== innerValue.length || innerValue.some((value, i) => value.valueOf() !== outerValue[i].valueOf())) return false;
+	}
+	return true;
+}
+/**
+* Get the original path value of a record by following its aliasOf
+* @param record
+*/
+function getOriginalPath(record) {
+	return record ? record.aliasOf ? record.aliasOf.path : record.path : "";
+}
+/**
+* Utility class to get the active class based on defaults.
+* @param propClass
+* @param globalClass
+* @param defaultClass
+*/
+const getLinkClass = (propClass, globalClass, defaultClass) => propClass != null ? propClass : globalClass != null ? globalClass : defaultClass;
+
+//#endregion
+//#region src/RouterView.ts
+const RouterViewImpl = /* @__PURE__ */ (0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+	name: "RouterView",
+	inheritAttrs: false,
+	props: {
+		name: {
+			type: String,
+			default: "default"
+		},
+		route: Object
+	},
+	compatConfig: { MODE: 3 },
+	setup(props, { attrs, slots }) {
+		 true && warnDeprecatedUsage();
+		const injectedRoute = (0,vue__WEBPACK_IMPORTED_MODULE_0__.inject)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.f);
+		const routeToDisplay = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => props.route || injectedRoute.value);
+		const injectedDepth = (0,vue__WEBPACK_IMPORTED_MODULE_0__.inject)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.p, 0);
+		const depth = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => {
+			let initialDepth = (0,vue__WEBPACK_IMPORTED_MODULE_0__.unref)(injectedDepth);
+			const { matched } = routeToDisplay.value;
+			let matchedRoute;
+			while ((matchedRoute = matched[initialDepth]) && !matchedRoute.components) initialDepth++;
+			return initialDepth;
+		});
+		const matchedRouteRef = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => routeToDisplay.value.matched[depth.value]);
+		(0,vue__WEBPACK_IMPORTED_MODULE_0__.provide)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.p, (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(() => depth.value + 1));
+		(0,vue__WEBPACK_IMPORTED_MODULE_0__.provide)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.l, matchedRouteRef);
+		(0,vue__WEBPACK_IMPORTED_MODULE_0__.provide)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.f, routeToDisplay);
+		const viewRef = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)();
+		(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(() => [
+			viewRef.value,
+			matchedRouteRef.value,
+			props.name
+		], ([instance, to, name], [oldInstance, from, oldName]) => {
+			if (to) {
+				to.instances[name] = instance;
+				if (from && from !== to && instance && instance === oldInstance) {
+					if (!to.leaveGuards.size) to.leaveGuards = from.leaveGuards;
+					if (!to.updateGuards.size) to.updateGuards = from.updateGuards;
+				}
+			}
+			if (instance && to && (!from || !(0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.L)(to, from) || !oldInstance)) (to.enterCallbacks[name] || []).forEach((callback) => callback(instance));
+		}, { flush: "post" });
+		return () => {
+			const route = routeToDisplay.value;
+			const currentName = props.name;
+			const matchedRoute = matchedRouteRef.value;
+			const ViewComponent = matchedRoute && matchedRoute.components[currentName];
+			if (!ViewComponent) return normalizeSlot(slots.default, {
+				Component: ViewComponent,
+				route
+			});
+			const routePropsOption = matchedRoute.props[currentName];
+			const routeProps = routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null;
+			const onVnodeUnmounted = (vnode) => {
+				if (vnode.component.isUnmounted) matchedRoute.instances[currentName] = null;
+			};
+			const component = (0,vue__WEBPACK_IMPORTED_MODULE_0__.h)(ViewComponent, (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, routeProps, attrs, {
+				onVnodeUnmounted,
+				ref: viewRef
+			}));
+			if (( true) && _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.$ && component.ref) {
+				const info = {
+					depth: depth.value,
+					name: matchedRoute.name,
+					path: matchedRoute.path,
+					meta: matchedRoute.meta
+				};
+				((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.X)(component.ref) ? component.ref.map((r) => r.i) : [component.ref.i]).forEach((instance) => {
+					instance.__vrv_devtools = info;
+				});
+			}
+			return normalizeSlot(slots.default, {
+				Component: component,
+				route
+			}) || component;
+		};
+	}
+});
+function normalizeSlot(slot, data) {
+	if (!slot) return null;
+	const slotContent = slot(data);
+	return slotContent.length === 1 ? slotContent[0] : slotContent;
+}
+/**
+* Component to display the current route the user is at.
+*/
+const RouterView = RouterViewImpl;
+function warnDeprecatedUsage() {
+	const instance = (0,vue__WEBPACK_IMPORTED_MODULE_0__.getCurrentInstance)();
+	const parentName = instance.parent && instance.parent.type.name;
+	const parentSubTreeType = instance.parent && instance.parent.subTree && instance.parent.subTree.type;
+	if (parentName && (parentName === "KeepAlive" || parentName.includes("Transition")) && typeof parentSubTreeType === "object" && parentSubTreeType.name === "RouterView") {
+		const comp = parentName === "KeepAlive" ? "keep-alive" : "transition";
+		(0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`<router-view> can no longer be used directly inside <transition> or <keep-alive>.
+Use slot props instead:
+
+<router-view v-slot="{ Component }">
+  <${comp}>\n    <component :is="Component" />\n  </${comp}>\n</router-view>`);
+	}
+}
+
+//#endregion
+//#region src/router.ts
+/**
+* Creates a Router instance that can be used by a Vue app.
+*
+* @param options - {@link RouterOptions}
+*/
+function createRouter(options) {
+	const matcher = createRouterMatcher(options.routes, options);
+	const parseQuery$1 = options.parseQuery || _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.h;
+	const stringifyQuery$1 = options.stringifyQuery || _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.g;
+	const routerHistory = options.history;
+	if ( true && !routerHistory) throw new Error("Provide the \"history\" option when calling \"createRouter()\": https://router.vuejs.org/api/interfaces/RouterOptions.html#history");
+	const beforeGuards = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.c)();
+	const beforeResolveGuards = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.c)();
+	const afterGuards = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.c)();
+	const currentRoute = (0,vue__WEBPACK_IMPORTED_MODULE_0__.shallowRef)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.P);
+	let pendingLocation = _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.P;
+	if (_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.$ && options.scrollBehavior && "scrollRestoration" in history) history.scrollRestoration = "manual";
+	const normalizeParams = _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.q.bind(null, (paramValue) => "" + paramValue);
+	const encodeParams = _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.q.bind(null, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.W);
+	const decodeParams = _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.q.bind(null, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.H);
+	function addRoute(parentOrRoute, route) {
+		let parent;
+		let record;
+		if ((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.S)(parentOrRoute)) {
+			parent = matcher.getRecordMatcher(parentOrRoute);
+			if ( true && !parent) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Parent route "${String(parentOrRoute)}" not found when adding child route`, route);
+			record = route;
+		} else record = parentOrRoute;
+		return matcher.addRoute(record, parent);
+	}
+	function removeRoute(name) {
+		const recordMatcher = matcher.getRecordMatcher(name);
+		if (recordMatcher) matcher.removeRoute(recordMatcher);
+		else if (true) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Cannot remove non-existent route "${String(name)}"`);
+	}
+	function getRoutes() {
+		return matcher.getRoutes().map((routeMatcher) => routeMatcher.record);
+	}
+	function hasRoute(name) {
+		return !!matcher.getRecordMatcher(name);
+	}
+	function resolve(rawLocation, currentLocation) {
+		currentLocation = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, currentLocation || currentRoute.value);
+		if (typeof rawLocation === "string") {
+			const locationNormalized = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.R)(parseQuery$1, rawLocation, currentLocation.path);
+			const matchedRoute$1 = matcher.resolve({ path: locationNormalized.path }, currentLocation);
+			const href$1 = routerHistory.createHref(locationNormalized.fullPath);
+			if (true) {
+				if (href$1.startsWith("//")) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Location "${rawLocation}" resolved to "${href$1}". A resolved location cannot start with multiple slashes.`);
+				else if (!matchedRoute$1.matched.length) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`No match found for location with path "${rawLocation}"`);
+			}
+			return (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)(locationNormalized, matchedRoute$1, {
+				params: decodeParams(matchedRoute$1.params),
+				hash: (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.H)(locationNormalized.hash),
+				redirectedFrom: void 0,
+				href: href$1
+			});
+		}
+		if ( true && !(0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.x)(rawLocation)) {
+			(0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`router.resolve() was passed an invalid location. This will fail in production.\n- Location:`, rawLocation);
+			return resolve({});
+		}
+		let matcherLocation;
+		if (rawLocation.path != null) {
+			if ( true && "params" in rawLocation && !("name" in rawLocation) && Object.keys(rawLocation.params).length) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Path "${rawLocation.path}" was passed with params but they will be ignored. Use a named route alongside params instead.`);
+			matcherLocation = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, rawLocation, { path: (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.R)(parseQuery$1, rawLocation.path, currentLocation.path).path });
+		} else {
+			const targetParams = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, rawLocation.params);
+			for (const key in targetParams) if (targetParams[key] == null) delete targetParams[key];
+			matcherLocation = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, rawLocation, { params: encodeParams(targetParams) });
+			currentLocation.params = encodeParams(currentLocation.params);
+		}
+		const matchedRoute = matcher.resolve(matcherLocation, currentLocation);
+		const hash = rawLocation.hash || "";
+		if ( true && hash && !hash.startsWith("#")) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`A \`hash\` should always start with the character "#". Replace "${hash}" with "#${hash}".`);
+		matchedRoute.params = normalizeParams(decodeParams(matchedRoute.params));
+		const fullPath = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.B)(stringifyQuery$1, (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, rawLocation, {
+			hash: (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.U)(hash),
+			path: matchedRoute.path
+		}));
+		const href = routerHistory.createHref(fullPath);
+		if (true) {
+			if (href.startsWith("//")) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Location "${rawLocation}" resolved to "${href}". A resolved location cannot start with multiple slashes.`);
+			else if (!matchedRoute.matched.length) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`No match found for location with path "${rawLocation.path != null ? rawLocation.path : rawLocation}"`);
+		}
+		return (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({
+			fullPath,
+			hash,
+			query: stringifyQuery$1 === _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.g ? (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.m)(rawLocation.query) : rawLocation.query || {}
+		}, matchedRoute, {
+			redirectedFrom: void 0,
+			href
+		});
+	}
+	function locationAsObject(to) {
+		return typeof to === "string" ? (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.R)(parseQuery$1, to, currentRoute.value.path) : (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, to);
+	}
+	function checkCanceledNavigation(to, from) {
+		if (pendingLocation !== to) return (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.y)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_CANCELLED, {
+			from,
+			to
+		});
+	}
+	function push(to) {
+		return pushWithRedirect(to);
+	}
+	function replace(to) {
+		return push((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)(locationAsObject(to), { replace: true }));
+	}
+	function handleRedirectRecord(to, from) {
+		const lastMatched = to.matched[to.matched.length - 1];
+		if (lastMatched && lastMatched.redirect) {
+			const { redirect } = lastMatched;
+			let newTargetLocation = typeof redirect === "function" ? redirect(to, from) : redirect;
+			if (typeof newTargetLocation === "string") {
+				newTargetLocation = newTargetLocation.includes("?") || newTargetLocation.includes("#") ? newTargetLocation = locationAsObject(newTargetLocation) : { path: newTargetLocation };
+				newTargetLocation.params = {};
+			}
+			if ( true && newTargetLocation.path == null && !("name" in newTargetLocation)) {
+				(0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Invalid redirect found:\n${JSON.stringify(newTargetLocation, null, 2)}\n when navigating to "${to.fullPath}". A redirect must contain a name or path. This will break in production.`);
+				throw new Error("Invalid redirect");
+			}
+			return (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({
+				query: to.query,
+				hash: to.hash,
+				params: newTargetLocation.path != null ? {} : to.params
+			}, newTargetLocation);
+		}
+	}
+	function pushWithRedirect(to, redirectedFrom) {
+		const targetLocation = pendingLocation = resolve(to);
+		const from = currentRoute.value;
+		const data = to.state;
+		const force = to.force;
+		const replace$1 = to.replace === true;
+		const shouldRedirect = handleRedirectRecord(targetLocation, from);
+		if (shouldRedirect) return pushWithRedirect((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)(locationAsObject(shouldRedirect), {
+			state: typeof shouldRedirect === "object" ? (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, data, shouldRedirect.state) : data,
+			force,
+			replace: replace$1
+		}), redirectedFrom || targetLocation);
+		const toLocation = targetLocation;
+		toLocation.redirectedFrom = redirectedFrom;
+		let failure;
+		if (!force && (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.F)(stringifyQuery$1, from, targetLocation)) {
+			failure = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.y)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_DUPLICATED, {
+				to: toLocation,
+				from
+			});
+			handleScroll(from, from, true, false);
+		}
+		return (failure ? Promise.resolve(failure) : navigate(toLocation, from)).catch((error) => (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b)(error) ? (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b)(error, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_GUARD_REDIRECT) ? error : markAsReady(error) : triggerError(error, toLocation, from)).then((failure$1) => {
+			if (failure$1) {
+				if ((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b)(failure$1, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_GUARD_REDIRECT)) {
+					if ( true && (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.F)(stringifyQuery$1, resolve(failure$1.to), toLocation) && redirectedFrom && (redirectedFrom._count = redirectedFrom._count ? redirectedFrom._count + 1 : 1) > 30) {
+						(0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)(`Detected a possibly infinite redirection in a navigation guard when going from "${from.fullPath}" to "${toLocation.fullPath}". Aborting to avoid a Stack Overflow.\n Are you always returning a new location within a navigation guard? That would lead to this error. Only return when redirecting or aborting, that should fix this. This might break in production if not fixed.`);
+						return Promise.reject(/* @__PURE__ */ new Error("Infinite redirect in navigation guard"));
+					}
+					return pushWithRedirect((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({ replace: replace$1 }, locationAsObject(failure$1.to), {
+						state: typeof failure$1.to === "object" ? (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({}, data, failure$1.to.state) : data,
+						force
+					}), redirectedFrom || toLocation);
+				}
+			} else failure$1 = finalizeNavigation(toLocation, from, true, replace$1, data);
+			triggerAfterEach(toLocation, from, failure$1);
+			return failure$1;
+		});
+	}
+	/**
+	* Helper to reject and skip all navigation guards if a new navigation happened
+	* @param to
+	* @param from
+	*/
+	function checkCanceledNavigationAndReject(to, from) {
+		const error = checkCanceledNavigation(to, from);
+		return error ? Promise.reject(error) : Promise.resolve();
+	}
+	function runWithContext(fn) {
+		const app = installedApps.values().next().value;
+		return app && typeof app.runWithContext === "function" ? app.runWithContext(fn) : fn();
+	}
+	function navigate(to, from) {
+		let guards;
+		const [leavingRecords, updatingRecords, enteringRecords] = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.n)(to, from);
+		guards = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.r)(leavingRecords.reverse(), "beforeRouteLeave", to, from);
+		for (const record of leavingRecords) record.leaveGuards.forEach((guard) => {
+			guards.push((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.i)(guard, to, from));
+		});
+		const canceledNavigationCheck = checkCanceledNavigationAndReject.bind(null, to, from);
+		guards.push(canceledNavigationCheck);
+		return runGuardQueue(guards).then(() => {
+			guards = [];
+			for (const guard of beforeGuards.list()) guards.push((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.i)(guard, to, from));
+			guards.push(canceledNavigationCheck);
+			return runGuardQueue(guards);
+		}).then(() => {
+			guards = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.r)(updatingRecords, "beforeRouteUpdate", to, from);
+			for (const record of updatingRecords) record.updateGuards.forEach((guard) => {
+				guards.push((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.i)(guard, to, from));
+			});
+			guards.push(canceledNavigationCheck);
+			return runGuardQueue(guards);
+		}).then(() => {
+			guards = [];
+			for (const record of enteringRecords) if (record.beforeEnter) if ((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.X)(record.beforeEnter)) for (const beforeEnter of record.beforeEnter) guards.push((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.i)(beforeEnter, to, from));
+			else guards.push((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.i)(record.beforeEnter, to, from));
+			guards.push(canceledNavigationCheck);
+			return runGuardQueue(guards);
+		}).then(() => {
+			to.matched.forEach((record) => record.enterCallbacks = {});
+			guards = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.r)(enteringRecords, "beforeRouteEnter", to, from, runWithContext);
+			guards.push(canceledNavigationCheck);
+			return runGuardQueue(guards);
+		}).then(() => {
+			guards = [];
+			for (const guard of beforeResolveGuards.list()) guards.push((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.i)(guard, to, from));
+			guards.push(canceledNavigationCheck);
+			return runGuardQueue(guards);
+		}).catch((err) => (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b)(err, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_CANCELLED) ? err : Promise.reject(err));
+	}
+	function triggerAfterEach(to, from, failure) {
+		afterGuards.list().forEach((guard) => runWithContext(() => guard(to, from, failure)));
+	}
+	/**
+	* - Cleans up any navigation guards
+	* - Changes the url if necessary
+	* - Calls the scrollBehavior
+	*/
+	function finalizeNavigation(toLocation, from, isPush, replace$1, data) {
+		const error = checkCanceledNavigation(toLocation, from);
+		if (error) return error;
+		const isFirstNavigation = from === _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.P;
+		const state = !_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.$ ? {} : history.state;
+		if (isPush) if (replace$1 || isFirstNavigation) routerHistory.replace(toLocation.fullPath, (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)({ scroll: isFirstNavigation && state && state.scroll }, data));
+		else routerHistory.push(toLocation.fullPath, data);
+		currentRoute.value = toLocation;
+		handleScroll(toLocation, from, isPush, isFirstNavigation);
+		markAsReady();
+	}
+	let removeHistoryListener;
+	function setupListeners() {
+		if (removeHistoryListener) return;
+		removeHistoryListener = routerHistory.listen((to, _from, info) => {
+			if (!router.listening) return;
+			const toLocation = resolve(to);
+			const shouldRedirect = handleRedirectRecord(toLocation, router.currentRoute.value);
+			if (shouldRedirect) {
+				pushWithRedirect((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)(shouldRedirect, {
+					replace: true,
+					force: true
+				}), toLocation).catch(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.Q);
+				return;
+			}
+			pendingLocation = toLocation;
+			const from = currentRoute.value;
+			if (_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.$) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.E)((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.T)(from.fullPath, info.delta), (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.C)());
+			navigate(toLocation, from).catch((error) => {
+				if ((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b)(error, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_ABORTED | _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_CANCELLED)) return error;
+				if ((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b)(error, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_GUARD_REDIRECT)) {
+					pushWithRedirect((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.J)(locationAsObject(error.to), { force: true }), toLocation).then((failure) => {
+						if ((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b)(failure, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_ABORTED | _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_DUPLICATED) && !info.delta && info.type === _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.k.pop) routerHistory.go(-1, false);
+					}).catch(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.Q);
+					return Promise.reject();
+				}
+				if (info.delta) routerHistory.go(-info.delta, false);
+				return triggerError(error, toLocation, from);
+			}).then((failure) => {
+				failure = failure || finalizeNavigation(toLocation, from, false);
+				if (failure) {
+					if (info.delta && !(0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b)(failure, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_CANCELLED)) routerHistory.go(-info.delta, false);
+					else if (info.type === _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.k.pop && (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.b)(failure, _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_ABORTED | _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__._.NAVIGATION_DUPLICATED)) routerHistory.go(-1, false);
+				}
+				triggerAfterEach(toLocation, from, failure);
+			}).catch(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.Q);
+		});
+	}
+	let readyHandlers = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.c)();
+	let errorListeners = (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.c)();
+	let ready;
+	/**
+	* Trigger errorListeners added via onError and throws the error as well
+	*
+	* @param error - error to throw
+	* @param to - location we were navigating to when the error happened
+	* @param from - location we were navigating from when the error happened
+	* @returns the error as a rejected promise
+	*/
+	function triggerError(error, to, from) {
+		markAsReady(error);
+		const list = errorListeners.list();
+		if (list.length) list.forEach((handler) => handler(error, to, from));
+		else {
+			if (true) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)("uncaught error during route navigation:");
+			console.error(error);
+		}
+		return Promise.reject(error);
+	}
+	function isReady() {
+		if (ready && currentRoute.value !== _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.P) return Promise.resolve();
+		return new Promise((resolve$1, reject) => {
+			readyHandlers.add([resolve$1, reject]);
+		});
+	}
+	function markAsReady(err) {
+		if (!ready) {
+			ready = !err;
+			setupListeners();
+			readyHandlers.list().forEach(([resolve$1, reject]) => err ? reject(err) : resolve$1());
+			readyHandlers.reset();
+		}
+		return err;
+	}
+	function handleScroll(to, from, isPush, isFirstNavigation) {
+		const { scrollBehavior } = options;
+		if (!_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.$ || !scrollBehavior) return Promise.resolve();
+		const scrollPosition = !isPush && (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.w)((0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.T)(to.fullPath, 0)) || (isFirstNavigation || !isPush) && history.state && history.state.scroll || null;
+		return (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)().then(() => scrollBehavior(to, from, scrollPosition)).then((position) => position && (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.D)(position)).catch((err) => triggerError(err, to, from));
+	}
+	const go = (delta) => routerHistory.go(delta);
+	let started;
+	const installedApps = /* @__PURE__ */ new Set();
+	const router = {
+		currentRoute,
+		listening: true,
+		addRoute,
+		removeRoute,
+		clearRoutes: matcher.clearRoutes,
+		hasRoute,
+		getRoutes,
+		resolve,
+		options,
+		push,
+		replace,
+		go,
+		back: () => go(-1),
+		forward: () => go(1),
+		beforeEach: beforeGuards.add,
+		beforeResolve: beforeResolveGuards.add,
+		afterEach: afterGuards.add,
+		onError: errorListeners.add,
+		isReady,
+		install(app) {
+			app.component("RouterLink", RouterLink);
+			app.component("RouterView", RouterView);
+			app.config.globalProperties.$router = router;
+			Object.defineProperty(app.config.globalProperties, "$route", {
+				enumerable: true,
+				get: () => (0,vue__WEBPACK_IMPORTED_MODULE_0__.unref)(currentRoute)
+			});
+			if (_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.$ && !started && currentRoute.value === _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.P) {
+				started = true;
+				push(routerHistory.location).catch((err) => {
+					if (true) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.K)("Unexpected error when starting the router:", err);
+				});
+			}
+			const reactiveRoute = {};
+			for (const key in _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.P) Object.defineProperty(reactiveRoute, key, {
+				get: () => currentRoute.value[key],
+				enumerable: true
+			});
+			app.provide(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.d, router);
+			app.provide(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.u, (0,vue__WEBPACK_IMPORTED_MODULE_0__.shallowReactive)(reactiveRoute));
+			app.provide(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.f, currentRoute);
+			const unmountApp = app.unmount;
+			installedApps.add(app);
+			app.unmount = function() {
+				installedApps.delete(app);
+				if (installedApps.size < 1) {
+					pendingLocation = _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.P;
+					removeHistoryListener && removeHistoryListener();
+					removeHistoryListener = null;
+					currentRoute.value = _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.P;
+					started = false;
+					ready = false;
+				}
+				unmountApp();
+			};
+			if (( true) && _devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.$) (0,_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.t)(app, router, matcher);
+		}
+	};
+	function runGuardQueue(guards) {
+		return guards.reduce((promise, guard) => promise.then(() => runWithContext(guard)), Promise.resolve());
+	}
+	return router;
+}
+
+//#endregion
+//#region src/useApi.ts
+/**
+* Returns the router instance. Equivalent to using `$router` inside
+* templates.
+*/
+function useRouter() {
+	return (0,vue__WEBPACK_IMPORTED_MODULE_0__.inject)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.d);
+}
+/**
+* Returns the current route location. Equivalent to using `$route` inside
+* templates.
+*/
+function useRoute(_name) {
+	return (0,vue__WEBPACK_IMPORTED_MODULE_0__.inject)(_devtools_C3Hva4Qk_mjs__WEBPACK_IMPORTED_MODULE_1__.u);
+}
+
+//#endregion
 
 
 /***/ }),
