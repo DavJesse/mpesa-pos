@@ -182,6 +182,7 @@ import {
     getTenantName,
     getTenantBaseUrl,
     getSaasBaseDomain,
+    getSafeErrorMessage,
     hasSavedTenantUrl,
     normalizeTenantOrigin,
     testTenantConnection,
@@ -266,13 +267,7 @@ function formatConnectionError(err) {
     if (err?.isAxiosError && !err?.response) {
         return 'Could not reach this store URL. Check the domain, HTTPS certificate, or CORS settings.';
     }
-    if (err?.response?.data?.message) {
-        return err.response.data.message;
-    }
-    if (err?.response?.status) {
-        return `Server returned HTTP ${err.response.status}.`;
-    }
-    return err?.message || 'Unable to verify store connection.';
+    return getSafeErrorMessage(err, 'Unable to verify store connection.');
 }
 
 async function handleTestConnection() {
