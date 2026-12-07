@@ -259,7 +259,7 @@ import { BaseButton, BaseInput, BaseSegmentedControl } from '../components/ui';
 import { useTheme } from '../composables/useTheme';
 import { useAuth } from '../composables/useAuth';
 import { useToast } from '../composables/useToast';
-import { getTenantBaseUrl, getTenantName, isNativePlatform } from '../services/api';
+import { getTenantBaseUrl, getTenantName, getSafeErrorMessage, isNativePlatform } from '../services/api';
 
 const router = useRouter();
 const route = useRoute();
@@ -350,7 +350,7 @@ async function handleEmailLogin() {
             errors.value.email = res.data.errors.email?.[0] || '';
             errors.value.password = res.data.errors.password?.[0] || '';
         } else {
-            formError.value = res?.data?.message || 'Unable to sign in. Please check your credentials.';
+            formError.value = getSafeErrorMessage(err, 'Unable to sign in. Please check your credentials.');
         }
     } finally {
         submitting.value = false;
@@ -382,7 +382,7 @@ watch(pinDigits, async (val) => {
         toast.success('Counter unlocked');
         router.replace('/');
     } catch (err) {
-        formError.value = err.response?.data?.message || 'Invalid POS PIN.';
+        formError.value = getSafeErrorMessage(err, 'Invalid POS PIN.');
         pinDigits.value = '';
     } finally {
         submitting.value = false;
