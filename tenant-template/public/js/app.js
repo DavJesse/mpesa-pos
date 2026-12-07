@@ -24632,7 +24632,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
     function _handleEmailLogin() {
       _handleEmailLogin = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-        var _res$data, res, _res$data$errors$emai, _res$data$errors$pass, _res$data2, _t2;
+        var _res$data, res, _res$data$errors$emai, _res$data$errors$pass, _t2;
         return _regenerator().w(function (_context2) {
           while (1) switch (_context2.p = _context2.n) {
             case 0:
@@ -24672,7 +24672,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
                 errors.value.email = ((_res$data$errors$emai = res.data.errors.email) === null || _res$data$errors$emai === void 0 ? void 0 : _res$data$errors$emai[0]) || '';
                 errors.value.password = ((_res$data$errors$pass = res.data.errors.password) === null || _res$data$errors$pass === void 0 ? void 0 : _res$data$errors$pass[0]) || '';
               } else {
-                formError.value = (res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.message) || 'Unable to sign in. Please check your credentials.';
+                formError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage)(_t2, 'Unable to sign in. Please check your credentials.');
               }
             case 6:
               _context2.p = 6;
@@ -24692,7 +24692,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
     (0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(pinDigits, /*#__PURE__*/function () {
       var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(val) {
-        var _selectedAccount$valu, _err$response, _t;
+        var _selectedAccount$valu, _t;
         return _regenerator().w(function (_context) {
           while (1) switch (_context.p = _context.n) {
             case 0:
@@ -24726,7 +24726,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
             case 5:
               _context.p = 5;
               _t = _context.v;
-              formError.value = ((_err$response = _t.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Invalid POS PIN.';
+              formError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage)(_t, 'Invalid POS PIN.');
               pinDigits.value = '';
             case 6:
               _context.p = 6;
@@ -24846,6 +24846,9 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       get getTenantName() {
         return _services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantName;
       },
+      get getSafeErrorMessage() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage;
+      },
       get isNativePlatform() {
         return _services_api__WEBPACK_IMPORTED_MODULE_5__.isNativePlatform;
       }
@@ -24952,6 +24955,349 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       },
       get useAuth() {
         return _composables_useAuth__WEBPACK_IMPORTED_MODULE_1__.useAuth;
+      }
+    };
+    Object.defineProperty(__returned__, '__isScriptSetup', {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=script&setup=true&lang=js":
+/*!*********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=script&setup=true&lang=js ***!
+  \*********************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/sun.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/moon.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/wifi.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/arrow-right.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/smartphone.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/circle-check.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/circle-alert.js");
+/* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/ui */ "./resources/js/components/ui/index.js");
+/* harmony import */ var _composables_useTheme__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../composables/useTheme */ "./resources/js/composables/useTheme.js");
+/* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
+/* harmony import */ var _composables_useToast__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../composables/useToast */ "./resources/js/composables/useToast.js");
+/* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  __name: 'SetupView',
+  setup: function setup(__props, _ref) {
+    var __expose = _ref.expose;
+    __expose();
+    var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_6__.useRouter)();
+    var _useTheme = (0,_composables_useTheme__WEBPACK_IMPORTED_MODULE_2__.useTheme)(),
+      isDark = _useTheme.isDark,
+      themeLabel = _useTheme.themeLabel,
+      toggleTheme = _useTheme.toggleTheme;
+    var _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_3__.useAuth)(),
+      clearAllDeviceAuth = _useAuth.clearAllDeviceAuth;
+    var toast = (0,_composables_useToast__WEBPACK_IMPORTED_MODULE_4__.useToast)();
+    var appName = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      return (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantName)();
+    });
+    var baseDomain = (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getSaasBaseDomain)();
+    var modeOptions = [{
+      value: 'subdomain',
+      label: 'Store Subdomain'
+    }, {
+      value: 'custom',
+      label: 'Custom Domain'
+    }];
+    var mode = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('subdomain');
+    var subdomain = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var customDomain = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+
+    // Pre-populate from previously saved tenant URL if available
+    if ((0,_services_api__WEBPACK_IMPORTED_MODULE_5__.hasSavedTenantUrl)()) {
+      var savedOrigin = (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantBaseUrl)();
+      var expectedSuffix = ".".concat(baseDomain);
+      try {
+        var parsed = new URL(savedOrigin);
+        if (parsed.protocol === 'https:' && parsed.hostname.endsWith(expectedSuffix) && !parsed.port) {
+          var prefix = parsed.hostname.slice(0, -expectedSuffix.length);
+          if (prefix && !prefix.includes('.')) {
+            mode.value = 'subdomain';
+            subdomain.value = prefix;
+          } else {
+            mode.value = 'custom';
+            customDomain.value = savedOrigin;
+          }
+        } else {
+          mode.value = 'custom';
+          customDomain.value = savedOrigin;
+        }
+      } catch (_unused) {
+        mode.value = 'custom';
+        customDomain.value = savedOrigin;
+      }
+    }
+    var testing = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var connecting = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var inputError = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var errorMessage = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var verifiedResult = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
+    var showResetLink = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      return !(0,_services_api__WEBPACK_IMPORTED_MODULE_5__.isNativePlatform)() && (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.hasSavedTenantUrl)();
+    });
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)([mode, subdomain, customDomain], function () {
+      inputError.value = '';
+      errorMessage.value = '';
+      verifiedResult.value = null;
+    });
+    function resolveCurrentOrigin() {
+      return (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.normalizeTenantOrigin)({
+        mode: mode.value,
+        subdomain: subdomain.value,
+        customDomain: customDomain.value,
+        baseDomain: baseDomain
+      });
+    }
+    function formatConnectionError(err) {
+      if ((err === null || err === void 0 ? void 0 : err.code) === 'ECONNABORTED') {
+        return 'Connection timed out. Verify the store server is online and reachable.';
+      }
+      if (err !== null && err !== void 0 && err.isAxiosError && !(err !== null && err !== void 0 && err.response)) {
+        return 'Could not reach this store URL. Check the domain, HTTPS certificate, or CORS settings.';
+      }
+      return (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage)(err, 'Unable to verify store connection.');
+    }
+    function handleTestConnection() {
+      return _handleTestConnection.apply(this, arguments);
+    }
+    function _handleTestConnection() {
+      _handleTestConnection = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+        var origin, _t, _t2, _t3;
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.p = _context.n) {
+            case 0:
+              inputError.value = '';
+              errorMessage.value = '';
+              verifiedResult.value = null;
+              _context.p = 1;
+              origin = resolveCurrentOrigin();
+              _context.n = 3;
+              break;
+            case 2:
+              _context.p = 2;
+              _t = _context.v;
+              inputError.value = _t.message;
+              return _context.a(2);
+            case 3:
+              testing.value = true;
+              _context.p = 4;
+              _t2 = verifiedResult;
+              _context.n = 5;
+              return (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.testTenantConnection)(origin);
+            case 5:
+              _t2.value = _context.v;
+              _context.n = 7;
+              break;
+            case 6:
+              _context.p = 6;
+              _t3 = _context.v;
+              errorMessage.value = formatConnectionError(_t3);
+            case 7:
+              _context.p = 7;
+              testing.value = false;
+              return _context.f(7);
+            case 8:
+              return _context.a(2);
+          }
+        }, _callee, null, [[4, 6, 7, 8], [1, 2]]);
+      }));
+      return _handleTestConnection.apply(this, arguments);
+    }
+    function handleConnect() {
+      return _handleConnect.apply(this, arguments);
+    }
+    function _handleConnect() {
+      _handleConnect = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+        var origin, result, _setTenantConfig, changed, _t4, _t5, _t6;
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.p = _context2.n) {
+            case 0:
+              inputError.value = '';
+              errorMessage.value = '';
+              _context2.p = 1;
+              origin = resolveCurrentOrigin();
+              _context2.n = 3;
+              break;
+            case 2:
+              _context2.p = 2;
+              _t4 = _context2.v;
+              inputError.value = _t4.message;
+              return _context2.a(2);
+            case 3:
+              connecting.value = true;
+              _context2.p = 4;
+              if (!(verifiedResult.value && verifiedResult.value.origin === origin)) {
+                _context2.n = 5;
+                break;
+              }
+              _t5 = verifiedResult.value;
+              _context2.n = 7;
+              break;
+            case 5:
+              _context2.n = 6;
+              return (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.testTenantConnection)(origin);
+            case 6:
+              _t5 = _context2.v;
+            case 7:
+              result = _t5;
+              verifiedResult.value = result;
+              _setTenantConfig = (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.setTenantConfig)(result.origin, result.appName), changed = _setTenantConfig.changed;
+              if (changed) {
+                clearAllDeviceAuth();
+              }
+              toast.success("Connected to ".concat(result.appName), result.origin);
+              router.replace('/login');
+              _context2.n = 9;
+              break;
+            case 8:
+              _context2.p = 8;
+              _t6 = _context2.v;
+              errorMessage.value = formatConnectionError(_t6);
+            case 9:
+              _context2.p = 9;
+              connecting.value = false;
+              return _context2.f(9);
+            case 10:
+              return _context2.a(2);
+          }
+        }, _callee2, null, [[4, 8, 9, 10], [1, 2]]);
+      }));
+      return _handleConnect.apply(this, arguments);
+    }
+    function handleResetSavedHost() {
+      (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.clearTenantConfig)();
+      clearAllDeviceAuth();
+      verifiedResult.value = null;
+      errorMessage.value = '';
+      toast.info('Reset to current browser origin');
+    }
+    var __returned__ = {
+      router: router,
+      isDark: isDark,
+      themeLabel: themeLabel,
+      toggleTheme: toggleTheme,
+      clearAllDeviceAuth: clearAllDeviceAuth,
+      toast: toast,
+      appName: appName,
+      baseDomain: baseDomain,
+      modeOptions: modeOptions,
+      mode: mode,
+      subdomain: subdomain,
+      customDomain: customDomain,
+      testing: testing,
+      connecting: connecting,
+      inputError: inputError,
+      errorMessage: errorMessage,
+      verifiedResult: verifiedResult,
+      showResetLink: showResetLink,
+      resolveCurrentOrigin: resolveCurrentOrigin,
+      formatConnectionError: formatConnectionError,
+      handleTestConnection: handleTestConnection,
+      handleConnect: handleConnect,
+      handleResetSavedHost: handleResetSavedHost,
+      ref: vue__WEBPACK_IMPORTED_MODULE_0__.ref,
+      computed: vue__WEBPACK_IMPORTED_MODULE_0__.computed,
+      watch: vue__WEBPACK_IMPORTED_MODULE_0__.watch,
+      get useRouter() {
+        return vue_router__WEBPACK_IMPORTED_MODULE_6__.useRouter;
+      },
+      get Sun() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__["default"];
+      },
+      get Moon() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__["default"];
+      },
+      get Wifi() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__["default"];
+      },
+      get ArrowRight() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__["default"];
+      },
+      get Smartphone() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__["default"];
+      },
+      get CheckCircle2() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__["default"];
+      },
+      get AlertCircle() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_13__["default"];
+      },
+      get BaseButton() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseButton;
+      },
+      get BaseInput() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseInput;
+      },
+      get BaseSegmentedControl() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseSegmentedControl;
+      },
+      get useTheme() {
+        return _composables_useTheme__WEBPACK_IMPORTED_MODULE_2__.useTheme;
+      },
+      get useAuth() {
+        return _composables_useAuth__WEBPACK_IMPORTED_MODULE_3__.useAuth;
+      },
+      get useToast() {
+        return _composables_useToast__WEBPACK_IMPORTED_MODULE_4__.useToast;
+      },
+      get getTenantName() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantName;
+      },
+      get getTenantBaseUrl() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantBaseUrl;
+      },
+      get getSaasBaseDomain() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.getSaasBaseDomain;
+      },
+      get getSafeErrorMessage() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage;
+      },
+      get hasSavedTenantUrl() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.hasSavedTenantUrl;
+      },
+      get normalizeTenantOrigin() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.normalizeTenantOrigin;
+      },
+      get testTenantConnection() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.testTenantConnection;
+      },
+      get setTenantConfig() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.setTenantConfig;
+      },
+      get clearTenantConfig() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.clearTenantConfig;
+      },
+      get isNativePlatform() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.isNativePlatform;
       }
     };
     Object.defineProperty(__returned__, '__isScriptSetup', {
@@ -26128,6 +26474,197 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=template&id=e3b4789a&scoped=true":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=template&id=e3b4789a&scoped=true ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = {
+  "class": "setup-page"
+};
+var _hoisted_2 = {
+  "class": "setup-page__topbar"
+};
+var _hoisted_3 = {
+  "class": "setup-grid"
+};
+var _hoisted_4 = {
+  "class": "setup-form-col"
+};
+var _hoisted_5 = {
+  "class": "setup-form-wrap"
+};
+var _hoisted_6 = {
+  "class": "setup-brand"
+};
+var _hoisted_7 = {
+  "class": "setup-brand__name"
+};
+var _hoisted_8 = {
+  "class": "setup-intro"
+};
+var _hoisted_9 = {
+  "class": "setup-eyebrow"
+};
+var _hoisted_10 = {
+  key: 2,
+  "class": "setup-status setup-status--success"
+};
+var _hoisted_11 = {
+  "class": "setup-status__text"
+};
+var _hoisted_12 = {
+  "class": "setup-status__title"
+};
+var _hoisted_13 = {
+  "class": "setup-status__meta tabular-nums"
+};
+var _hoisted_14 = {
+  key: 3,
+  "class": "setup-status setup-status--error"
+};
+var _hoisted_15 = {
+  "class": "setup-status__msg"
+};
+var _hoisted_16 = {
+  "class": "setup-actions"
+};
+var _hoisted_17 = {
+  "class": "setup-footer"
+};
+var _hoisted_18 = {
+  "class": "setup-footer__links"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+    variant: "outline",
+    size: "sm",
+    onClick: $setup.toggleTheme
+  }, {
+    "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [$setup.isDark ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Sun"], {
+        key: 0,
+        size: 14
+      })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Moon"], {
+        key: 1,
+        size: 14
+      }))];
+    }),
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.themeLabel), 1 /* TEXT */)];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["onClick"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Left Column: Setup Form "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_4, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_5, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("header", _hoisted_6, [_cache[4] || (_cache[4] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+    "class": "setup-brand__mark",
+    "aria-hidden": "true"
+  }, "▲", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_7, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.appName), 1 /* TEXT */)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_8, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_9, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Smartphone"], {
+    size: 14
+  }), _cache[5] || (_cache[5] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", null, "Native Counter & Desktop Setup", -1 /* CACHED */))]), _cache[6] || (_cache[6] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h1", {
+    "class": "setup-title"
+  }, "Connect to your store", -1 /* CACHED */)), _cache[7] || (_cache[7] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+    "class": "setup-subtitle"
+  }, " Enter your store's address once to bind this counter device to your merchant workspace and live payment feed. ", -1 /* CACHED */))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseSegmentedControl"], {
+    modelValue: $setup.mode,
+    "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
+      return $setup.mode = $event;
+    }),
+    options: $setup.modeOptions,
+    block: ""
+  }, null, 8 /* PROPS */, ["modelValue"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
+    "class": "setup-form",
+    onSubmit: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($setup.handleConnect, ["prevent"])
+  }, [$setup.mode === 'subdomain' ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["BaseInput"], {
+    key: 0,
+    modelValue: $setup.subdomain,
+    "onUpdate:modelValue": _cache[1] || (_cache[1] = function ($event) {
+      return $setup.subdomain = $event;
+    }),
+    type: "text",
+    label: "Tenant Subdomain",
+    prefix: "https://",
+    suffix: ".".concat($setup.baseDomain),
+    placeholder: "quickmart",
+    error: $setup.inputError,
+    autofocus: "",
+    onEnter: $setup.handleConnect
+  }, null, 8 /* PROPS */, ["modelValue", "suffix", "error"])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["BaseInput"], {
+    key: 1,
+    modelValue: $setup.customDomain,
+    "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
+      return $setup.customDomain = $event;
+    }),
+    type: "url",
+    label: "Custom Store URL",
+    placeholder: "https://pos.yourstore.co.ke",
+    hint: "HTTPS is required in production (http://localhost is permitted for local dev).",
+    error: $setup.inputError,
+    autofocus: "",
+    onEnter: $setup.handleConnect
+  }, null, 8 /* PROPS */, ["modelValue", "error"])), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Connection Verification Feedback "), $setup.verifiedResult ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_10, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["CheckCircle2"], {
+    size: 17,
+    "class": "setup-status__icon"
+  }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_11, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_12, " Connected to " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.verifiedResult.appName), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_13, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.verifiedResult.origin) + " · " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.verifiedResult.latencyMs) + " ms ", 1 /* TEXT */)])])) : $setup.errorMessage ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_14, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["AlertCircle"], {
+    size: 17,
+    "class": "setup-status__icon"
+  }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_15, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.errorMessage), 1 /* TEXT */)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+    variant: "outline",
+    size: "lg",
+    loading: $setup.testing,
+    disabled: $setup.connecting,
+    onClick: $setup.handleTestConnection
+  }, {
+    "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Wifi"], {
+        size: 16
+      })];
+    }),
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [_cache[8] || (_cache[8] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Test Connection ", -1 /* CACHED */))];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["loading", "disabled"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+    type: "submit",
+    variant: "secondary",
+    size: "lg",
+    "class": "setup-connect-btn",
+    loading: $setup.connecting,
+    disabled: $setup.testing
+  }, {
+    "icon-right": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["ArrowRight"], {
+        size: 16
+      })];
+    }),
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [_cache[9] || (_cache[9] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Connect & Continue ", -1 /* CACHED */))];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["loading", "disabled"])])], 32 /* NEED_HYDRATION */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("footer", _hoisted_17, [_cache[10] || (_cache[10] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+    "class": "setup-footer__hint"
+  }, "Web browsers skip this step automatically", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [$setup.showResetLink ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
+    key: 0,
+    type: "button",
+    "class": "setup-link-muted",
+    onClick: $setup.handleResetSavedHost
+  }, " Reset ")) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    type: "button",
+    "class": "setup-link",
+    onClick: _cache[3] || (_cache[3] = function ($event) {
+      return _ctx.$router.push('/login');
+    })
+  }, " Go to Login ")])])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Right Column: Showcase Panel "), _cache[11] || (_cache[11] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createStaticVNode)("<div class=\"setup-brand-col\" data-v-e3b4789a><div class=\"setup-showcase\" data-v-e3b4789a><div class=\"setup-showcase__mark\" aria-hidden=\"true\" data-v-e3b4789a><span class=\"setup-showcase__triangle\" data-v-e3b4789a>▲</span></div><div class=\"setup-showcase__body\" data-v-e3b4789a><p class=\"setup-showcase__eyebrow\" data-v-e3b4789a>Universal Counter App</p><h2 class=\"setup-showcase__title\" data-v-e3b4789a>One app, every tenant branch</h2><p class=\"setup-showcase__desc\" data-v-e3b4789a> Binding your store domain routes API requests and real-time M-Pesa confirmation events directly to your isolated merchant database. </p><div class=\"setup-showcase__card\" data-v-e3b4789a><p class=\"setup-showcase__card-title\" data-v-e3b4789a>Saved locally for instant shift startup</p><p class=\"setup-showcase__card-desc\" data-v-e3b4789a> Once connected, tellers unlock counters with a 4-digit POS PIN in under two seconds. </p></div></div></div></div>", 1))])]);
+}
+
+/***/ }),
+
 /***/ "./resources/js/app.js":
 /*!*****************************!*\
   !*** ./resources/js/app.js ***!
@@ -26305,6 +26842,11 @@ function useAuth() {
     localStorage.removeItem(_services_api__WEBPACK_IMPORTED_MODULE_1__.TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
   }
+  function clearAllDeviceAuth() {
+    clearSession();
+    rememberedAccounts.value = [];
+    localStorage.removeItem(REMEMBERED_KEY);
+  }
   function rememberAccount(account) {
     var _account$role, _account$branch;
     if (!(account !== null && account !== void 0 && account.id)) return;
@@ -26447,7 +26989,8 @@ function useAuth() {
     loginWithPin: loginWithPin,
     fetchUser: fetchUser,
     logout: logout,
-    clearSession: clearSession
+    clearSession: clearSession,
+    clearAllDeviceAuth: clearAllDeviceAuth
   };
 }
 
@@ -26596,10 +27139,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
 /* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
-/* harmony import */ var _views_LoginView_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../views/LoginView.vue */ "./resources/js/views/LoginView.vue");
-/* harmony import */ var _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../views/PosPlaceholderView.vue */ "./resources/js/views/PosPlaceholderView.vue");
+/* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
+/* harmony import */ var _views_SetupView_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../views/SetupView.vue */ "./resources/js/views/SetupView.vue");
+/* harmony import */ var _views_LoginView_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../views/LoginView.vue */ "./resources/js/views/LoginView.vue");
+/* harmony import */ var _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../views/PosPlaceholderView.vue */ "./resources/js/views/PosPlaceholderView.vue");
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -26608,10 +27153,20 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
 
 
 
+
+
 var routes = [{
+  path: '/setup',
+  name: 'setup',
+  component: _views_SetupView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  meta: {
+    "public": true,
+    title: 'Store Setup'
+  }
+}, {
   path: '/login',
   name: 'login',
-  component: _views_LoginView_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+  component: _views_LoginView_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
   meta: {
     guestOnly: true,
     title: 'Sign In'
@@ -26619,7 +27174,7 @@ var routes = [{
 }, {
   path: '/',
   name: 'pos',
-  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
   meta: {
     requiresAuth: true,
     title: 'POS Terminal'
@@ -26627,7 +27182,7 @@ var routes = [{
 }, {
   path: '/transactions',
   name: 'transactions',
-  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
   meta: {
     requiresAuth: true,
     title: 'Transactions Ledger'
@@ -26635,7 +27190,7 @@ var routes = [{
 }, {
   path: '/contacts',
   name: 'contacts',
-  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
   meta: {
     requiresAuth: true,
     title: 'Contacts Directory'
@@ -26643,7 +27198,7 @@ var routes = [{
 }, {
   path: '/admin/team',
   name: 'admin-team',
-  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
   meta: {
     requiresAuth: true,
     requiresAdmin: true,
@@ -26652,7 +27207,7 @@ var routes = [{
 }, {
   path: '/admin/settings',
   name: 'admin-settings',
-  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
   meta: {
     requiresAuth: true,
     requiresAdmin: true,
@@ -26662,8 +27217,8 @@ var routes = [{
   path: '/:pathMatch(.*)*',
   redirect: '/'
 }];
-var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_3__.createRouter)({
-  history: (0,vue_router__WEBPACK_IMPORTED_MODULE_3__.createWebHistory)(),
+var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_5__.createRouter)({
+  history: (0,vue_router__WEBPACK_IMPORTED_MODULE_5__.createWebHistory)(),
   routes: routes
 });
 router.beforeEach(/*#__PURE__*/function () {
@@ -26672,44 +27227,50 @@ router.beforeEach(/*#__PURE__*/function () {
     return _regenerator().w(function (_context) {
       while (1) switch (_context.p = _context.n) {
         case 0:
-          _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_0__.useAuth)(), isAuthenticated = _useAuth.isAuthenticated, isAdmin = _useAuth.isAdmin, user = _useAuth.user, fetchUser = _useAuth.fetchUser, clearSession = _useAuth.clearSession;
-          if (!(isAuthenticated.value && !user.value)) {
-            _context.n = 4;
+          if (!((0,_services_api__WEBPACK_IMPORTED_MODULE_1__.isNativePlatform)() && !(0,_services_api__WEBPACK_IMPORTED_MODULE_1__.hasSavedTenantUrl)() && to.name !== 'setup')) {
+            _context.n = 1;
             break;
           }
-          _context.p = 1;
-          _context.n = 2;
-          return fetchUser();
-        case 2:
-          _context.n = 4;
-          break;
-        case 3:
-          _context.p = 3;
-          _t = _context.v;
-          clearSession();
-          return _context.a(2, '/login');
-        case 4:
-          if (!(to.meta.requiresAuth && !isAuthenticated.value)) {
+          return _context.a(2, '/setup');
+        case 1:
+          _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_0__.useAuth)(), isAuthenticated = _useAuth.isAuthenticated, isAdmin = _useAuth.isAdmin, user = _useAuth.user, fetchUser = _useAuth.fetchUser, clearSession = _useAuth.clearSession;
+          if (!(isAuthenticated.value && !user.value)) {
             _context.n = 5;
             break;
           }
+          _context.p = 2;
+          _context.n = 3;
+          return fetchUser();
+        case 3:
+          _context.n = 5;
+          break;
+        case 4:
+          _context.p = 4;
+          _t = _context.v;
+          clearSession();
           return _context.a(2, '/login');
         case 5:
-          if (!(to.meta.guestOnly && isAuthenticated.value)) {
+          if (!(to.meta.requiresAuth && !isAuthenticated.value)) {
             _context.n = 6;
             break;
           }
-          return _context.a(2, '/');
+          return _context.a(2, '/login');
         case 6:
-          if (!(to.meta.requiresAdmin && !isAdmin.value)) {
+          if (!(to.meta.guestOnly && isAuthenticated.value)) {
             _context.n = 7;
             break;
           }
           return _context.a(2, '/');
         case 7:
+          if (!(to.meta.requiresAdmin && !isAdmin.value)) {
+            _context.n = 8;
+            break;
+          }
+          return _context.a(2, '/');
+        case 8:
           return _context.a(2, true);
       }
-    }, _callee, null, [[1, 3]]);
+    }, _callee, null, [[2, 4]]);
   }));
   return function (_x) {
     return _ref.apply(this, arguments);
@@ -26731,17 +27292,170 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   TENANT_NAME_KEY: () => (/* binding */ TENANT_NAME_KEY),
 /* harmony export */   TENANT_URL_KEY: () => (/* binding */ TENANT_URL_KEY),
 /* harmony export */   TOKEN_KEY: () => (/* binding */ TOKEN_KEY),
+/* harmony export */   clearTenantConfig: () => (/* binding */ clearTenantConfig),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   getSaasBaseDomain: () => (/* binding */ getSaasBaseDomain),
+/* harmony export */   getSafeErrorMessage: () => (/* binding */ getSafeErrorMessage),
 /* harmony export */   getTenantBaseUrl: () => (/* binding */ getTenantBaseUrl),
 /* harmony export */   getTenantName: () => (/* binding */ getTenantName),
-/* harmony export */   isNativePlatform: () => (/* binding */ isNativePlatform)
+/* harmony export */   hasSavedTenantUrl: () => (/* binding */ hasSavedTenantUrl),
+/* harmony export */   isNativePlatform: () => (/* binding */ isNativePlatform),
+/* harmony export */   normalizeTenantOrigin: () => (/* binding */ normalizeTenantOrigin),
+/* harmony export */   setTenantConfig: () => (/* binding */ setTenantConfig),
+/* harmony export */   testTenantConnection: () => (/* binding */ testTenantConnection)
 /* harmony export */ });
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 
 var TOKEN_KEY = 'pos_token';
 var TENANT_URL_KEY = 'pos_tenant_url';
 var TENANT_NAME_KEY = 'pos_tenant_name';
+var LOCAL_DEV_HOSTS = ['localhost', '127.0.0.1', '10.0.2.2'];
+var SUBDOMAIN_REGEX = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+function hasSavedTenantUrl() {
+  return Boolean(localStorage.getItem(TENANT_URL_KEY));
+}
+function getSaasBaseDomain() {
+  if (typeof document !== 'undefined') {
+    var _document$querySelect;
+    var metaDomain = ((_document$querySelect = document.querySelector('meta[name="base-domain"]')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.getAttribute('content')) || '';
+    var cleaned = metaDomain.trim().replace(/^\.+/, '');
+    if (cleaned) {
+      return cleaned;
+    }
+  }
+  if (typeof window !== 'undefined') {
+    var host = window.location.hostname;
+    if (host && !LOCAL_DEV_HOSTS.includes(host)) {
+      var parts = host.split('.').filter(Boolean);
+      if (parts.length >= 3) {
+        return parts.slice(1).join('.');
+      }
+    }
+  }
+  return 'yoursaas.co.ke';
+}
+function normalizeTenantOrigin(_ref) {
+  var _ref$mode = _ref.mode,
+    mode = _ref$mode === void 0 ? 'custom' : _ref$mode,
+    _ref$subdomain = _ref.subdomain,
+    subdomain = _ref$subdomain === void 0 ? '' : _ref$subdomain,
+    _ref$customDomain = _ref.customDomain,
+    customDomain = _ref$customDomain === void 0 ? '' : _ref$customDomain,
+    _ref$baseDomain = _ref.baseDomain,
+    baseDomain = _ref$baseDomain === void 0 ? getSaasBaseDomain() : _ref$baseDomain;
+  if (mode === 'subdomain') {
+    var cleaned = String(subdomain).trim().toLowerCase();
+    if (!SUBDOMAIN_REGEX.test(cleaned)) {
+      throw new Error('Enter a valid subdomain using letters, numbers, and hyphens only.');
+    }
+    var cleanBase = String(baseDomain).trim().replace(/^\.+|\.+$/g, '');
+    if (!cleanBase) {
+      throw new Error('Base domain is not configured.');
+    }
+    var _url = new URL("https://".concat(cleaned, ".").concat(cleanBase));
+    return _url.origin;
+  }
+  var raw = String(customDomain).trim();
+  if (!raw) {
+    throw new Error('Please enter your store URL.');
+  }
+  var hasExplicitScheme = /^[a-z][a-z0-9+.-]*:/i.test(raw);
+  var candidate = raw;
+  if (!hasExplicitScheme) {
+    var hostOnly = raw.split('/')[0].split(':')[0].toLowerCase();
+    var defaultProtocol = LOCAL_DEV_HOSTS.includes(hostOnly) ? 'http://' : 'https://';
+    candidate = "".concat(defaultProtocol).concat(raw);
+  }
+  var url;
+  try {
+    url = new URL(candidate);
+  } catch (_unused) {
+    throw new Error('Enter a valid store URL (e.g. https://pos.yourstore.co.ke).');
+  }
+  if (url.username || url.password) {
+    throw new Error('Store URL must not contain embedded credentials.');
+  }
+  var isAllowedLocalHttp = url.protocol === 'http:' && LOCAL_DEV_HOSTS.includes(url.hostname);
+  if (url.protocol !== 'https:' && !isAllowedLocalHttp) {
+    throw new Error('Only HTTPS URLs are allowed (HTTP is permitted only for localhost).');
+  }
+  if (!url.hostname) {
+    throw new Error('Store URL must include a valid hostname.');
+  }
+  return url.origin;
+}
+function testTenantConnection(_x) {
+  return _testTenantConnection.apply(this, arguments);
+}
+function _testTenantConnection() {
+  _testTenantConnection = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(origin) {
+    var _response$data, _response$data2;
+    var validatedOrigin, startedAt, response, endedAt;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.n) {
+        case 0:
+          validatedOrigin = normalizeTenantOrigin({
+            mode: 'custom',
+            customDomain: origin
+          });
+          startedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          _context.n = 1;
+          return axios__WEBPACK_IMPORTED_MODULE_0___default().get("".concat(validatedOrigin, "/api/v1/ping"), {
+            timeout: 6000,
+            headers: {
+              Accept: 'application/json'
+            }
+          });
+        case 1:
+          response = _context.v;
+          if (!(response.status !== 200 || ((_response$data = response.data) === null || _response$data === void 0 ? void 0 : _response$data.ok) !== true || typeof ((_response$data2 = response.data) === null || _response$data2 === void 0 ? void 0 : _response$data2.app) !== 'string')) {
+            _context.n = 2;
+            break;
+          }
+          throw new Error('The server did not respond as a valid POS tenant.');
+        case 2:
+          endedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          return _context.a(2, {
+            origin: validatedOrigin,
+            appName: response.data.app,
+            latencyMs: Math.max(1, Math.round(endedAt - startedAt))
+          });
+      }
+    }, _callee);
+  }));
+  return _testTenantConnection.apply(this, arguments);
+}
+function setTenantConfig(origin) {
+  var appName = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+  var validatedOrigin = normalizeTenantOrigin({
+    mode: 'custom',
+    customDomain: origin
+  });
+  var previous = localStorage.getItem(TENANT_URL_KEY) || window.location.origin;
+  var changed = previous.replace(/\/+$/, '') !== validatedOrigin;
+  localStorage.setItem(TENANT_URL_KEY, validatedOrigin);
+  if (appName) {
+    localStorage.setItem(TENANT_NAME_KEY, appName);
+  }
+  if (changed) {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem('pos_user');
+    localStorage.removeItem('pos_remembered_accounts');
+  }
+  return {
+    origin: validatedOrigin,
+    changed: changed
+  };
+}
+function clearTenantConfig() {
+  localStorage.removeItem(TENANT_URL_KEY);
+  localStorage.removeItem(TENANT_NAME_KEY);
+}
 function getTenantBaseUrl() {
   var saved = localStorage.getItem(TENANT_URL_KEY);
   if (saved) {
@@ -26755,8 +27469,8 @@ function getTenantName() {
     return saved;
   }
   if (typeof document !== 'undefined') {
-    var _document$querySelect;
-    var metaName = (_document$querySelect = document.querySelector('meta[name="app-name"]')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.getAttribute('content');
+    var _document$querySelect2;
+    var metaName = (_document$querySelect2 = document.querySelector('meta[name="app-name"]')) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.getAttribute('content');
     if (metaName) {
       return metaName;
     }
@@ -26789,14 +27503,44 @@ api.interceptors.response.use(function (response) {
   var status = (_error$response = error.response) === null || _error$response === void 0 ? void 0 : _error$response.status;
   var url = ((_error$config = error.config) === null || _error$config === void 0 ? void 0 : _error$config.url) || '';
   var isAuthAttempt = url.includes('/auth/login') || url.includes('/auth/pin-login');
+  var pathname = window.location.pathname;
   if (status === 401 && !isAuthAttempt) {
     localStorage.removeItem(TOKEN_KEY);
-    if (window.location.pathname !== '/login') {
+    if (pathname !== '/login' && pathname !== '/setup') {
       window.location.assign('/login');
     }
   }
   return Promise.reject(error);
 });
+var SAFE_CLIENT_STATUSES = [400, 401, 403, 404, 422, 429];
+var SENSITIVE_PATTERN = /SQLSTATE|SELECT\s|INSERT\s|UPDATE\s|DELETE\s|Stack trace|vendor\/laravel/i;
+function getSafeErrorMessage(err) {
+  var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'Something went wrong. Please try again.';
+  if ((err === null || err === void 0 ? void 0 : err.code) === 'ECONNABORTED') {
+    return 'Request timed out. Please try again.';
+  }
+  if (err !== null && err !== void 0 && err.isAxiosError && !(err !== null && err !== void 0 && err.response)) {
+    return 'Could not reach the server. Please check your connection.';
+  }
+  if (err !== null && err !== void 0 && err.response) {
+    var status = err.response.status;
+    if (status >= 500) {
+      return 'A server error occurred. Please try again shortly.';
+    }
+    if (SAFE_CLIENT_STATUSES.includes(status)) {
+      var _err$response$data;
+      var msg = (_err$response$data = err.response.data) === null || _err$response$data === void 0 ? void 0 : _err$response$data.message;
+      if (typeof msg === 'string' && msg.trim() && !SENSITIVE_PATTERN.test(msg)) {
+        return msg.trim();
+      }
+    }
+    return fallback;
+  }
+  if (err instanceof Error && err.message && !SENSITIVE_PATTERN.test(err.message)) {
+    return err.message;
+  }
+  return fallback;
+}
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (api);
 
 
@@ -27084,6 +27828,30 @@ __webpack_require__.r(__webpack_exports__);
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, "\n.login-page[data-v-29e9cc9f] {\n    min-height: 100vh;\n    background-color: var(--bg-canvas);\n    color: var(--text-primary);\n    display: flex;\n    flex-direction: column;\n    padding: 20px 24px;\n}\n.login-page__topbar[data-v-29e9cc9f] {\n    display: flex;\n    justify-content: flex-end;\n    margin-bottom: 12px;\n}\n.login-grid[data-v-29e9cc9f] {\n    flex: 1;\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 32px;\n    max-width: 1120px;\n    width: 100%;\n    margin: 0 auto;\n    align-items: center;\n}\n.login-form-col[data-v-29e9cc9f] {\n    display: flex;\n    justify-content: center;\n}\n.login-form-wrap[data-v-29e9cc9f] {\n    width: 100%;\n    max-width: 420px;\n    display: flex;\n    flex-direction: column;\n    gap: 20px;\n}\n.login-store-header[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n}\n.login-store-brand[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n.login-store-mark[data-v-29e9cc9f] {\n    font-size: 20px;\n    color: var(--cta-primary);\n}\n.login-store-name[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 15px;\n    font-weight: 700;\n}\n.login-store-host[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 12px;\n    color: var(--text-secondary);\n}\n.login-title[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 28px;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n}\n.login-form[data-v-29e9cc9f] {\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n}\n.login-eye-btn[data-v-29e9cc9f] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    cursor: pointer;\n    padding: 4px;\n}\n.login-options-row[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    font-size: 13px;\n}\n.login-checkbox[data-v-29e9cc9f] {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    color: var(--text-secondary);\n    cursor: pointer;\n}\n.login-checkbox input[data-v-29e9cc9f] {\n    accent-color: var(--cta-primary);\n    width: 15px;\n    height: 15px;\n}\n.login-link-emerald[data-v-29e9cc9f] {\n    border: none;\n    background: transparent;\n    color: var(--cta-primary);\n    font-family: inherit;\n    font-size: 13px;\n    font-weight: 600;\n    cursor: pointer;\n    padding: 0;\n}\n.login-link-muted[data-v-29e9cc9f] {\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    font-family: inherit;\n    font-size: 12px;\n    font-weight: 500;\n    cursor: pointer;\n    padding: 0;\n}\n.login-link-muted[data-v-29e9cc9f]:hover {\n    color: var(--text-primary);\n}\n.login-form-error[data-v-29e9cc9f] {\n    margin: 0;\n    padding: 10px 12px;\n    border-radius: 8px;\n    font-size: 13px;\n    background-color: var(--status-failed-bg);\n    color: var(--status-failed-fg);\n}\n.login-selected-user[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n    padding: 10px 12px;\n    background-color: var(--bg-surface);\n    border: 1px solid var(--border-subtle);\n    border-radius: 10px;\n}\n.login-selected-meta[data-v-29e9cc9f] {\n    flex: 1;\n    min-width: 0;\n}\n.login-selected-name[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 14px;\n    font-weight: 600;\n}\n.login-selected-role[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 12px;\n    color: var(--text-secondary);\n}\n.pin-display[data-v-29e9cc9f] {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 12px;\n}\n.pin-dot-box[data-v-29e9cc9f] {\n    height: 52px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background-color: var(--bg-surface);\n    border: 1px solid var(--border-subtle);\n    border-radius: 10px;\n}\n.pin-dot-box--filled[data-v-29e9cc9f] {\n    border-color: var(--cta-primary);\n}\n.pin-dot[data-v-29e9cc9f] {\n    width: 12px;\n    height: 12px;\n    border-radius: 50%;\n    background-color: var(--text-primary);\n}\n.pin-keypad[data-v-29e9cc9f] {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 10px;\n}\n.pin-key[data-v-29e9cc9f] {\n    height: 50px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 10px;\n    border: 1px solid var(--border-subtle);\n    background-color: var(--bg-surface);\n    color: var(--text-primary);\n    font-family: inherit;\n    font-size: 18px;\n    font-weight: 600;\n    cursor: pointer;\n    transition: background-color 0.12s ease;\n}\n.pin-key[data-v-29e9cc9f]:hover:not(:disabled) {\n    background-color: var(--bg-elevated);\n}\n.pin-key--muted[data-v-29e9cc9f] {\n    font-size: 13px;\n    color: var(--text-secondary);\n}\n.login-remembered[data-v-29e9cc9f] {\n    padding-top: 14px;\n    border-top: 1px solid var(--border-subtle);\n}\n.login-remembered__title[data-v-29e9cc9f] {\n    margin: 0 0 10px;\n    font-size: 12px;\n    font-weight: 500;\n    color: var(--text-secondary);\n}\n.login-remembered__grid[data-v-29e9cc9f] {\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    gap: 10px;\n}\n.login-account-card[data-v-29e9cc9f] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 10px;\n    background-color: var(--bg-surface);\n    border: 1px solid var(--border-subtle);\n    border-radius: 10px;\n    text-align: left;\n    color: var(--text-primary);\n    font-family: inherit;\n    cursor: pointer;\n}\n.login-account-card[data-v-29e9cc9f]:hover {\n    background-color: var(--bg-elevated);\n}\n.login-account-card--active[data-v-29e9cc9f] {\n    border-color: var(--cta-primary);\n}\n.login-avatar[data-v-29e9cc9f] {\n    width: 34px;\n    height: 34px;\n    border-radius: 50%;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background-color: var(--bg-elevated);\n    border: 1px solid var(--border-subtle);\n    font-size: 12px;\n    font-weight: 700;\n    flex-shrink: 0;\n}\n.login-account-meta[data-v-29e9cc9f] {\n    display: flex;\n    flex-direction: column;\n    min-width: 0;\n}\n.login-account-name[data-v-29e9cc9f] {\n    font-size: 13px;\n    font-weight: 600;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.login-account-role[data-v-29e9cc9f] {\n    font-size: 11px;\n    color: var(--text-secondary);\n}\n\n/* Right Showcase Panel (always deep Midnight Obsidian styling) */\n.login-brand-col[data-v-29e9cc9f] {\n    display: flex;\n    justify-content: center;\n}\n.login-showcase[data-v-29e9cc9f] {\n    width: 100%;\n    max-width: 480px;\n    min-height: 580px;\n    padding: 36px;\n    border-radius: 20px;\n    background: radial-gradient(circle at 65% 20%, rgba(16, 185, 129, 0.12), transparent 55%), #0B0F19;\n    border: 1px solid #1F2937;\n    color: #F9FAFB;\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n}\n.login-showcase__mark[data-v-29e9cc9f] {\n    flex: 1;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n.login-showcase__triangle[data-v-29e9cc9f] {\n    font-size: 110px;\n    line-height: 1;\n    color: #10B981;\n    opacity: 0.9;\n}\n.login-showcase__eyebrow[data-v-29e9cc9f] {\n    margin: 0 0 6px;\n    font-size: 12px;\n    font-weight: 600;\n    color: #9CA3AF;\n}\n.login-showcase__title[data-v-29e9cc9f] {\n    margin: 0 0 10px;\n    font-size: 24px;\n    font-weight: 700;\n}\n.login-showcase__desc[data-v-29e9cc9f] {\n    margin: 0 0 12px;\n    font-size: 14px;\n    color: #9CA3AF;\n    line-height: 1.55;\n}\n.login-showcase__meta[data-v-29e9cc9f] {\n    margin: 0 0 20px;\n    font-size: 12px;\n    color: #D1D5DB;\n    font-weight: 500;\n}\n.login-showcase__card[data-v-29e9cc9f] {\n    padding: 18px 20px;\n    border-radius: 12px;\n    background-color: #111827;\n    border: 1px solid #2D3748;\n}\n.login-showcase__card-title[data-v-29e9cc9f] {\n    margin: 0 0 6px;\n    font-size: 15px;\n    font-weight: 600;\n}\n.login-showcase__card-desc[data-v-29e9cc9f] {\n    margin: 0;\n    font-size: 13px;\n    color: #9CA3AF;\n}\n@media (max-width: 960px) {\n.login-grid[data-v-29e9cc9f] {\n        grid-template-columns: 1fr;\n}\n.login-brand-col[data-v-29e9cc9f] {\n        display: none;\n}\n}\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.setup-page[data-v-e3b4789a] {\n    min-height: 100vh;\n    background-color: var(--bg-canvas);\n    color: var(--text-primary);\n    display: flex;\n    flex-direction: column;\n    padding: 20px 24px;\n}\n.setup-page__topbar[data-v-e3b4789a] {\n    display: flex;\n    justify-content: flex-end;\n    margin-bottom: 12px;\n}\n.setup-grid[data-v-e3b4789a] {\n    flex: 1;\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 32px;\n    max-width: 1120px;\n    width: 100%;\n    margin: 0 auto;\n    align-items: center;\n}\n.setup-form-col[data-v-e3b4789a] {\n    display: flex;\n    justify-content: center;\n}\n.setup-form-wrap[data-v-e3b4789a] {\n    width: 100%;\n    max-width: 420px;\n    display: flex;\n    flex-direction: column;\n    gap: 20px;\n}\n.setup-brand[data-v-e3b4789a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n.setup-brand__mark[data-v-e3b4789a] {\n    font-size: 20px;\n    color: var(--cta-primary);\n}\n.setup-brand__name[data-v-e3b4789a] {\n    font-size: 16px;\n    font-weight: 700;\n}\n.setup-intro[data-v-e3b4789a] {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.setup-eyebrow[data-v-e3b4789a] {\n    margin: 0;\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    font-size: 12px;\n    font-weight: 600;\n    color: var(--text-secondary);\n}\n.setup-title[data-v-e3b4789a] {\n    margin: 0;\n    font-size: 28px;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n}\n.setup-subtitle[data-v-e3b4789a] {\n    margin: 0;\n    font-size: 14px;\n    color: var(--text-secondary);\n    line-height: 1.5;\n}\n.setup-form[data-v-e3b4789a] {\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n}\n.setup-status[data-v-e3b4789a] {\n    display: flex;\n    align-items: flex-start;\n    gap: 10px;\n    padding: 12px 14px;\n    border-radius: 10px;\n    font-size: 13px;\n}\n.setup-status--success[data-v-e3b4789a] {\n    background-color: var(--status-success-bg);\n    color: var(--status-success-fg);\n}\n.setup-status--error[data-v-e3b4789a] {\n    background-color: var(--status-failed-bg);\n    color: var(--status-failed-fg);\n}\n.setup-status__icon[data-v-e3b4789a] {\n    flex-shrink: 0;\n    margin-top: 1px;\n}\n.setup-status__text[data-v-e3b4789a] {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n}\n.setup-status__title[data-v-e3b4789a] {\n    margin: 0;\n    font-weight: 600;\n}\n.setup-status__meta[data-v-e3b4789a],\n.setup-status__msg[data-v-e3b4789a] {\n    margin: 0;\n    font-size: 12px;\n}\n.setup-actions[data-v-e3b4789a] {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 10px;\n}\n.setup-connect-btn[data-v-e3b4789a] {\n    flex: 1 1 190px;\n}\n.setup-footer[data-v-e3b4789a] {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    padding-top: 14px;\n    border-top: 1px solid var(--border-subtle);\n    font-size: 12px;\n}\n.setup-footer__hint[data-v-e3b4789a] {\n    color: var(--text-secondary);\n}\n.setup-footer__links[data-v-e3b4789a] {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n}\n.setup-link[data-v-e3b4789a] {\n    border: none;\n    background: transparent;\n    color: var(--text-primary);\n    font-family: inherit;\n    font-size: 12px;\n    font-weight: 600;\n    cursor: pointer;\n    padding: 0;\n}\n.setup-link-muted[data-v-e3b4789a] {\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    font-family: inherit;\n    font-size: 12px;\n    font-weight: 500;\n    cursor: pointer;\n    padding: 0;\n}\n.setup-link[data-v-e3b4789a]:hover,\n.setup-link-muted[data-v-e3b4789a]:hover {\n    text-decoration: underline;\n}\n\n/* Right Showcase Panel (always Midnight Obsidian styling) */\n.setup-brand-col[data-v-e3b4789a] {\n    display: flex;\n    justify-content: center;\n}\n.setup-showcase[data-v-e3b4789a] {\n    width: 100%;\n    max-width: 480px;\n    min-height: 540px;\n    padding: 36px;\n    border-radius: 20px;\n    background: radial-gradient(circle at 65% 20%, rgba(16, 185, 129, 0.12), transparent 55%), #0B0F19;\n    border: 1px solid #1F2937;\n    color: #F9FAFB;\n    display: flex;\n    flex-direction: column;\n    justify-content: space-between;\n}\n.setup-showcase__mark[data-v-e3b4789a] {\n    flex: 1;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n.setup-showcase__triangle[data-v-e3b4789a] {\n    font-size: 110px;\n    line-height: 1;\n    color: #10B981;\n    opacity: 0.9;\n}\n.setup-showcase__eyebrow[data-v-e3b4789a] {\n    margin: 0 0 6px;\n    font-size: 12px;\n    font-weight: 600;\n    color: #10B981;\n}\n.setup-showcase__title[data-v-e3b4789a] {\n    margin: 0 0 10px;\n    font-size: 24px;\n    font-weight: 700;\n}\n.setup-showcase__desc[data-v-e3b4789a] {\n    margin: 0 0 20px;\n    font-size: 14px;\n    color: #9CA3AF;\n    line-height: 1.55;\n}\n.setup-showcase__card[data-v-e3b4789a] {\n    padding: 18px 20px;\n    border-radius: 12px;\n    background-color: #111827;\n    border: 1px solid #2D3748;\n}\n.setup-showcase__card-title[data-v-e3b4789a] {\n    margin: 0 0 6px;\n    font-size: 15px;\n    font-weight: 600;\n}\n.setup-showcase__card-desc[data-v-e3b4789a] {\n    margin: 0;\n    font-size: 13px;\n    color: #9CA3AF;\n}\n@media (max-width: 960px) {\n.setup-grid[data-v-e3b4789a] {\n        grid-template-columns: 1fr;\n}\n.setup-brand-col[data-v-e3b4789a] {\n        display: none;\n}\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -44550,6 +45318,38 @@ var defaultAttributes = {
 
 /***/ }),
 
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/arrow-right.js":
+/*!********************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/arrow-right.js ***!
+  \********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ ArrowRight)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const ArrowRight = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("ArrowRightIcon", [
+  ["path", { d: "M5 12h14", key: "1ays0h" }],
+  ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
+]);
+
+
+//# sourceMappingURL=arrow-right.js.map
+
+
+/***/ }),
+
 /***/ "./node_modules/lucide-vue-next/dist/esm/icons/building-2.js":
 /*!*******************************************************************!*\
   !*** ./node_modules/lucide-vue-next/dist/esm/icons/building-2.js ***!
@@ -44614,6 +45414,71 @@ const ChevronDown = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["defaul
 
 
 //# sourceMappingURL=chevron-down.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/circle-alert.js":
+/*!*********************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/circle-alert.js ***!
+  \*********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ CircleAlert)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const CircleAlert = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("CircleAlertIcon", [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["line", { x1: "12", x2: "12", y1: "8", y2: "12", key: "1pkeuh" }],
+  ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16", key: "4dfq90" }]
+]);
+
+
+//# sourceMappingURL=circle-alert.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/circle-check.js":
+/*!*********************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/circle-check.js ***!
+  \*********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ CircleCheck)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const CircleCheck = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("CircleCheckIcon", [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+]);
+
+
+//# sourceMappingURL=circle-check.js.map
 
 
 /***/ }),
@@ -44960,6 +45825,38 @@ const Settings = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"]
 
 /***/ }),
 
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/smartphone.js":
+/*!*******************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/smartphone.js ***!
+  \*******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Smartphone)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Smartphone = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("SmartphoneIcon", [
+  ["rect", { width: "14", height: "20", x: "5", y: "2", rx: "2", ry: "2", key: "1yt0o3" }],
+  ["path", { d: "M12 18h.01", key: "mhygvu" }]
+]);
+
+
+//# sourceMappingURL=smartphone.js.map
+
+
+/***/ }),
+
 /***/ "./node_modules/lucide-vue-next/dist/esm/icons/sun.js":
 /*!************************************************************!*\
   !*** ./node_modules/lucide-vue-next/dist/esm/icons/sun.js ***!
@@ -45029,6 +45926,40 @@ const Users = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("
 
 
 //# sourceMappingURL=users.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/wifi.js":
+/*!*************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/wifi.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Wifi)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Wifi = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("WifiIcon", [
+  ["path", { d: "M12 20h.01", key: "zekei9" }],
+  ["path", { d: "M2 8.82a15 15 0 0 1 20 0", key: "dnpr2z" }],
+  ["path", { d: "M5 12.859a10 10 0 0 1 14 0", key: "1x1e6c" }],
+  ["path", { d: "M8.5 16.429a5 5 0 0 1 7 0", key: "1bycff" }]
+]);
+
+
+//# sourceMappingURL=wifi.js.map
 
 
 /***/ }),
@@ -45655,6 +46586,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_style_index_0_id_29e9cc9f_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_SetupView_vue_vue_type_style_index_0_id_e3b4789a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_SetupView_vue_vue_type_style_index_0_id_e3b4789a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_SetupView_vue_vue_type_style_index_0_id_e3b4789a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
 
 /***/ }),
 
@@ -46387,6 +47348,37 @@ if (false) {}
 
 /***/ }),
 
+/***/ "./resources/js/views/SetupView.vue":
+/*!******************************************!*\
+  !*** ./resources/js/views/SetupView.vue ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _SetupView_vue_vue_type_template_id_e3b4789a_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SetupView.vue?vue&type=template&id=e3b4789a&scoped=true */ "./resources/js/views/SetupView.vue?vue&type=template&id=e3b4789a&scoped=true");
+/* harmony import */ var _SetupView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SetupView.vue?vue&type=script&setup=true&lang=js */ "./resources/js/views/SetupView.vue?vue&type=script&setup=true&lang=js");
+/* harmony import */ var _SetupView_vue_vue_type_style_index_0_id_e3b4789a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css */ "./resources/js/views/SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+
+
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_SetupView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_SetupView_vue_vue_type_template_id_e3b4789a_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render],['__scopeId',"data-v-e3b4789a"],['__file',"resources/js/views/SetupView.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
 /***/ "./resources/js/App.vue?vue&type=script&setup=true&lang=js":
 /*!*****************************************************************!*\
   !*** ./resources/js/App.vue?vue&type=script&setup=true&lang=js ***!
@@ -46607,6 +47599,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_PosPlaceholderView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_PosPlaceholderView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./PosPlaceholderView.vue?vue&type=script&setup=true&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/PosPlaceholderView.vue?vue&type=script&setup=true&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/views/SetupView.vue?vue&type=script&setup=true&lang=js":
+/*!*****************************************************************************!*\
+  !*** ./resources/js/views/SetupView.vue?vue&type=script&setup=true&lang=js ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_SetupView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_SetupView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./SetupView.vue?vue&type=script&setup=true&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=script&setup=true&lang=js");
  
 
 /***/ }),
@@ -46835,6 +47843,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/views/SetupView.vue?vue&type=template&id=e3b4789a&scoped=true":
+/*!************************************************************************************!*\
+  !*** ./resources/js/views/SetupView.vue?vue&type=template&id=e3b4789a&scoped=true ***!
+  \************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_SetupView_vue_vue_type_template_id_e3b4789a_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_SetupView_vue_vue_type_template_id_e3b4789a_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./SetupView.vue?vue&type=template&id=e3b4789a&scoped=true */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=template&id=e3b4789a&scoped=true");
+
+
+/***/ }),
+
 /***/ "./resources/js/components/ui/BaseBadge.vue?vue&type=style&index=0&id=aed4b47c&scoped=true&lang=css":
 /*!**********************************************************************************************************!*\
   !*** ./resources/js/components/ui/BaseBadge.vue?vue&type=style&index=0&id=aed4b47c&scoped=true&lang=css ***!
@@ -46987,6 +48011,19 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_LoginView_vue_vue_type_style_index_0_id_29e9cc9f_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=style&index=0&id=29e9cc9f&scoped=true&lang=css");
+
+
+/***/ }),
+
+/***/ "./resources/js/views/SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css":
+/*!**************************************************************************************************!*\
+  !*** ./resources/js/views/SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css ***!
+  \**************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_SetupView_vue_vue_type_style_index_0_id_e3b4789a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/SetupView.vue?vue&type=style&index=0&id=e3b4789a&scoped=true&lang=css");
 
 
 /***/ }),

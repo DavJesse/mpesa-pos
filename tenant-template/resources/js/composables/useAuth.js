@@ -35,6 +35,12 @@ export function useAuth() {
         localStorage.removeItem(USER_KEY);
     }
 
+    function clearAllDeviceAuth() {
+        clearSession();
+        rememberedAccounts.value = [];
+        localStorage.removeItem(REMEMBERED_KEY);
+    }
+
     function rememberAccount(account) {
         if (!account?.id) return;
         const entry = {
@@ -110,5 +116,6 @@ export function useAuth() {
         fetchUser,
         logout,
         clearSession,
+        clearAllDeviceAuth,
     };
 }
