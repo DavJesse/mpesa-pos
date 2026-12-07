@@ -24632,7 +24632,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
     function _handleEmailLogin() {
       _handleEmailLogin = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-        var _res$data, res, _res$data$errors$emai, _res$data$errors$pass, _res$data2, _t2;
+        var _res$data, res, _res$data$errors$emai, _res$data$errors$pass, _t2;
         return _regenerator().w(function (_context2) {
           while (1) switch (_context2.p = _context2.n) {
             case 0:
@@ -24672,7 +24672,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
                 errors.value.email = ((_res$data$errors$emai = res.data.errors.email) === null || _res$data$errors$emai === void 0 ? void 0 : _res$data$errors$emai[0]) || '';
                 errors.value.password = ((_res$data$errors$pass = res.data.errors.password) === null || _res$data$errors$pass === void 0 ? void 0 : _res$data$errors$pass[0]) || '';
               } else {
-                formError.value = (res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.message) || 'Unable to sign in. Please check your credentials.';
+                formError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage)(_t2, 'Unable to sign in. Please check your credentials.');
               }
             case 6:
               _context2.p = 6;
@@ -24692,7 +24692,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
     (0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(pinDigits, /*#__PURE__*/function () {
       var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(val) {
-        var _selectedAccount$valu, _err$response, _t;
+        var _selectedAccount$valu, _t;
         return _regenerator().w(function (_context) {
           while (1) switch (_context.p = _context.n) {
             case 0:
@@ -24726,7 +24726,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
             case 5:
               _context.p = 5;
               _t = _context.v;
-              formError.value = ((_err$response = _t.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Invalid POS PIN.';
+              formError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage)(_t, 'Invalid POS PIN.');
               pinDigits.value = '';
             case 6:
               _context.p = 6;
@@ -24845,6 +24845,9 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       },
       get getTenantName() {
         return _services_api__WEBPACK_IMPORTED_MODULE_5__.getTenantName;
+      },
+      get getSafeErrorMessage() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage;
       },
       get isNativePlatform() {
         return _services_api__WEBPACK_IMPORTED_MODULE_5__.isNativePlatform;
@@ -25075,20 +25078,13 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       });
     }
     function formatConnectionError(err) {
-      var _err$response, _err$response2;
       if ((err === null || err === void 0 ? void 0 : err.code) === 'ECONNABORTED') {
         return 'Connection timed out. Verify the store server is online and reachable.';
       }
       if (err !== null && err !== void 0 && err.isAxiosError && !(err !== null && err !== void 0 && err.response)) {
         return 'Could not reach this store URL. Check the domain, HTTPS certificate, or CORS settings.';
       }
-      if (err !== null && err !== void 0 && (_err$response = err.response) !== null && _err$response !== void 0 && (_err$response = _err$response.data) !== null && _err$response !== void 0 && _err$response.message) {
-        return err.response.data.message;
-      }
-      if (err !== null && err !== void 0 && (_err$response2 = err.response) !== null && _err$response2 !== void 0 && _err$response2.status) {
-        return "Server returned HTTP ".concat(err.response.status, ".");
-      }
-      return (err === null || err === void 0 ? void 0 : err.message) || 'Unable to verify store connection.';
+      return (0,_services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage)(err, 'Unable to verify store connection.');
     }
     function handleTestConnection() {
       return _handleTestConnection.apply(this, arguments);
@@ -25281,6 +25277,9 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       },
       get getSaasBaseDomain() {
         return _services_api__WEBPACK_IMPORTED_MODULE_5__.getSaasBaseDomain;
+      },
+      get getSafeErrorMessage() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_5__.getSafeErrorMessage;
       },
       get hasSavedTenantUrl() {
         return _services_api__WEBPACK_IMPORTED_MODULE_5__.hasSavedTenantUrl;
@@ -27296,6 +27295,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   clearTenantConfig: () => (/* binding */ clearTenantConfig),
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
 /* harmony export */   getSaasBaseDomain: () => (/* binding */ getSaasBaseDomain),
+/* harmony export */   getSafeErrorMessage: () => (/* binding */ getSafeErrorMessage),
 /* harmony export */   getTenantBaseUrl: () => (/* binding */ getTenantBaseUrl),
 /* harmony export */   getTenantName: () => (/* binding */ getTenantName),
 /* harmony export */   hasSavedTenantUrl: () => (/* binding */ hasSavedTenantUrl),
@@ -27512,6 +27512,35 @@ api.interceptors.response.use(function (response) {
   }
   return Promise.reject(error);
 });
+var SAFE_CLIENT_STATUSES = [400, 401, 403, 404, 422, 429];
+var SENSITIVE_PATTERN = /SQLSTATE|SELECT\s|INSERT\s|UPDATE\s|DELETE\s|Stack trace|vendor\/laravel/i;
+function getSafeErrorMessage(err) {
+  var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'Something went wrong. Please try again.';
+  if ((err === null || err === void 0 ? void 0 : err.code) === 'ECONNABORTED') {
+    return 'Request timed out. Please try again.';
+  }
+  if (err !== null && err !== void 0 && err.isAxiosError && !(err !== null && err !== void 0 && err.response)) {
+    return 'Could not reach the server. Please check your connection.';
+  }
+  if (err !== null && err !== void 0 && err.response) {
+    var status = err.response.status;
+    if (status >= 500) {
+      return 'A server error occurred. Please try again shortly.';
+    }
+    if (SAFE_CLIENT_STATUSES.includes(status)) {
+      var _err$response$data;
+      var msg = (_err$response$data = err.response.data) === null || _err$response$data === void 0 ? void 0 : _err$response$data.message;
+      if (typeof msg === 'string' && msg.trim() && !SENSITIVE_PATTERN.test(msg)) {
+        return msg.trim();
+      }
+    }
+    return fallback;
+  }
+  if (err instanceof Error && err.message && !SENSITIVE_PATTERN.test(err.message)) {
+    return err.message;
+  }
+  return fallback;
+}
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (api);
 
 
