@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue';
 
-const STORAGE_KEY = 'pesacounter_theme';
+const STORAGE_KEY = 'pos_theme';
 const theme = ref(localStorage.getItem(STORAGE_KEY) || 'dark');
 
 function applyTheme(value) {
@@ -13,7 +13,7 @@ applyTheme(theme.value);
 
 export function useTheme() {
     const isDark = computed(() => theme.value === 'dark');
-    const themeLabel = computed(() => (isDark.value ? 'Alabaster' : 'Obsidian'));
+    const themeLabel = computed(() => (isDark.value ? 'Light Mode' : 'Dark Mode'));
 
     function setTheme(value) {
         theme.value = value === 'light' ? 'light' : 'dark';
