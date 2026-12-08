@@ -19,10 +19,16 @@ class ContactController extends Controller
         $query = Contact::latest();
 
         if ($request->filled('search')) {
-            $search = $request->input('search');
-            $query->where(function ($q) use ($search) {
+            $search = trim((string) $request->input('search'));
+            $normalizedSearch = $this->normalizeSearchDigits($search);
+
+            $query->where(function ($q) use ($search, $normalizedSearch) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('phone_number', 'like', "%{$search}%");
+
+                if ($normalizedSearch !== '' && $normalizedSearch !== $search) {
+                    $q->orWhere('phone_number', 'like', "%{$normalizedSearch}%");
+                }
             });
         }
 
@@ -30,6 +36,16 @@ class ContactController extends Controller
             $limit = min((int) $request->input('limit'), 50);
             return response()->json(['data' => $query->limit($limit)->get()]);
         }
+
+        $query->withCount([
+            'transactions as payments_count' => function ($q) {
+                $q->where('status', 'success');
+            },
+        ])->withSum([
+            'transactions as total_spent' => function ($q) {
+                $q->where('status', 'success');
+            },
+        ], 'amount');
 
         $perPage = min((int) $request->input('per_page', 20), 100);
 
@@ -140,5 +156,26 @@ class ContactController extends Controller
                 'errors' => ['phone_number' => [$e->getMessage()]],
             ], 422);
         }
+    }
+
+    /**
+     * Convert partial or local Kenyan phone queries (e.g. 0712 345, +254712) into 254... digits.
+     */
+    private function normalizeSearchDigits(string $search): string
+    {
+        $digits = preg_replace('/\D+/', '', $search);
+        if ($digits === '') {
+            return '';
+        }
+
+        if (str_starts_with($digits, '07') || str_starts_with($digits, '01')) {
+            return '254' . substr($digits, 1);
+        }
+
+        if ((str_starts_with($digits, '7') || str_starts_with($digits, '1')) && strlen($digits) <= 9) {
+            return '254' . $digits;
+        }
+
+        return $digits;
     }
 }

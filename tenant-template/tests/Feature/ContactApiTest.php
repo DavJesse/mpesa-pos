@@ -6,6 +6,7 @@ use App\Modules\Auth\Models\Role;
 use App\Modules\Auth\Models\User;
 use App\Modules\Branches\Models\Branch;
 use App\Modules\Contacts\Models\Contact;
+use App\Modules\Mpesa\Models\Transaction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -180,5 +181,74 @@ class ContactApiTest extends TestCase
 
         $this->deleteJson('/api/v1/contacts/' . $missingId)
             ->assertStatus(404);
+    }
+
+    public function test_paginated_contacts_include_branch_scoped_payment_stats_and_support_local_phone_search()
+    {
+        $otherBranch = Branch::create(['name' => 'Westlands', 'location' => 'Nairobi']);
+
+        $contact = Contact::create([
+            'name' => 'Alice Maina',
+            'phone_number' => '254712345678',
+        ]);
+
+        // 2 successful payments in teller's branch (1000 + 500 = 1500)
+        Transaction::create([
+            'branch_id' => $this->teller->branch_id,
+            'user_id' => $this->teller->id,
+            'contact_id' => $contact->id,
+            'amount' => 1000.00,
+            'payment_method' => 'mpesa',
+            'status' => 'success',
+            'mpesa_checkout_request_id' => 'ws_CO_STATS_1',
+        ]);
+        Transaction::create([
+            'branch_id' => $this->teller->branch_id,
+            'user_id' => $this->teller->id,
+            'contact_id' => $contact->id,
+            'amount' => 500.00,
+            'payment_method' => 'mpesa',
+            'status' => 'success',
+            'mpesa_checkout_request_id' => 'ws_CO_STATS_2',
+        ]);
+
+        // 1 failed payment in teller's branch (must not be counted)
+        Transaction::create([
+            'branch_id' => $this->teller->branch_id,
+            'user_id' => $this->teller->id,
+            'contact_id' => $contact->id,
+            'amount' => 999.00,
+            'payment_method' => 'mpesa',
+            'status' => 'failed',
+            'mpesa_checkout_request_id' => 'ws_CO_STATS_3',
+        ]);
+
+        // 1 successful payment in another branch (excluded by BranchScope for teller)
+        Transaction::create([
+            'branch_id' => $otherBranch->id,
+            'contact_id' => $contact->id,
+            'amount' => 2500.00,
+            'payment_method' => 'mpesa',
+            'status' => 'success',
+            'mpesa_checkout_request_id' => 'ws_CO_STATS_4',
+        ]);
+
+        $response = $this->getJson('/api/v1/contacts');
+        $response->assertStatus(200)->assertJsonCount(1, 'data');
+
+        $row = $response->json('data.0');
+        $this->assertEquals(2, (int) $row['payments_count']);
+        $this->assertEquals(1500.0, (float) $row['total_spent']);
+
+        // Local prefix & spaced format search
+        $this->getJson('/api/v1/contacts?search=0712')
+            ->assertStatus(200)
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $contact->id);
+
+        $this->getJson('/api/v1/contacts?search=' . urlencode('0712 345 678'))
+            ->assertStatus(200)
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $contact->id);
     }
 }

@@ -4,6 +4,7 @@ import { isNativePlatform, hasSavedTenantUrl } from '../services/api';
 import SetupView from '../views/SetupView.vue';
 import LoginView from '../views/LoginView.vue';
 import PosPlaceholderView from '../views/PosPlaceholderView.vue';
+import ContactsView from '../views/ContactsView.vue';
 import BranchesTeamView from '../views/BranchesTeamView.vue';
 import DarajaSettingsView from '../views/DarajaSettingsView.vue';
 
@@ -35,7 +36,7 @@ const routes = [
     {
         path: '/contacts',
         name: 'contacts',
-        component: PosPlaceholderView,
+        component: ContactsView,
         meta: { requiresAuth: true, title: 'Contacts Directory' },
     },
     {
