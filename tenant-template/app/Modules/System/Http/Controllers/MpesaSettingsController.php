@@ -43,18 +43,7 @@ class MpesaSettingsController extends Controller
             $record->save();
         }
 
-        $consumerKeyMasked = null;
-        if (!empty($payload['consumer_key'])) {
-            try {
-                $decryptedKey = Crypt::decryptString($payload['consumer_key']);
-                $len = strlen($decryptedKey);
-                $consumerKeyMasked = $len > 8
-                    ? substr($decryptedKey, 0, 4) . str_repeat('•', max(4, $len - 8)) . substr($decryptedKey, -4)
-                    : str_repeat('•', 8);
-            } catch (\Throwable $e) {
-                $consumerKeyMasked = '••••••••';
-            }
-        }
+        $consumerKeyMasked = $this->maskConsumerKey($payload['consumer_key'] ?? null);
 
         $callbackToken = $payload['callback_token'];
         $generatedCallbackUrl = url('/api/v1/mpesa/callback/' . $callbackToken);
@@ -77,37 +66,59 @@ class MpesaSettingsController extends Controller
 
     /**
      * Store or update encrypted Daraja credentials.
+     * Supports partial updates once secrets are already stored.
      */
     public function update(Request $request): JsonResponse
     {
-        $validated = $request->validate([
-            'consumer_key' => ['required', 'string', 'max:100'],
-            'consumer_secret' => ['required', 'string', 'max:100'],
-            'shortcode' => ['required', 'string', 'max:15'],
-            'passkey' => ['required', 'string', 'max:200'],
-            'env' => ['required', Rule::in(['sandbox', 'production'])],
-            'shortcode_type' => ['required', Rule::in(['paybill', 'till'])],
-            'callback_url' => ['nullable', 'url', 'max:255'],
-        ]);
-
         $existingRecord = SystemSetting::where('key', 'daraja_credentials')->first();
         $existingPayload = $existingRecord && is_array($existingRecord->payload)
             ? $existingRecord->payload
             : ($existingRecord ? json_decode($existingRecord->payload, true) : []);
 
+        $hasExistingKey = !empty($existingPayload['consumer_key']);
+        $hasExistingSecret = !empty($existingPayload['consumer_secret']);
+        $hasExistingPasskey = !empty($existingPayload['passkey']);
+
+        $validated = $request->validate([
+            'consumer_key' => [$hasExistingKey ? 'nullable' : 'required', 'string', 'max:100'],
+            'consumer_secret' => [$hasExistingSecret ? 'nullable' : 'required', 'string', 'max:100'],
+            'shortcode' => ['required', 'string', 'max:15'],
+            'passkey' => [$hasExistingPasskey ? 'nullable' : 'required', 'string', 'max:200'],
+            'env' => ['required', Rule::in(['sandbox', 'production'])],
+            'shortcode_type' => ['required', Rule::in(['paybill', 'till'])],
+            'callback_url' => ['nullable', 'url', 'max:255'],
+        ]);
+
         // Autogenerate a 32-character callback token if not already present
         $callbackToken = $existingPayload['callback_token'] ?? Str::random(32);
 
+        $consumerKeyEncrypted = !empty($validated['consumer_key'])
+            ? Crypt::encryptString(trim($validated['consumer_key']))
+            : $existingPayload['consumer_key'];
+
+        $consumerSecretEncrypted = !empty($validated['consumer_secret'])
+            ? Crypt::encryptString(trim($validated['consumer_secret']))
+            : $existingPayload['consumer_secret'];
+
+        $passkeyEncrypted = !empty($validated['passkey'])
+            ? Crypt::encryptString(trim($validated['passkey']))
+            : $existingPayload['passkey'];
+
+        $shortcode = trim($validated['shortcode']);
+        $callbackUrl = array_key_exists('callback_url', $validated)
+            ? $validated['callback_url']
+            : ($existingPayload['callback_url'] ?? null);
+
         // Encrypt sensitive secrets before persisting to database
         $encryptedPayload = [
-            'consumer_key' => Crypt::encryptString(trim($validated['consumer_key'])),
-            'consumer_secret' => Crypt::encryptString(trim($validated['consumer_secret'])),
-            'passkey' => Crypt::encryptString(trim($validated['passkey'])),
-            'shortcode' => trim($validated['shortcode']),
+            'consumer_key' => $consumerKeyEncrypted,
+            'consumer_secret' => $consumerSecretEncrypted,
+            'passkey' => $passkeyEncrypted,
+            'shortcode' => $shortcode,
             'env' => $validated['env'],
             'shortcode_type' => $validated['shortcode_type'],
             'callback_token' => $callbackToken,
-            'callback_url' => $validated['callback_url'] ?? null,
+            'callback_url' => $callbackUrl,
         ];
 
         $setting = SystemSetting::updateOrCreate(
@@ -115,20 +126,48 @@ class MpesaSettingsController extends Controller
             ['payload' => $encryptedPayload]
         );
 
-        // Invalidate old cached OAuth token
-        $this->mpesaService->clearTokenCache($validated['shortcode']);
+        // Invalidate cached OAuth token for both previous (if changed) and current shortcode
+        $previousShortcode = $existingPayload['shortcode'] ?? null;
+        if (!empty($previousShortcode) && $previousShortcode !== $shortcode) {
+            $this->mpesaService->clearTokenCache($previousShortcode);
+        }
+        $this->mpesaService->clearTokenCache($shortcode);
 
         return response()->json([
             'success' => true,
             'message' => 'Daraja credentials stored successfully with AES-256 encryption.',
             'data' => [
-                'shortcode' => $validated['shortcode'],
+                'consumer_key_masked' => $this->maskConsumerKey($consumerKeyEncrypted),
+                'consumer_secret_masked' => '••••••••',
+                'passkey_masked' => '••••••••',
+                'shortcode' => $shortcode,
                 'shortcode_type' => $validated['shortcode_type'],
                 'env' => $validated['env'],
                 'callback_token' => $callbackToken,
-                'callback_url' => $validated['callback_url'] ?? url('/api/v1/mpesa/callback/' . $callbackToken),
+                'callback_url' => $callbackUrl ?? url('/api/v1/mpesa/callback/' . $callbackToken),
                 'updated_at' => $setting->updated_at,
             ],
         ]);
+    }
+
+    /**
+     * Decrypt and mask a stored consumer key for safe display.
+     */
+    private function maskConsumerKey(?string $encryptedKey): ?string
+    {
+        if (empty($encryptedKey)) {
+            return null;
+        }
+
+        try {
+            $decryptedKey = Crypt::decryptString($encryptedKey);
+            $len = strlen($decryptedKey);
+
+            return $len > 8
+                ? substr($decryptedKey, 0, 4) . str_repeat('•', max(4, $len - 8)) . substr($decryptedKey, -4)
+                : str_repeat('•', 8);
+        } catch (\Throwable $e) {
+            return '••••••••';
+        }
     }
 }
