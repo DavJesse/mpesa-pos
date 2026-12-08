@@ -203,6 +203,47 @@ class MpesaIntegrationTest extends TestCase
         $this->assertFalse(Cache::has('daraja:oauth_token:174379'));
     }
 
+    public function test_admin_can_update_non_secret_settings_without_overwriting_existing_encrypted_secrets()
+    {
+        Sanctum::actingAs($this->adminUser);
+
+        // Seed initial settings
+        $this->postJson('/api/v1/admin/settings/mpesa', [
+            'consumer_key' => 'InitialKey123456',
+            'consumer_secret' => 'InitialSecret123456',
+            'shortcode' => '174379',
+            'passkey' => 'InitialPasskey123456',
+            'env' => 'sandbox',
+            'shortcode_type' => 'paybill',
+        ])->assertStatus(200);
+
+        Cache::put('daraja:oauth_token:174379', 'cached_tok', 3300);
+
+        // Partial update omitting secret fields
+        $response = $this->postJson('/api/v1/admin/settings/mpesa', [
+            'shortcode' => '600991',
+            'env' => 'production',
+            'shortcode_type' => 'till',
+        ]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('data.shortcode', '600991')
+            ->assertJsonPath('data.env', 'production')
+            ->assertJsonPath('data.shortcode_type', 'till')
+            ->assertJsonPath('data.consumer_key_masked', 'Init••••••••3456');
+
+        // Old shortcode cache purged
+        $this->assertFalse(Cache::has('daraja:oauth_token:174379'));
+
+        // Original encrypted secrets preserved intact
+        $record = SystemSetting::where('key', 'daraja_credentials')->first();
+        $payload = is_array($record->payload) ? $record->payload : json_decode($record->payload, true);
+
+        $this->assertEquals('InitialKey123456', Crypt::decryptString($payload['consumer_key']));
+        $this->assertEquals('InitialSecret123456', Crypt::decryptString($payload['consumer_secret']));
+        $this->assertEquals('InitialPasskey123456', Crypt::decryptString($payload['passkey']));
+    }
+
     public function test_admin_settings_get_endpoint_masks_secrets()
     {
         Sanctum::actingAs($this->adminUser);

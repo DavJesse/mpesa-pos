@@ -4,6 +4,7 @@ import { isNativePlatform, hasSavedTenantUrl } from '../services/api';
 import SetupView from '../views/SetupView.vue';
 import LoginView from '../views/LoginView.vue';
 import PosPlaceholderView from '../views/PosPlaceholderView.vue';
+import DarajaSettingsView from '../views/DarajaSettingsView.vue';
 
 const routes = [
     {
@@ -45,7 +46,7 @@ const routes = [
     {
         path: '/admin/settings',
         name: 'admin-settings',
-        component: PosPlaceholderView,
+        component: DarajaSettingsView,
         meta: { requiresAuth: true, requiresAdmin: true, title: 'Daraja M-Pesa Settings' },
     },
     {
