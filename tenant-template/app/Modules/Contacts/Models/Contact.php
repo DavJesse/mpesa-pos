@@ -2,6 +2,7 @@
 
 namespace App\Modules\Contacts\Models;
 
+use App\Modules\Mpesa\Models\Transaction;
 use App\Traits\UsesUuid;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -19,5 +20,10 @@ class Contact extends Model
     protected static function newFactory()
     {
         return \Database\Factories\ContactFactory::new();
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
     }
 }
