@@ -1,5 +1,6 @@
 import { useRouter } from 'vue-router';
 import { useAuth } from './useAuth';
+import { disconnectEcho } from '../services/echo';
 
 const ROUTE_MAP = {
     pos: '/',
@@ -22,11 +23,13 @@ export function useShellNavigation() {
     }
 
     function handleLock() {
+        disconnectEcho();
         clearSession();
         router.push('/login?mode=pin');
     }
 
     async function handleLogout() {
+        disconnectEcho();
         await logout();
         router.push('/login');
     }

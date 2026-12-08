@@ -3,7 +3,7 @@ import { useAuth } from '../composables/useAuth';
 import { isNativePlatform, hasSavedTenantUrl } from '../services/api';
 import SetupView from '../views/SetupView.vue';
 import LoginView from '../views/LoginView.vue';
-import PosPlaceholderView from '../views/PosPlaceholderView.vue';
+import PosView from '../views/PosView.vue';
 import TransactionsView from '../views/TransactionsView.vue';
 import ContactsView from '../views/ContactsView.vue';
 import BranchesTeamView from '../views/BranchesTeamView.vue';
@@ -25,7 +25,7 @@ const routes = [
     {
         path: '/',
         name: 'pos',
-        component: PosPlaceholderView,
+        component: PosView,
         meta: { requiresAuth: true, title: 'POS Terminal' },
     },
     {

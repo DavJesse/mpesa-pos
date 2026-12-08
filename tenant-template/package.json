@@ -10,7 +10,9 @@
         "production": "mix --production"
     },
     "dependencies": {
+        "laravel-echo": "^1.16.1",
         "lucide-vue-next": "^0.378.0",
+        "pusher-js": "^8.3.0",
         "vue": "^3.4.21",
         "vue-router": "^4.3.0"
     },

@@ -268,10 +268,11 @@ class MpesaService
         $timestamp = date('YmdHis');
         $password = base64_encode($shortcode . $passkey . $timestamp);
 
+        $appUrl = rtrim((string) config('app.url'), '/');
         $callbackToken = $settings['callback_token'] ?? null;
         $defaultCallback = $callbackToken
-            ? url('/api/v1/mpesa/callback/' . $callbackToken)
-            : url('/api/v1/mpesa/callback');
+            ? $appUrl . '/api/v1/mpesa/callback/' . $callbackToken
+            : $appUrl . '/api/v1/mpesa/callback';
 
         $callbackUrl = $params['callback_url']
             ?? $settings['callback_url']

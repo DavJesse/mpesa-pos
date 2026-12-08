@@ -46,7 +46,7 @@ class MpesaSettingsController extends Controller
         $consumerKeyMasked = $this->maskConsumerKey($payload['consumer_key'] ?? null);
 
         $callbackToken = $payload['callback_token'];
-        $generatedCallbackUrl = url('/api/v1/mpesa/callback/' . $callbackToken);
+        $generatedCallbackUrl = rtrim((string) config('app.url'), '/') . '/api/v1/mpesa/callback/' . $callbackToken;
 
         return response()->json([
             'configured' => true,
@@ -144,7 +144,7 @@ class MpesaSettingsController extends Controller
                 'shortcode_type' => $validated['shortcode_type'],
                 'env' => $validated['env'],
                 'callback_token' => $callbackToken,
-                'callback_url' => $callbackUrl ?? url('/api/v1/mpesa/callback/' . $callbackToken),
+                'callback_url' => $callbackUrl ?? rtrim((string) config('app.url'), '/') . '/api/v1/mpesa/callback/' . $callbackToken,
                 'updated_at' => $setting->updated_at,
             ],
         ]);
