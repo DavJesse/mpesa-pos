@@ -250,4 +250,34 @@ class TransactionApiTest extends TestCase
         $this->assertStringContainsString('Westlands', $content);
         $this->assertStringNotContainsString('QLK111AAA', $content);
     }
+
+    public function test_transactions_index_returns_branch_scoped_summary_and_supports_local_phone_search()
+    {
+        // Teller A sees only branchA summary (1 success = 1500.0, 0 pending, 0 failed)
+        Sanctum::actingAs($this->tellerA);
+        $tellerRes = $this->getJson('/api/v1/transactions');
+        $tellerRes->assertStatus(200);
+
+        $tellerSummary = $tellerRes->json('summary');
+        $this->assertEquals(1500.0, (float) $tellerSummary['total_collected']);
+        $this->assertEquals(1, (int) $tellerSummary['confirmed_count']);
+        $this->assertEquals(0, (int) $tellerSummary['pending_count']);
+        $this->assertEquals(0, (int) $tellerSummary['failed_count']);
+
+        // Admin sees all branches summary (1 success = 1500.0, 0 pending, 1 failed)
+        Sanctum::actingAs($this->admin);
+        $adminRes = $this->getJson('/api/v1/transactions');
+        $adminRes->assertStatus(200);
+
+        $adminSummary = $adminRes->json('summary');
+        $this->assertEquals(1500.0, (float) $adminSummary['total_collected']);
+        $this->assertEquals(1, (int) $adminSummary['confirmed_count']);
+        $this->assertEquals(0, (int) $adminSummary['pending_count']);
+        $this->assertEquals(1, (int) $adminSummary['failed_count']);
+
+        // Local-format Kenyan phone search matches stored 254712345678
+        $this->getJson('/api/v1/transactions?search=0712')
+            ->assertStatus(200)
+            ->assertJsonCount(2, 'data');
+    }
 }
