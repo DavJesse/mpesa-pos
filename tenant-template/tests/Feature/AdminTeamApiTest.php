@@ -174,7 +174,10 @@ class AdminTeamApiTest extends TestCase
         ]);
 
         $create->assertStatus(201)
-            ->assertJsonPath('data.role.name', 'teller');
+            ->assertJsonPath('data.role.name', 'teller')
+            ->assertJsonPath('data.has_pos_pin', true);
+
+        $this->assertArrayNotHasKey('pos_pin', $create->json('data'));
 
         $createdUser = User::where('email', 'newteller@example.com')->first();
         $this->assertTrue(Hash::check('1234', $createdUser->pos_pin));
@@ -250,7 +253,8 @@ class AdminTeamApiTest extends TestCase
         ]);
 
         $response->assertStatus(200)
-            ->assertJsonPath('data.branch_id', $newBranch->id);
+            ->assertJsonPath('data.branch_id', $newBranch->id)
+            ->assertJsonPath('data.has_pos_pin', false);
 
         $this->teller->refresh();
         $this->assertTrue(Hash::check('newsecret99', $this->teller->password));
