@@ -28,7 +28,27 @@ class TransactionController extends Controller
         $query = $this->buildFilteredQuery($request);
         $perPage = (int) $request->input('per_page', 20);
 
-        return response()->json($query->paginate($perPage));
+        $summaryRow = (clone $query)
+            ->reorder()
+            ->setEagerLoads([])
+            ->selectRaw("
+                COALESCE(SUM(CASE WHEN status = 'success' THEN amount ELSE 0 END), 0) as total_collected,
+                COALESCE(SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END), 0) as confirmed_count,
+                COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) as pending_count,
+                COALESCE(SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END), 0) as failed_count
+            ")
+            ->first();
+
+        $paginated = $query->paginate($perPage);
+
+        return response()->json(array_merge($paginated->toArray(), [
+            'summary' => [
+                'total_collected' => (float) ($summaryRow->total_collected ?? 0),
+                'confirmed_count' => (int) ($summaryRow->confirmed_count ?? 0),
+                'pending_count' => (int) ($summaryRow->pending_count ?? 0),
+                'failed_count' => (int) ($summaryRow->failed_count ?? 0),
+            ],
+        ]));
     }
 
     /**
@@ -123,16 +143,43 @@ class TransactionController extends Controller
 
         if ($request->filled('search')) {
             $search = trim((string) $request->input('search'));
-            $query->where(function (Builder $q) use ($search) {
+            $normalizedSearch = $this->normalizeSearchDigits($search);
+
+            $query->where(function (Builder $q) use ($search, $normalizedSearch) {
                 $q->where('mpesa_receipt_number', 'like', "%{$search}%")
                     ->orWhere('mpesa_checkout_request_id', 'like', "%{$search}%")
-                    ->orWhereHas('contact', function (Builder $cq) use ($search) {
+                    ->orWhereHas('contact', function (Builder $cq) use ($search, $normalizedSearch) {
                         $cq->where('name', 'like', "%{$search}%")
                             ->orWhere('phone_number', 'like', "%{$search}%");
+
+                        if ($normalizedSearch !== '' && $normalizedSearch !== $search) {
+                            $cq->orWhere('phone_number', 'like', "%{$normalizedSearch}%");
+                        }
                     });
             });
         }
 
         return $query;
+    }
+
+    /**
+     * Convert partial or local Kenyan phone queries (e.g. 0712 345, +254712) into 254... digits.
+     */
+    private function normalizeSearchDigits(string $search): string
+    {
+        $digits = preg_replace('/\D+/', '', $search);
+        if ($digits === '') {
+            return '';
+        }
+
+        if (str_starts_with($digits, '07') || str_starts_with($digits, '01')) {
+            return '254' . substr($digits, 1);
+        }
+
+        if ((str_starts_with($digits, '7') || str_starts_with($digits, '1')) && strlen($digits) <= 9) {
+            return '254' . $digits;
+        }
+
+        return $digits;
     }
 }
