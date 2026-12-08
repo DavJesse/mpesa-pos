@@ -26,34 +26,14 @@
 
 <script setup>
 import { computed } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
+import { useRoute } from 'vue-router';
 import { useAuth } from '../composables/useAuth';
+import { useShellNavigation } from '../composables/useShellNavigation';
 
-const router = useRouter();
 const route = useRoute();
-const { user, logout, clearSession } = useAuth();
+const { user } = useAuth();
+const { handleNavigate, handleLock, handleLogout } = useShellNavigation();
 
 const activeRoute = computed(() => String(route.name || 'pos'));
 const pageTitle = computed(() => route.meta?.title || 'POS Terminal');
-
-function handleNavigate(routeKey) {
-    const map = {
-        pos: '/',
-        transactions: '/transactions',
-        contacts: '/contacts',
-        'admin-team': '/admin/team',
-        'admin-settings': '/admin/settings',
-    };
-    router.push(map[routeKey] || '/');
-}
-
-function handleLock() {
-    clearSession();
-    router.push('/login?mode=pin');
-}
-
-async function handleLogout() {
-    await logout();
-    router.push('/login');
-}
 </script>
