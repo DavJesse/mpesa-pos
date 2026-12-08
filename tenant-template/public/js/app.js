@@ -25393,6 +25393,452 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=script&setup=true&lang=js":
+/*!************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=script&setup=true&lang=js ***!
+  \************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/zap.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/plus.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/search.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/pencil.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/trash-2.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/user.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/phone.js");
+/* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/ui */ "./resources/js/components/ui/index.js");
+/* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
+/* harmony import */ var _utils_kenyanPhone__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/kenyanPhone */ "./resources/js/utils/kenyanPhone.js");
+/* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
+/* harmony import */ var _composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../composables/useShellNavigation */ "./resources/js/composables/useShellNavigation.js");
+/* harmony import */ var _composables_useToast__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../composables/useToast */ "./resources/js/composables/useToast.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  __name: 'ContactsView',
+  setup: function setup(__props, _ref) {
+    var __expose = _ref.expose;
+    __expose();
+    var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_7__.useRouter)();
+    var _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_4__.useAuth)(),
+      currentUser = _useAuth.user;
+    var _useShellNavigation = (0,_composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_5__.useShellNavigation)(),
+      handleNavigate = _useShellNavigation.handleNavigate,
+      goToPos = _useShellNavigation.goToPos,
+      handleLock = _useShellNavigation.handleLock;
+    var toast = (0,_composables_useToast__WEBPACK_IMPORTED_MODULE_6__.useToast)();
+    var contacts = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);
+    var loading = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(true);
+    var searchQuery = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var pagination = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)({
+      current_page: 1,
+      last_page: 1,
+      from: 0,
+      to: 0,
+      total: 0
+    });
+    var columns = [{
+      key: 'name',
+      label: 'Name'
+    }, {
+      key: 'phone_number',
+      label: 'Phone Number',
+      tabular: true
+    }, {
+      key: 'payments_count',
+      label: 'Payments',
+      align: 'right',
+      tabular: true
+    }, {
+      key: 'total_spent',
+      label: 'Total Spent',
+      align: 'right',
+      tabular: true
+    }, {
+      key: 'created_at',
+      label: 'Added'
+    }, {
+      key: 'actions',
+      label: 'Actions',
+      align: 'right'
+    }];
+    function fetchContacts() {
+      return _fetchContacts.apply(this, arguments);
+    }
+    function _fetchContacts() {
+      _fetchContacts = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+        var page,
+          params,
+          _yield$api$get,
+          data,
+          _args = arguments,
+          _t;
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.p = _context.n) {
+            case 0:
+              page = _args.length > 0 && _args[0] !== undefined ? _args[0] : 1;
+              loading.value = true;
+              _context.p = 1;
+              params = {
+                page: page
+              };
+              if (searchQuery.value.trim()) {
+                params.search = searchQuery.value.trim();
+              }
+              _context.n = 2;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].get('/api/v1/contacts', {
+                params: params
+              });
+            case 2:
+              _yield$api$get = _context.v;
+              data = _yield$api$get.data;
+              contacts.value = data.data || [];
+              pagination.value = {
+                current_page: data.current_page || 1,
+                last_page: data.last_page || 1,
+                from: data.from || 0,
+                to: data.to || 0,
+                total: data.total || 0
+              };
+              _context.n = 4;
+              break;
+            case 3:
+              _context.p = 3;
+              _t = _context.v;
+              toast.error('Failed to load contacts', (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t));
+            case 4:
+              _context.p = 4;
+              loading.value = false;
+              return _context.f(4);
+            case 5:
+              return _context.a(2);
+          }
+        }, _callee, null, [[1, 3, 4, 5]]);
+      }));
+      return _fetchContacts.apply(this, arguments);
+    }
+    var searchTimer = null;
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(searchQuery, function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        return fetchContacts(1);
+      }, 250);
+    });
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.onBeforeUnmount)(function () {
+      return clearTimeout(searchTimer);
+    });
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(function () {
+      return fetchContacts(1);
+    });
+
+    // --------------------------------------------------------------------------
+    // Add / Edit / Delete Modals
+    // --------------------------------------------------------------------------
+    var modalOpen = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var editingContact = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
+    var submitting = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var formError = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var form = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      name: '',
+      phone_number: ''
+    });
+    var errors = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      name: '',
+      phone_number: ''
+    });
+    var normalizedPhone = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      return (0,_utils_kenyanPhone__WEBPACK_IMPORTED_MODULE_3__.normalizeKenyanPhone)(form.phone_number);
+    });
+    function clearErrors() {
+      formError.value = '';
+      errors.name = '';
+      errors.phone_number = '';
+    }
+    function openContactModal() {
+      var contact = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+      editingContact.value = contact;
+      clearErrors();
+      form.name = (contact === null || contact === void 0 ? void 0 : contact.name) || '';
+      form.phone_number = (contact === null || contact === void 0 ? void 0 : contact.phone_number) || '';
+      modalOpen.value = true;
+    }
+    function closeContactModal() {
+      modalOpen.value = false;
+      editingContact.value = null;
+    }
+    function submitContactForm() {
+      return _submitContactForm.apply(this, arguments);
+    }
+    function _submitContactForm() {
+      _submitContactForm = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+        var payload, _res$data, res, _res$data$errors$name, _res$data$errors$phon, _t2;
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.p = _context2.n) {
+            case 0:
+              clearErrors();
+              submitting.value = true;
+              payload = {
+                name: form.name.trim(),
+                phone_number: form.phone_number.trim()
+              };
+              _context2.p = 1;
+              if (!editingContact.value) {
+                _context2.n = 3;
+                break;
+              }
+              _context2.n = 2;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].put("/api/v1/contacts/".concat(editingContact.value.id), payload);
+            case 2:
+              toast.success('Contact updated', payload.name);
+              _context2.n = 5;
+              break;
+            case 3:
+              _context2.n = 4;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].post('/api/v1/contacts', payload);
+            case 4:
+              toast.success('Contact added', payload.name);
+            case 5:
+              closeContactModal();
+              _context2.n = 6;
+              return fetchContacts(pagination.value.current_page);
+            case 6:
+              _context2.n = 8;
+              break;
+            case 7:
+              _context2.p = 7;
+              _t2 = _context2.v;
+              res = _t2.response;
+              if ((res === null || res === void 0 ? void 0 : res.status) === 422 && (_res$data = res.data) !== null && _res$data !== void 0 && _res$data.errors) {
+                errors.name = ((_res$data$errors$name = res.data.errors.name) === null || _res$data$errors$name === void 0 ? void 0 : _res$data$errors$name[0]) || '';
+                errors.phone_number = ((_res$data$errors$phon = res.data.errors.phone_number) === null || _res$data$errors$phon === void 0 ? void 0 : _res$data$errors$phon[0]) || '';
+              } else {
+                formError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t2, 'Unable to save contact.');
+              }
+            case 8:
+              _context2.p = 8;
+              submitting.value = false;
+              return _context2.f(8);
+            case 9:
+              return _context2.a(2);
+          }
+        }, _callee2, null, [[1, 7, 8, 9]]);
+      }));
+      return _submitContactForm.apply(this, arguments);
+    }
+    var deleteTarget = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
+    var deleting = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var deleteError = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    function switchToDelete() {
+      if (!editingContact.value) return;
+      deleteError.value = '';
+      deleteTarget.value = editingContact.value;
+      closeContactModal();
+    }
+    function confirmDeleteContact() {
+      return _confirmDeleteContact.apply(this, arguments);
+    }
+    function _confirmDeleteContact() {
+      _confirmDeleteContact = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+        var targetName, _t3;
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.p = _context3.n) {
+            case 0:
+              if (deleteTarget.value) {
+                _context3.n = 1;
+                break;
+              }
+              return _context3.a(2);
+            case 1:
+              deleteError.value = '';
+              deleting.value = true;
+              targetName = deleteTarget.value.name;
+              _context3.p = 2;
+              _context3.n = 3;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"]["delete"]("/api/v1/contacts/".concat(deleteTarget.value.id));
+            case 3:
+              deleteTarget.value = null;
+              toast.success('Contact deleted', targetName);
+              _context3.n = 4;
+              return fetchContacts(1);
+            case 4:
+              _context3.n = 6;
+              break;
+            case 5:
+              _context3.p = 5;
+              _t3 = _context3.v;
+              deleteError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t3, 'Unable to delete contact.');
+            case 6:
+              _context3.p = 6;
+              deleting.value = false;
+              return _context3.f(6);
+            case 7:
+              return _context3.a(2);
+          }
+        }, _callee3, null, [[2, 5, 6, 7]]);
+      }));
+      return _confirmDeleteContact.apply(this, arguments);
+    } // --------------------------------------------------------------------------
+    // Actions & Formatters
+    // --------------------------------------------------------------------------
+    function chargeContact(contact) {
+      router.push({
+        path: '/',
+        query: {
+          phone: contact.phone_number,
+          name: contact.name
+        }
+      });
+    }
+    function formatKes(value) {
+      var num = Number(value || 0);
+      var hasFraction = Math.abs(num % 1) > 0.001;
+      return "KES ".concat(num.toLocaleString('en-KE', {
+        minimumFractionDigits: hasFraction ? 2 : 0,
+        maximumFractionDigits: 2
+      }));
+    }
+    function formatDate(isoString) {
+      if (!isoString) return '—';
+      try {
+        return new Date(isoString).toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+      } catch (_unused) {
+        return '—';
+      }
+    }
+    var __returned__ = {
+      router: router,
+      currentUser: currentUser,
+      handleNavigate: handleNavigate,
+      goToPos: goToPos,
+      handleLock: handleLock,
+      toast: toast,
+      contacts: contacts,
+      loading: loading,
+      searchQuery: searchQuery,
+      pagination: pagination,
+      columns: columns,
+      fetchContacts: fetchContacts,
+      get searchTimer() {
+        return searchTimer;
+      },
+      set searchTimer(v) {
+        searchTimer = v;
+      },
+      modalOpen: modalOpen,
+      editingContact: editingContact,
+      submitting: submitting,
+      formError: formError,
+      form: form,
+      errors: errors,
+      normalizedPhone: normalizedPhone,
+      clearErrors: clearErrors,
+      openContactModal: openContactModal,
+      closeContactModal: closeContactModal,
+      submitContactForm: submitContactForm,
+      deleteTarget: deleteTarget,
+      deleting: deleting,
+      deleteError: deleteError,
+      switchToDelete: switchToDelete,
+      confirmDeleteContact: confirmDeleteContact,
+      chargeContact: chargeContact,
+      formatKes: formatKes,
+      formatDate: formatDate,
+      ref: vue__WEBPACK_IMPORTED_MODULE_0__.ref,
+      reactive: vue__WEBPACK_IMPORTED_MODULE_0__.reactive,
+      computed: vue__WEBPACK_IMPORTED_MODULE_0__.computed,
+      watch: vue__WEBPACK_IMPORTED_MODULE_0__.watch,
+      onMounted: vue__WEBPACK_IMPORTED_MODULE_0__.onMounted,
+      onBeforeUnmount: vue__WEBPACK_IMPORTED_MODULE_0__.onBeforeUnmount,
+      get useRouter() {
+        return vue_router__WEBPACK_IMPORTED_MODULE_7__.useRouter;
+      },
+      get Zap() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__["default"];
+      },
+      get Plus() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__["default"];
+      },
+      get Search() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__["default"];
+      },
+      get Pencil() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__["default"];
+      },
+      get Trash2() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__["default"];
+      },
+      get User() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_13__["default"];
+      },
+      get Phone() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_14__["default"];
+      },
+      get BaseButton() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseButton;
+      },
+      get BaseCard() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseCard;
+      },
+      get BaseInput() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseInput;
+      },
+      get BaseModal() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseModal;
+      },
+      get BaseTable() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseTable;
+      },
+      get api() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"];
+      },
+      get getSafeErrorMessage() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage;
+      },
+      get normalizeKenyanPhone() {
+        return _utils_kenyanPhone__WEBPACK_IMPORTED_MODULE_3__.normalizeKenyanPhone;
+      },
+      get useAuth() {
+        return _composables_useAuth__WEBPACK_IMPORTED_MODULE_4__.useAuth;
+      },
+      get useShellNavigation() {
+        return _composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_5__.useShellNavigation;
+      },
+      get useToast() {
+        return _composables_useToast__WEBPACK_IMPORTED_MODULE_6__.useToast;
+      }
+    };
+    Object.defineProperty(__returned__, '__isScriptSetup', {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js":
 /*!******************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js ***!
@@ -27962,6 +28408,339 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=template&id=73950a37&scoped=true":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=template&id=73950a37&scoped=true ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
+var _hoisted_1 = {
+  "class": "contacts-container"
+};
+var _hoisted_2 = {
+  "class": "contacts-header"
+};
+var _hoisted_3 = {
+  "class": "contacts-name"
+};
+var _hoisted_4 = {
+  "class": "contacts-phone tabular-nums"
+};
+var _hoisted_5 = {
+  "class": "contacts-muted tabular-nums"
+};
+var _hoisted_6 = {
+  "class": "contacts-spent tabular-nums"
+};
+var _hoisted_7 = {
+  "class": "contacts-muted tabular-nums"
+};
+var _hoisted_8 = {
+  "class": "contacts-row-actions"
+};
+var _hoisted_9 = {
+  key: 0,
+  "class": "contacts-modal-error"
+};
+var _hoisted_10 = {
+  "class": "contacts-modal-footer"
+};
+var _hoisted_11 = {
+  "class": "contacts-modal-footer__right"
+};
+var _hoisted_12 = {
+  key: 0,
+  "class": "contacts-confirm-body"
+};
+var _hoisted_13 = {
+  "class": "contacts-confirm-text"
+};
+var _hoisted_14 = {
+  "class": "tabular-nums"
+};
+var _hoisted_15 = {
+  key: 0,
+  "class": "contacts-modal-error"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_AppShell = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("AppShell");
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_AppShell, {
+    "page-title": "Contacts Directory",
+    "active-route": "contacts",
+    user: $setup.currentUser,
+    onNavigate: $setup.handleNavigate,
+    onLock: $setup.handleLock
+  }, {
+    "top-actions": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+        variant: "primary",
+        size: "sm",
+        onClick: $setup.goToPos
+      }, {
+        "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Zap"], {
+            size: 14
+          })];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_cache[6] || (_cache[6] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" New Charge ", -1 /* CACHED */))];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["onClick"])];
+    }),
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("header", _hoisted_2, [_cache[8] || (_cache[8] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h1", {
+        "class": "contacts-title"
+      }, "Contacts Directory"), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+        "class": "contacts-subtitle"
+      }, " Saved customers for 1-tap POS autofill and instant charging ")], -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+        variant: "secondary",
+        size: "md",
+        onClick: _cache[0] || (_cache[0] = function ($event) {
+          return $setup.openContactModal();
+        })
+      }, {
+        "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Plus"], {
+            size: 16
+          })];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_cache[7] || (_cache[7] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Add Contact ", -1 /* CACHED */))];
+        }),
+        _: 1 /* STABLE */
+      })]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseCard"], {
+        padding: "sm"
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.searchQuery,
+            "onUpdate:modelValue": _cache[1] || (_cache[1] = function ($event) {
+              return $setup.searchQuery = $event;
+            }),
+            type: "text",
+            placeholder: "Search by customer name or 07xx / 254xx.."
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Search"], {
+                size: 16
+              })];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["modelValue"])];
+        }),
+        _: 1 /* STABLE */
+      }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseTable"], {
+        columns: $setup.columns,
+        rows: $setup.contacts,
+        loading: $setup.loading,
+        pagination: $setup.pagination,
+        "empty-title": "No contacts found",
+        "empty-description": "Add a customer contact or complete an STK Push payment to auto-save them.",
+        onPageChange: $setup.fetchContacts
+      }, {
+        "cell-name": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref) {
+          var row = _ref.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_3, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.name), 1 /* TEXT */)];
+        }),
+        "cell-phone_number": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref2) {
+          var row = _ref2.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_4, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.phone_number), 1 /* TEXT */)];
+        }),
+        "cell-payments_count": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref3) {
+          var _row$payments_count;
+          var row = _ref3.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_5, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(Number((_row$payments_count = row.payments_count) !== null && _row$payments_count !== void 0 ? _row$payments_count : 0)), 1 /* TEXT */)];
+        }),
+        "cell-total_spent": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref4) {
+          var row = _ref4.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_6, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formatKes(row.total_spent)), 1 /* TEXT */)];
+        }),
+        "cell-created_at": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref5) {
+          var row = _ref5.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_7, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formatDate(row.created_at)), 1 /* TEXT */)];
+        }),
+        "cell-actions": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref6) {
+          var row = _ref6.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_8, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "primary",
+            size: "sm",
+            onClick: function onClick($event) {
+              return $setup.chargeContact(row);
+            }
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Zap"], {
+                size: 13
+              })];
+            }),
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [_cache[9] || (_cache[9] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Charge ", -1 /* CACHED */))];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["onClick"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "sm",
+            onClick: function onClick($event) {
+              return $setup.openContactModal(row);
+            }
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Pencil"], {
+                size: 13
+              })];
+            }),
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [_cache[10] || (_cache[10] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Edit ", -1 /* CACHED */))];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["onClick"])])];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["rows", "loading", "pagination"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseModal"], {
+        open: $setup.modalOpen,
+        title: $setup.editingContact ? 'Edit Contact' : 'Add Contact',
+        subtitle: "Phone numbers are automatically normalized to 2547XXXXXXXX.",
+        onClose: $setup.closeContactModal
+      }, {
+        footer: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_10, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [$setup.editingContact ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["BaseButton"], {
+            key: 0,
+            variant: "ghost",
+            size: "md",
+            onClick: $setup.switchToDelete
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Trash2"], {
+                size: 14
+              })];
+            }),
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [_cache[11] || (_cache[11] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Delete ", -1 /* CACHED */))];
+            }),
+            _: 1 /* STABLE */
+          })) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_11, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "md",
+            onClick: $setup.closeContactModal
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[12] || (_cache[12] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cancel ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            type: "submit",
+            form: "contact-form",
+            variant: "secondary",
+            size: "md",
+            loading: $setup.submitting
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)((0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.editingContact ? 'Save Changes' : 'Add Contact'), 1 /* TEXT */)];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["loading"])])])];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
+            id: "contact-form",
+            "class": "contacts-modal-form",
+            onSubmit: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($setup.submitContactForm, ["prevent"])
+          }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.form.name,
+            "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
+              return $setup.form.name = $event;
+            }),
+            type: "text",
+            label: "Customer Name",
+            placeholder: "e.g. Alice Maina",
+            error: $setup.errors.name,
+            autofocus: ""
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["User"], {
+                size: 15
+              })];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["modelValue", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.form.phone_number,
+            "onUpdate:modelValue": _cache[3] || (_cache[3] = function ($event) {
+              return $setup.form.phone_number = $event;
+            }),
+            type: "tel",
+            label: "Phone Number",
+            placeholder: "0712 345 678 or 254712345678",
+            inputmode: "tel",
+            "tabular-nums": "",
+            hint: $setup.normalizedPhone ? "Normalized: ".concat($setup.normalizedPhone) : '',
+            error: $setup.errors.phone_number
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Phone"], {
+                size: 15
+              })];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["modelValue", "hint", "error"]), $setup.formError ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_9, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formError), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 32 /* NEED_HYDRATION */)];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["open", "title"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseModal"], {
+        open: Boolean($setup.deleteTarget),
+        title: "Delete Contact",
+        size: "sm",
+        onClose: _cache[5] || (_cache[5] = function ($event) {
+          return $setup.deleteTarget = null;
+        })
+      }, {
+        footer: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "md",
+            onClick: _cache[4] || (_cache[4] = function ($event) {
+              return $setup.deleteTarget = null;
+            })
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[16] || (_cache[16] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cancel ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "danger",
+            size: "md",
+            loading: $setup.deleting,
+            onClick: $setup.confirmDeleteContact
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[17] || (_cache[17] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Delete Contact ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["loading"])];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [$setup.deleteTarget ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_12, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_13, [_cache[13] || (_cache[13] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Remove ", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.deleteTarget.name), 1 /* TEXT */), _cache[14] || (_cache[14] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" (", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_14, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.deleteTarget.phone_number), 1 /* TEXT */), _cache[15] || (_cache[15] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(") from your contacts directory? ", -1 /* CACHED */))]), $setup.deleteError ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_15, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.deleteError), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["open"])];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["user", "onNavigate", "onLock"]);
+}
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true":
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true ***!
@@ -29469,18 +30248,20 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
 /* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
 /* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
 /* harmony import */ var _views_SetupView_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../views/SetupView.vue */ "./resources/js/views/SetupView.vue");
 /* harmony import */ var _views_LoginView_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../views/LoginView.vue */ "./resources/js/views/LoginView.vue");
 /* harmony import */ var _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../views/PosPlaceholderView.vue */ "./resources/js/views/PosPlaceholderView.vue");
-/* harmony import */ var _views_BranchesTeamView_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../views/BranchesTeamView.vue */ "./resources/js/views/BranchesTeamView.vue");
-/* harmony import */ var _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../views/DarajaSettingsView.vue */ "./resources/js/views/DarajaSettingsView.vue");
+/* harmony import */ var _views_ContactsView_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../views/ContactsView.vue */ "./resources/js/views/ContactsView.vue");
+/* harmony import */ var _views_BranchesTeamView_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../views/BranchesTeamView.vue */ "./resources/js/views/BranchesTeamView.vue");
+/* harmony import */ var _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../views/DarajaSettingsView.vue */ "./resources/js/views/DarajaSettingsView.vue");
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
 
 
 
@@ -29524,7 +30305,7 @@ var routes = [{
 }, {
   path: '/contacts',
   name: 'contacts',
-  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+  component: _views_ContactsView_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
   meta: {
     requiresAuth: true,
     title: 'Contacts Directory'
@@ -29532,7 +30313,7 @@ var routes = [{
 }, {
   path: '/admin/team',
   name: 'admin-team',
-  component: _views_BranchesTeamView_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
+  component: _views_BranchesTeamView_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
   meta: {
     requiresAuth: true,
     requiresAdmin: true,
@@ -29541,7 +30322,7 @@ var routes = [{
 }, {
   path: '/admin/settings',
   name: 'admin-settings',
-  component: _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
+  component: _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
   meta: {
     requiresAuth: true,
     requiresAdmin: true,
@@ -29551,8 +30332,8 @@ var routes = [{
   path: '/:pathMatch(.*)*',
   redirect: '/'
 }];
-var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_7__.createRouter)({
-  history: (0,vue_router__WEBPACK_IMPORTED_MODULE_7__.createWebHistory)(),
+var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_8__.createRouter)({
+  history: (0,vue_router__WEBPACK_IMPORTED_MODULE_8__.createWebHistory)(),
   routes: routes
 });
 router.beforeEach(/*#__PURE__*/function () {
@@ -29880,6 +30661,40 @@ function getSafeErrorMessage(err) {
 
 /***/ }),
 
+/***/ "./resources/js/utils/kenyanPhone.js":
+/*!*******************************************!*\
+  !*** ./resources/js/utils/kenyanPhone.js ***!
+  \*******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isValidKenyanPhone: () => (/* binding */ isValidKenyanPhone),
+/* harmony export */   normalizeKenyanPhone: () => (/* binding */ normalizeKenyanPhone)
+/* harmony export */ });
+/**
+ * Normalize Kenyan Safaricom/Airtel numbers (07xx, 01xx, 7xx, 1xx, +254xx, 254xx)
+ * to canonical 12-digit 254XXXXXXXXX format.
+ */
+function normalizeKenyanPhone(raw) {
+  var cleaned = String(raw !== null && raw !== void 0 ? raw : '').replace(/\D+/g, '');
+  if (!cleaned) {
+    return null;
+  }
+  if (cleaned.length === 10 && cleaned.startsWith('0')) {
+    cleaned = "254".concat(cleaned.slice(1));
+  } else if (cleaned.length === 9 && (cleaned.startsWith('7') || cleaned.startsWith('1'))) {
+    cleaned = "254".concat(cleaned);
+  }
+  return /^254[17]\d{8}$/.test(cleaned) ? cleaned : null;
+}
+function isValidKenyanPhone(raw) {
+  return Boolean(normalizeKenyanPhone(raw));
+}
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/components/ui/BaseBadge.vue?vue&type=style&index=0&id=aed4b47c&scoped=true&lang=css":
 /*!*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/components/ui/BaseBadge.vue?vue&type=style&index=0&id=aed4b47c&scoped=true&lang=css ***!
@@ -30162,6 +30977,30 @@ __webpack_require__.r(__webpack_exports__);
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, "\n.team-container[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 18px;\n}\n.team-header[data-v-e429569e] {\n    display: flex;\n    align-items: flex-start;\n    justify-content: space-between;\n    gap: 16px;\n    flex-wrap: wrap;\n}\n.team-title[data-v-e429569e] {\n    margin: 0;\n    font-size: 24px;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n}\n.team-subtitle[data-v-e429569e] {\n    margin: 4px 0 0;\n    font-size: 13px;\n    color: var(--text-secondary);\n}\n.team-tabs[data-v-e429569e] {\n    display: flex;\n    align-items: center;\n}\n.team-section[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 14px;\n}\n.team-filters--branches[data-v-e429569e] {\n    max-width: 380px;\n}\n.team-filters--users[data-v-e429569e] {\n    display: grid;\n    grid-template-columns: 1fr 200px 160px;\n    gap: 12px;\n}\n.team-primary-text[data-v-e429569e] {\n    font-weight: 600;\n    color: var(--text-primary);\n}\n.team-secondary-text[data-v-e429569e] {\n    color: var(--text-secondary);\n    font-size: 13px;\n}\n.team-shortcode-override[data-v-e429569e] {\n    font-weight: 600;\n    color: var(--accent-highlight);\n}\n.team-state-active[data-v-e429569e] {\n    font-size: 13px;\n    font-weight: 600;\n    color: var(--status-success-fg);\n}\n.team-row-actions[data-v-e429569e] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: flex-end;\n    gap: 6px;\n}\n.team-member-cell[data-v-e429569e] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n.team-avatar[data-v-e429569e] {\n    width: 34px;\n    height: 34px;\n    border-radius: 50%;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background-color: var(--bg-elevated);\n    border: 1px solid var(--border-subtle);\n    font-size: 12px;\n    font-weight: 700;\n    flex-shrink: 0;\n}\n.team-member-meta[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    min-width: 0;\n}\n.team-member-email[data-v-e429569e] {\n    font-size: 12px;\n    color: var(--text-secondary);\n}\n.team-modal-form[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 14px;\n}\n.team-modal-split[data-v-e429569e] {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 12px;\n}\n.team-pin-group[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.team-checkbox[data-v-e429569e] {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 13px;\n    color: var(--text-secondary);\n    cursor: pointer;\n}\n.team-checkbox input[data-v-e429569e] {\n    accent-color: var(--cta-primary);\n    width: 15px;\n    height: 15px;\n}\n.team-eye-btn[data-v-e429569e] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    cursor: pointer;\n    padding: 4px;\n}\n.team-modal-error[data-v-e429569e] {\n    margin: 0;\n    padding: 10px 12px;\n    border-radius: 8px;\n    font-size: 13px;\n    background-color: var(--status-failed-bg);\n    color: var(--status-failed-fg);\n}\n.team-confirm-body[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n}\n.team-confirm-text[data-v-e429569e] {\n    margin: 0;\n    font-size: 14px;\n    color: var(--text-primary);\n    line-height: 1.5;\n}\n.team-warning-box[data-v-e429569e] {\n    display: flex;\n    align-items: flex-start;\n    gap: 10px;\n    padding: 12px;\n    border-radius: 8px;\n    font-size: 13px;\n    background-color: var(--status-pending-bg);\n    color: var(--status-pending-fg);\n}\n.team-warning-icon[data-v-e429569e] {\n    flex-shrink: 0;\n    margin-top: 2px;\n}\n@media (max-width: 768px) {\n.team-filters--branches[data-v-e429569e] {\n        max-width: none;\n}\n.team-filters--users[data-v-e429569e] {\n        grid-template-columns: 1fr;\n}\n.team-modal-split[data-v-e429569e] {\n        grid-template-columns: 1fr;\n}\n}\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.contacts-container[data-v-73950a37] {\n    display: flex;\n    flex-direction: column;\n    gap: 18px;\n}\n.contacts-header[data-v-73950a37] {\n    display: flex;\n    align-items: flex-start;\n    justify-content: space-between;\n    gap: 16px;\n    flex-wrap: wrap;\n}\n.contacts-title[data-v-73950a37] {\n    margin: 0;\n    font-size: 24px;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n}\n.contacts-subtitle[data-v-73950a37] {\n    margin: 4px 0 0;\n    font-size: 13px;\n    color: var(--text-secondary);\n}\n.contacts-name[data-v-73950a37] {\n    font-weight: 600;\n    color: var(--text-primary);\n}\n.contacts-phone[data-v-73950a37] {\n    color: var(--text-primary);\n}\n.contacts-spent[data-v-73950a37] {\n    font-weight: 700;\n    color: var(--text-primary);\n}\n.contacts-muted[data-v-73950a37] {\n    font-size: 13px;\n    color: var(--text-secondary);\n}\n.contacts-row-actions[data-v-73950a37] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: flex-end;\n    gap: 8px;\n}\n.contacts-modal-form[data-v-73950a37] {\n    display: flex;\n    flex-direction: column;\n    gap: 14px;\n}\n.contacts-modal-error[data-v-73950a37] {\n    margin: 0;\n    padding: 10px 12px;\n    border-radius: 8px;\n    font-size: 13px;\n    background-color: var(--status-failed-bg);\n    color: var(--status-failed-fg);\n}\n.contacts-modal-footer[data-v-73950a37] {\n    width: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n}\n.contacts-modal-footer__right[data-v-73950a37] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n.contacts-confirm-body[data-v-73950a37] {\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n}\n.contacts-confirm-text[data-v-73950a37] {\n    margin: 0;\n    font-size: 14px;\n    color: var(--text-primary);\n    line-height: 1.5;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -48258,6 +49097,43 @@ const Pencil = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])(
 
 /***/ }),
 
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/phone.js":
+/*!**************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/phone.js ***!
+  \**************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Phone)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Phone = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("PhoneIcon", [
+  [
+    "path",
+    {
+      d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z",
+      key: "foiqr5"
+    }
+  ]
+]);
+
+
+//# sourceMappingURL=phone.js.map
+
+
+/***/ }),
+
 /***/ "./node_modules/lucide-vue-next/dist/esm/icons/plus.js":
 /*!*************************************************************!*\
   !*** ./node_modules/lucide-vue-next/dist/esm/icons/plus.js ***!
@@ -48575,6 +49451,38 @@ const TriangleAlert = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["defa
 
 
 //# sourceMappingURL=triangle-alert.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/user.js":
+/*!*************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/user.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ User)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const User = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("UserIcon", [
+  ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", key: "975kel" }],
+  ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
+]);
+
+
+//# sourceMappingURL=user.js.map
 
 
 /***/ }),
@@ -49306,6 +50214,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_style_index_0_id_e429569e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_ContactsView_vue_vue_type_style_index_0_id_73950a37_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_ContactsView_vue_vue_type_style_index_0_id_73950a37_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_ContactsView_vue_vue_type_style_index_0_id_73950a37_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
 
 /***/ }),
 
@@ -50100,6 +51038,37 @@ if (false) {}
 
 /***/ }),
 
+/***/ "./resources/js/views/ContactsView.vue":
+/*!*********************************************!*\
+  !*** ./resources/js/views/ContactsView.vue ***!
+  \*********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _ContactsView_vue_vue_type_template_id_73950a37_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ContactsView.vue?vue&type=template&id=73950a37&scoped=true */ "./resources/js/views/ContactsView.vue?vue&type=template&id=73950a37&scoped=true");
+/* harmony import */ var _ContactsView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ContactsView.vue?vue&type=script&setup=true&lang=js */ "./resources/js/views/ContactsView.vue?vue&type=script&setup=true&lang=js");
+/* harmony import */ var _ContactsView_vue_vue_type_style_index_0_id_73950a37_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css */ "./resources/js/views/ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+
+
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_ContactsView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_ContactsView_vue_vue_type_template_id_73950a37_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render],['__scopeId',"data-v-73950a37"],['__file',"resources/js/views/ContactsView.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
 /***/ "./resources/js/views/DarajaSettingsView.vue":
 /*!***************************************************!*\
   !*** ./resources/js/views/DarajaSettingsView.vue ***!
@@ -50429,6 +51398,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/views/ContactsView.vue?vue&type=script&setup=true&lang=js":
+/*!********************************************************************************!*\
+  !*** ./resources/js/views/ContactsView.vue?vue&type=script&setup=true&lang=js ***!
+  \********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_ContactsView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_ContactsView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./ContactsView.vue?vue&type=script&setup=true&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=script&setup=true&lang=js");
+ 
+
+/***/ }),
+
 /***/ "./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js":
 /*!**************************************************************************************!*\
   !*** ./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js ***!
@@ -50701,6 +51686,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/views/ContactsView.vue?vue&type=template&id=73950a37&scoped=true":
+/*!***************************************************************************************!*\
+  !*** ./resources/js/views/ContactsView.vue?vue&type=template&id=73950a37&scoped=true ***!
+  \***************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_ContactsView_vue_vue_type_template_id_73950a37_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_ContactsView_vue_vue_type_template_id_73950a37_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./ContactsView.vue?vue&type=template&id=73950a37&scoped=true */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=template&id=73950a37&scoped=true");
+
+
+/***/ }),
+
 /***/ "./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true":
 /*!*********************************************************************************************!*\
   !*** ./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true ***!
@@ -50917,6 +51918,19 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_style_index_0_id_e429569e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css");
+
+
+/***/ }),
+
+/***/ "./resources/js/views/ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css":
+/*!*****************************************************************************************************!*\
+  !*** ./resources/js/views/ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css ***!
+  \*****************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_ContactsView_vue_vue_type_style_index_0_id_73950a37_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/ContactsView.vue?vue&type=style&index=0&id=73950a37&scoped=true&lang=css");
 
 
 /***/ }),
