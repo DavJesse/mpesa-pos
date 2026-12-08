@@ -49,6 +49,20 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    /**
+     * Safe computed attributes exposed in JSON responses.
+     *
+     * @var array<int, string>
+     */
+    protected $appends = [
+        'has_pos_pin',
+    ];
+
+    public function getHasPosPinAttribute(): bool
+    {
+        return !empty($this->attributes['pos_pin']);
+    }
+
     protected static function newFactory()
     {
         return \Database\Factories\UserFactory::new();
