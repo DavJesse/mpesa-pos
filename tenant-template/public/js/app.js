@@ -24514,6 +24514,885 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=script&setup=true&lang=js":
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=script&setup=true&lang=js ***!
+  \****************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/zap.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/plus.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/search.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/pencil.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/trash-2.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/eye.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/eye-off.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/triangle-alert.js");
+/* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/ui */ "./resources/js/components/ui/index.js");
+/* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
+/* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
+/* harmony import */ var _composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../composables/useShellNavigation */ "./resources/js/composables/useShellNavigation.js");
+/* harmony import */ var _composables_useToast__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../composables/useToast */ "./resources/js/composables/useToast.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  __name: 'BranchesTeamView',
+  setup: function setup(__props, _ref) {
+    var __expose = _ref.expose;
+    __expose();
+    var _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_3__.useAuth)(),
+      currentUser = _useAuth.user;
+    var _useShellNavigation = (0,_composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_4__.useShellNavigation)(),
+      handleNavigate = _useShellNavigation.handleNavigate,
+      goToPos = _useShellNavigation.goToPos,
+      handleLock = _useShellNavigation.handleLock;
+    var toast = (0,_composables_useToast__WEBPACK_IMPORTED_MODULE_5__.useToast)();
+    var activeTab = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('branches');
+    var defaultShortcode = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+
+    // --------------------------------------------------------------------------
+    // Branches State
+    // --------------------------------------------------------------------------
+    var branches = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);
+    var allBranches = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);
+    var branchesLoading = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(true);
+    var branchSearch = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var branchPagination = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)({
+      current_page: 1,
+      last_page: 1,
+      from: 0,
+      to: 0,
+      total: 0
+    });
+    var branchColumns = [{
+      key: 'name',
+      label: 'Branch Name'
+    }, {
+      key: 'location',
+      label: 'Location'
+    }, {
+      key: 'shortcode',
+      label: 'Shortcode Override',
+      tabular: true
+    }, {
+      key: 'users_count',
+      label: 'Staff',
+      align: 'right',
+      tabular: true
+    }, {
+      key: 'state',
+      label: 'State'
+    }, {
+      key: 'actions',
+      label: 'Actions',
+      align: 'right'
+    }];
+
+    // --------------------------------------------------------------------------
+    // Staff / Users State
+    // --------------------------------------------------------------------------
+    var users = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);
+    var usersLoading = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(true);
+    var userSearch = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var userBranchFilter = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var userRoleFilter = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var userPagination = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)({
+      current_page: 1,
+      last_page: 1,
+      from: 0,
+      to: 0,
+      total: 0
+    });
+    var userColumns = [{
+      key: 'member',
+      label: 'Staff Member'
+    }, {
+      key: 'role',
+      label: 'Role'
+    }, {
+      key: 'branch',
+      label: 'Branch'
+    }, {
+      key: 'pos_pin',
+      label: 'POS PIN'
+    }, {
+      key: 'actions',
+      label: 'Actions',
+      align: 'right'
+    }];
+    var roleFilterOptions = [{
+      value: 'admin',
+      label: 'Admin'
+    }, {
+      value: 'manager',
+      label: 'Manager'
+    }, {
+      value: 'teller',
+      label: 'Teller'
+    }];
+    var roleFormOptions = [{
+      value: 'teller',
+      label: 'Teller'
+    }, {
+      value: 'manager',
+      label: 'Manager'
+    }, {
+      value: 'admin',
+      label: 'Admin'
+    }];
+    var branchFilterOptions = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      return allBranches.value.map(function (branch) {
+        return {
+          value: branch.id,
+          label: branch.name
+        };
+      });
+    });
+    var tabOptions = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      return [{
+        value: 'branches',
+        label: 'Branches',
+        count: branchPagination.value.total
+      }, {
+        value: 'users',
+        label: 'Staff & Tellers',
+        count: userPagination.value.total
+      }];
+    });
+
+    // --------------------------------------------------------------------------
+    // Data Fetching
+    // --------------------------------------------------------------------------
+    function fetchDefaultShortcode() {
+      return _fetchDefaultShortcode.apply(this, arguments);
+    }
+    function _fetchDefaultShortcode() {
+      _fetchDefaultShortcode = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+        var _data$data, _yield$api$get, data, _t;
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.p = _context.n) {
+            case 0:
+              _context.p = 0;
+              _context.n = 1;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].get('/api/v1/admin/settings/mpesa');
+            case 1:
+              _yield$api$get = _context.v;
+              data = _yield$api$get.data;
+              if (data !== null && data !== void 0 && data.configured && data !== null && data !== void 0 && (_data$data = data.data) !== null && _data$data !== void 0 && _data$data.shortcode) {
+                defaultShortcode.value = data.data.shortcode;
+              }
+              _context.n = 3;
+              break;
+            case 2:
+              _context.p = 2;
+              _t = _context.v;
+            case 3:
+              return _context.a(2);
+          }
+        }, _callee, null, [[0, 2]]);
+      }));
+      return _fetchDefaultShortcode.apply(this, arguments);
+    }
+    function fetchAllBranches() {
+      return _fetchAllBranches.apply(this, arguments);
+    }
+    function _fetchAllBranches() {
+      _fetchAllBranches = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+        var _yield$api$get2, data, _t2;
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.p = _context2.n) {
+            case 0:
+              _context2.p = 0;
+              _context2.n = 1;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].get('/api/v1/admin/branches', {
+                params: {
+                  all: 1
+                }
+              });
+            case 1:
+              _yield$api$get2 = _context2.v;
+              data = _yield$api$get2.data;
+              allBranches.value = data.data || [];
+              _context2.n = 3;
+              break;
+            case 2:
+              _context2.p = 2;
+              _t2 = _context2.v;
+            case 3:
+              return _context2.a(2);
+          }
+        }, _callee2, null, [[0, 2]]);
+      }));
+      return _fetchAllBranches.apply(this, arguments);
+    }
+    function fetchBranches() {
+      return _fetchBranches.apply(this, arguments);
+    }
+    function _fetchBranches() {
+      _fetchBranches = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+        var page,
+          params,
+          _yield$api$get3,
+          data,
+          _args3 = arguments,
+          _t3;
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.p = _context3.n) {
+            case 0:
+              page = _args3.length > 0 && _args3[0] !== undefined ? _args3[0] : 1;
+              branchesLoading.value = true;
+              _context3.p = 1;
+              params = {
+                page: page
+              };
+              if (branchSearch.value.trim()) {
+                params.search = branchSearch.value.trim();
+              }
+              _context3.n = 2;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].get('/api/v1/admin/branches', {
+                params: params
+              });
+            case 2:
+              _yield$api$get3 = _context3.v;
+              data = _yield$api$get3.data;
+              branches.value = data.data || [];
+              branchPagination.value = {
+                current_page: data.current_page || 1,
+                last_page: data.last_page || 1,
+                from: data.from || 0,
+                to: data.to || 0,
+                total: data.total || 0
+              };
+              _context3.n = 4;
+              break;
+            case 3:
+              _context3.p = 3;
+              _t3 = _context3.v;
+              toast.error('Failed to load branches', (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t3));
+            case 4:
+              _context3.p = 4;
+              branchesLoading.value = false;
+              return _context3.f(4);
+            case 5:
+              return _context3.a(2);
+          }
+        }, _callee3, null, [[1, 3, 4, 5]]);
+      }));
+      return _fetchBranches.apply(this, arguments);
+    }
+    function fetchUsers() {
+      return _fetchUsers.apply(this, arguments);
+    }
+    function _fetchUsers() {
+      _fetchUsers = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+        var page,
+          params,
+          _yield$api$get4,
+          data,
+          _args4 = arguments,
+          _t4;
+        return _regenerator().w(function (_context4) {
+          while (1) switch (_context4.p = _context4.n) {
+            case 0:
+              page = _args4.length > 0 && _args4[0] !== undefined ? _args4[0] : 1;
+              usersLoading.value = true;
+              _context4.p = 1;
+              params = {
+                page: page
+              };
+              if (userSearch.value.trim()) {
+                params.search = userSearch.value.trim();
+              }
+              if (userBranchFilter.value) {
+                params.branch_id = userBranchFilter.value;
+              }
+              if (userRoleFilter.value) {
+                params.role = userRoleFilter.value;
+              }
+              _context4.n = 2;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].get('/api/v1/admin/users', {
+                params: params
+              });
+            case 2:
+              _yield$api$get4 = _context4.v;
+              data = _yield$api$get4.data;
+              users.value = data.data || [];
+              userPagination.value = {
+                current_page: data.current_page || 1,
+                last_page: data.last_page || 1,
+                from: data.from || 0,
+                to: data.to || 0,
+                total: data.total || 0
+              };
+              _context4.n = 4;
+              break;
+            case 3:
+              _context4.p = 3;
+              _t4 = _context4.v;
+              toast.error('Failed to load staff', (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t4));
+            case 4:
+              _context4.p = 4;
+              usersLoading.value = false;
+              return _context4.f(4);
+            case 5:
+              return _context4.a(2);
+          }
+        }, _callee4, null, [[1, 3, 4, 5]]);
+      }));
+      return _fetchUsers.apply(this, arguments);
+    }
+    var branchSearchTimer = null;
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(branchSearch, function () {
+      clearTimeout(branchSearchTimer);
+      branchSearchTimer = setTimeout(function () {
+        return fetchBranches(1);
+      }, 250);
+    });
+    var userSearchTimer = null;
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(userSearch, function () {
+      clearTimeout(userSearchTimer);
+      userSearchTimer = setTimeout(function () {
+        return fetchUsers(1);
+      }, 250);
+    });
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)([userBranchFilter, userRoleFilter], function () {
+      fetchUsers(1);
+    });
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.onBeforeUnmount)(function () {
+      clearTimeout(branchSearchTimer);
+      clearTimeout(userSearchTimer);
+    });
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(function () {
+      fetchDefaultShortcode();
+      fetchAllBranches();
+      fetchBranches(1);
+      fetchUsers(1);
+    });
+
+    // --------------------------------------------------------------------------
+    // Branch Create / Edit / Archive Modals
+    // --------------------------------------------------------------------------
+    var branchModalOpen = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var editingBranch = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
+    var branchSubmitting = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var branchFormError = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var branchForm = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      name: '',
+      location: '',
+      mpesa_shortcode_override_nullable: ''
+    });
+    var branchErrors = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      name: '',
+      location: '',
+      mpesa_shortcode_override_nullable: ''
+    });
+    function clearBranchErrors() {
+      branchFormError.value = '';
+      branchErrors.name = '';
+      branchErrors.location = '';
+      branchErrors.mpesa_shortcode_override_nullable = '';
+    }
+    function openBranchModal() {
+      var branch = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+      editingBranch.value = branch;
+      clearBranchErrors();
+      branchForm.name = (branch === null || branch === void 0 ? void 0 : branch.name) || '';
+      branchForm.location = (branch === null || branch === void 0 ? void 0 : branch.location) || '';
+      branchForm.mpesa_shortcode_override_nullable = (branch === null || branch === void 0 ? void 0 : branch.mpesa_shortcode_override_nullable) || '';
+      branchModalOpen.value = true;
+    }
+    function closeBranchModal() {
+      branchModalOpen.value = false;
+      editingBranch.value = null;
+    }
+    function submitBranchForm() {
+      return _submitBranchForm.apply(this, arguments);
+    }
+    function _submitBranchForm() {
+      _submitBranchForm = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
+        var payload, _res$data, res, _res$data$errors$name, _res$data$errors$loca, _res$data$errors$mpes, _t5;
+        return _regenerator().w(function (_context5) {
+          while (1) switch (_context5.p = _context5.n) {
+            case 0:
+              clearBranchErrors();
+              branchSubmitting.value = true;
+              payload = {
+                name: branchForm.name.trim(),
+                location: branchForm.location.trim() || null,
+                mpesa_shortcode_override_nullable: branchForm.mpesa_shortcode_override_nullable.trim() || null
+              };
+              _context5.p = 1;
+              if (!editingBranch.value) {
+                _context5.n = 3;
+                break;
+              }
+              _context5.n = 2;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].put("/api/v1/admin/branches/".concat(editingBranch.value.id), payload);
+            case 2:
+              toast.success('Branch updated', payload.name);
+              _context5.n = 5;
+              break;
+            case 3:
+              _context5.n = 4;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].post('/api/v1/admin/branches', payload);
+            case 4:
+              toast.success('Branch created', payload.name);
+            case 5:
+              closeBranchModal();
+              _context5.n = 6;
+              return Promise.all([fetchBranches(branchPagination.value.current_page), fetchAllBranches(), fetchUsers(userPagination.value.current_page)]);
+            case 6:
+              _context5.n = 8;
+              break;
+            case 7:
+              _context5.p = 7;
+              _t5 = _context5.v;
+              res = _t5.response;
+              if ((res === null || res === void 0 ? void 0 : res.status) === 422 && (_res$data = res.data) !== null && _res$data !== void 0 && _res$data.errors) {
+                branchErrors.name = ((_res$data$errors$name = res.data.errors.name) === null || _res$data$errors$name === void 0 ? void 0 : _res$data$errors$name[0]) || '';
+                branchErrors.location = ((_res$data$errors$loca = res.data.errors.location) === null || _res$data$errors$loca === void 0 ? void 0 : _res$data$errors$loca[0]) || '';
+                branchErrors.mpesa_shortcode_override_nullable = ((_res$data$errors$mpes = res.data.errors.mpesa_shortcode_override_nullable) === null || _res$data$errors$mpes === void 0 ? void 0 : _res$data$errors$mpes[0]) || '';
+              } else {
+                branchFormError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t5, 'Unable to save branch.');
+              }
+            case 8:
+              _context5.p = 8;
+              branchSubmitting.value = false;
+              return _context5.f(8);
+            case 9:
+              return _context5.a(2);
+          }
+        }, _callee5, null, [[1, 7, 8, 9]]);
+      }));
+      return _submitBranchForm.apply(this, arguments);
+    }
+    var archiveTarget = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
+    var archiveSubmitting = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var archiveError = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    function openArchiveBranchModal(branch) {
+      archiveError.value = '';
+      archiveTarget.value = branch;
+    }
+    function confirmArchiveBranch() {
+      return _confirmArchiveBranch.apply(this, arguments);
+    }
+    function _confirmArchiveBranch() {
+      _confirmArchiveBranch = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee6() {
+        var targetName, _t6;
+        return _regenerator().w(function (_context6) {
+          while (1) switch (_context6.p = _context6.n) {
+            case 0:
+              if (archiveTarget.value) {
+                _context6.n = 1;
+                break;
+              }
+              return _context6.a(2);
+            case 1:
+              archiveError.value = '';
+              archiveSubmitting.value = true;
+              targetName = archiveTarget.value.name;
+              _context6.p = 2;
+              _context6.n = 3;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"]["delete"]("/api/v1/admin/branches/".concat(archiveTarget.value.id));
+            case 3:
+              archiveTarget.value = null;
+              toast.success('Branch archived', targetName);
+              _context6.n = 4;
+              return Promise.all([fetchBranches(1), fetchAllBranches()]);
+            case 4:
+              _context6.n = 6;
+              break;
+            case 5:
+              _context6.p = 5;
+              _t6 = _context6.v;
+              archiveError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t6, 'Unable to archive branch.');
+            case 6:
+              _context6.p = 6;
+              archiveSubmitting.value = false;
+              return _context6.f(6);
+            case 7:
+              return _context6.a(2);
+          }
+        }, _callee6, null, [[2, 5, 6, 7]]);
+      }));
+      return _confirmArchiveBranch.apply(this, arguments);
+    } // --------------------------------------------------------------------------
+    // Staff Create / Edit / Remove Modals
+    // --------------------------------------------------------------------------
+    var userModalOpen = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var editingUser = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
+    var userSubmitting = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var userFormError = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var showUserPassword = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var showUserPin = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var userForm = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      name: '',
+      email: '',
+      role: 'teller',
+      branch_id: '',
+      password: '',
+      pos_pin: '',
+      clear_pos_pin: false
+    });
+    var userErrors = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      name: '',
+      email: '',
+      role: '',
+      branch_id: '',
+      password: '',
+      pos_pin: ''
+    });
+    function clearUserErrors() {
+      userFormError.value = '';
+      userErrors.name = '';
+      userErrors.email = '';
+      userErrors.role = '';
+      userErrors.branch_id = '';
+      userErrors.password = '';
+      userErrors.pos_pin = '';
+    }
+    function openUserModal() {
+      var _staff$role, _allBranches$value$;
+      var staff = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+      editingUser.value = staff;
+      clearUserErrors();
+      showUserPassword.value = false;
+      showUserPin.value = false;
+      userForm.name = (staff === null || staff === void 0 ? void 0 : staff.name) || '';
+      userForm.email = (staff === null || staff === void 0 ? void 0 : staff.email) || '';
+      userForm.role = (staff === null || staff === void 0 || (_staff$role = staff.role) === null || _staff$role === void 0 ? void 0 : _staff$role.name) || 'teller';
+      userForm.branch_id = (staff === null || staff === void 0 ? void 0 : staff.branch_id) || ((_allBranches$value$ = allBranches.value[0]) === null || _allBranches$value$ === void 0 ? void 0 : _allBranches$value$.id) || '';
+      userForm.password = '';
+      userForm.pos_pin = '';
+      userForm.clear_pos_pin = false;
+      userModalOpen.value = true;
+    }
+    function closeUserModal() {
+      userModalOpen.value = false;
+      editingUser.value = null;
+    }
+    function submitUserForm() {
+      return _submitUserForm.apply(this, arguments);
+    }
+    function _submitUserForm() {
+      _submitUserForm = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7() {
+        var payload, _res$data2, res, _res$data$errors$name2, _res$data$errors$emai, _res$data$errors$role, _res$data$errors$bran, _res$data$errors$pass, _res$data$errors$pos_, _t7;
+        return _regenerator().w(function (_context7) {
+          while (1) switch (_context7.p = _context7.n) {
+            case 0:
+              clearUserErrors();
+              userSubmitting.value = true;
+              payload = {
+                name: userForm.name.trim(),
+                email: userForm.email.trim(),
+                role: userForm.role,
+                branch_id: userForm.branch_id || null
+              };
+              if (!editingUser.value || userForm.password) {
+                payload.password = userForm.password;
+              }
+              if (editingUser.value && userForm.clear_pos_pin) {
+                payload.pos_pin = null;
+              } else if (userForm.pos_pin.trim()) {
+                payload.pos_pin = userForm.pos_pin.trim();
+              }
+              _context7.p = 1;
+              if (!editingUser.value) {
+                _context7.n = 3;
+                break;
+              }
+              _context7.n = 2;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].put("/api/v1/admin/users/".concat(editingUser.value.id), payload);
+            case 2:
+              toast.success('Staff member updated', payload.name);
+              _context7.n = 5;
+              break;
+            case 3:
+              _context7.n = 4;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].post('/api/v1/admin/users', payload);
+            case 4:
+              toast.success('Staff member added', payload.name);
+            case 5:
+              closeUserModal();
+              _context7.n = 6;
+              return Promise.all([fetchUsers(userPagination.value.current_page), fetchBranches(branchPagination.value.current_page)]);
+            case 6:
+              _context7.n = 8;
+              break;
+            case 7:
+              _context7.p = 7;
+              _t7 = _context7.v;
+              res = _t7.response;
+              if ((res === null || res === void 0 ? void 0 : res.status) === 422 && (_res$data2 = res.data) !== null && _res$data2 !== void 0 && _res$data2.errors) {
+                userErrors.name = ((_res$data$errors$name2 = res.data.errors.name) === null || _res$data$errors$name2 === void 0 ? void 0 : _res$data$errors$name2[0]) || '';
+                userErrors.email = ((_res$data$errors$emai = res.data.errors.email) === null || _res$data$errors$emai === void 0 ? void 0 : _res$data$errors$emai[0]) || '';
+                userErrors.role = ((_res$data$errors$role = res.data.errors.role) === null || _res$data$errors$role === void 0 ? void 0 : _res$data$errors$role[0]) || '';
+                userErrors.branch_id = ((_res$data$errors$bran = res.data.errors.branch_id) === null || _res$data$errors$bran === void 0 ? void 0 : _res$data$errors$bran[0]) || '';
+                userErrors.password = ((_res$data$errors$pass = res.data.errors.password) === null || _res$data$errors$pass === void 0 ? void 0 : _res$data$errors$pass[0]) || '';
+                userErrors.pos_pin = ((_res$data$errors$pos_ = res.data.errors.pos_pin) === null || _res$data$errors$pos_ === void 0 ? void 0 : _res$data$errors$pos_[0]) || '';
+              } else {
+                userFormError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t7, 'Unable to save staff member.');
+              }
+            case 8:
+              _context7.p = 8;
+              userSubmitting.value = false;
+              return _context7.f(8);
+            case 9:
+              return _context7.a(2);
+          }
+        }, _callee7, null, [[1, 7, 8, 9]]);
+      }));
+      return _submitUserForm.apply(this, arguments);
+    }
+    var deleteUserTarget = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
+    var deleteUserSubmitting = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var deleteUserError = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    function openDeleteUserModal(staff) {
+      deleteUserError.value = '';
+      deleteUserTarget.value = staff;
+    }
+    function confirmDeleteUser() {
+      return _confirmDeleteUser.apply(this, arguments);
+    }
+    function _confirmDeleteUser() {
+      _confirmDeleteUser = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8() {
+        var targetName, _t8;
+        return _regenerator().w(function (_context8) {
+          while (1) switch (_context8.p = _context8.n) {
+            case 0:
+              if (deleteUserTarget.value) {
+                _context8.n = 1;
+                break;
+              }
+              return _context8.a(2);
+            case 1:
+              deleteUserError.value = '';
+              deleteUserSubmitting.value = true;
+              targetName = deleteUserTarget.value.name;
+              _context8.p = 2;
+              _context8.n = 3;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"]["delete"]("/api/v1/admin/users/".concat(deleteUserTarget.value.id));
+            case 3:
+              deleteUserTarget.value = null;
+              toast.success('Staff member removed', targetName);
+              _context8.n = 4;
+              return Promise.all([fetchUsers(1), fetchBranches(branchPagination.value.current_page)]);
+            case 4:
+              _context8.n = 6;
+              break;
+            case 5:
+              _context8.p = 5;
+              _t8 = _context8.v;
+              deleteUserError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t8, 'Unable to remove staff member.');
+            case 6:
+              _context8.p = 6;
+              deleteUserSubmitting.value = false;
+              return _context8.f(6);
+            case 7:
+              return _context8.a(2);
+          }
+        }, _callee8, null, [[2, 5, 6, 7]]);
+      }));
+      return _confirmDeleteUser.apply(this, arguments);
+    } // --------------------------------------------------------------------------
+    // Helpers
+    // --------------------------------------------------------------------------
+    function handlePrimaryCreate() {
+      if (activeTab.value === 'branches') {
+        openBranchModal();
+      } else {
+        openUserModal();
+      }
+    }
+    function isSelf(staff) {
+      var _currentUser$value;
+      return String((staff === null || staff === void 0 ? void 0 : staff.id) || '') === String(((_currentUser$value = currentUser.value) === null || _currentUser$value === void 0 ? void 0 : _currentUser$value.id) || '');
+    }
+    function initials() {
+      var name = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+      return name.split(' ').map(function (part) {
+        return part[0];
+      }).join('').slice(0, 2).toUpperCase() || 'U';
+    }
+    function formatRole() {
+      var role = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'teller';
+      return role.charAt(0).toUpperCase() + role.slice(1);
+    }
+    function roleBadgeVariant(role) {
+      if (role === 'admin') return 'accent';
+      if (role === 'manager') return 'pending';
+      return 'neutral';
+    }
+    var __returned__ = {
+      currentUser: currentUser,
+      handleNavigate: handleNavigate,
+      goToPos: goToPos,
+      handleLock: handleLock,
+      toast: toast,
+      activeTab: activeTab,
+      defaultShortcode: defaultShortcode,
+      branches: branches,
+      allBranches: allBranches,
+      branchesLoading: branchesLoading,
+      branchSearch: branchSearch,
+      branchPagination: branchPagination,
+      branchColumns: branchColumns,
+      users: users,
+      usersLoading: usersLoading,
+      userSearch: userSearch,
+      userBranchFilter: userBranchFilter,
+      userRoleFilter: userRoleFilter,
+      userPagination: userPagination,
+      userColumns: userColumns,
+      roleFilterOptions: roleFilterOptions,
+      roleFormOptions: roleFormOptions,
+      branchFilterOptions: branchFilterOptions,
+      tabOptions: tabOptions,
+      fetchDefaultShortcode: fetchDefaultShortcode,
+      fetchAllBranches: fetchAllBranches,
+      fetchBranches: fetchBranches,
+      fetchUsers: fetchUsers,
+      get branchSearchTimer() {
+        return branchSearchTimer;
+      },
+      set branchSearchTimer(v) {
+        branchSearchTimer = v;
+      },
+      get userSearchTimer() {
+        return userSearchTimer;
+      },
+      set userSearchTimer(v) {
+        userSearchTimer = v;
+      },
+      branchModalOpen: branchModalOpen,
+      editingBranch: editingBranch,
+      branchSubmitting: branchSubmitting,
+      branchFormError: branchFormError,
+      branchForm: branchForm,
+      branchErrors: branchErrors,
+      clearBranchErrors: clearBranchErrors,
+      openBranchModal: openBranchModal,
+      closeBranchModal: closeBranchModal,
+      submitBranchForm: submitBranchForm,
+      archiveTarget: archiveTarget,
+      archiveSubmitting: archiveSubmitting,
+      archiveError: archiveError,
+      openArchiveBranchModal: openArchiveBranchModal,
+      confirmArchiveBranch: confirmArchiveBranch,
+      userModalOpen: userModalOpen,
+      editingUser: editingUser,
+      userSubmitting: userSubmitting,
+      userFormError: userFormError,
+      showUserPassword: showUserPassword,
+      showUserPin: showUserPin,
+      userForm: userForm,
+      userErrors: userErrors,
+      clearUserErrors: clearUserErrors,
+      openUserModal: openUserModal,
+      closeUserModal: closeUserModal,
+      submitUserForm: submitUserForm,
+      deleteUserTarget: deleteUserTarget,
+      deleteUserSubmitting: deleteUserSubmitting,
+      deleteUserError: deleteUserError,
+      openDeleteUserModal: openDeleteUserModal,
+      confirmDeleteUser: confirmDeleteUser,
+      handlePrimaryCreate: handlePrimaryCreate,
+      isSelf: isSelf,
+      initials: initials,
+      formatRole: formatRole,
+      roleBadgeVariant: roleBadgeVariant,
+      ref: vue__WEBPACK_IMPORTED_MODULE_0__.ref,
+      reactive: vue__WEBPACK_IMPORTED_MODULE_0__.reactive,
+      computed: vue__WEBPACK_IMPORTED_MODULE_0__.computed,
+      watch: vue__WEBPACK_IMPORTED_MODULE_0__.watch,
+      onMounted: vue__WEBPACK_IMPORTED_MODULE_0__.onMounted,
+      onBeforeUnmount: vue__WEBPACK_IMPORTED_MODULE_0__.onBeforeUnmount,
+      get Zap() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_6__["default"];
+      },
+      get Plus() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__["default"];
+      },
+      get Search() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__["default"];
+      },
+      get Pencil() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__["default"];
+      },
+      get Trash2() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__["default"];
+      },
+      get Eye() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__["default"];
+      },
+      get EyeOff() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__["default"];
+      },
+      get AlertTriangle() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_13__["default"];
+      },
+      get BaseBadge() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseBadge;
+      },
+      get BaseButton() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseButton;
+      },
+      get BaseInput() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseInput;
+      },
+      get BaseModal() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseModal;
+      },
+      get BaseSegmentedControl() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseSegmentedControl;
+      },
+      get BaseSelect() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseSelect;
+      },
+      get BaseTable() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseTable;
+      },
+      get api() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"];
+      },
+      get getSafeErrorMessage() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage;
+      },
+      get useAuth() {
+        return _composables_useAuth__WEBPACK_IMPORTED_MODULE_3__.useAuth;
+      },
+      get useShellNavigation() {
+        return _composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_4__.useShellNavigation;
+      },
+      get useToast() {
+        return _composables_useToast__WEBPACK_IMPORTED_MODULE_5__.useToast;
+      }
+    };
+    Object.defineProperty(__returned__, '__isScriptSetup', {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js":
 /*!******************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js ***!
@@ -26421,6 +27300,668 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=template&id=e429569e&scoped=true":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=template&id=e429569e&scoped=true ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
+var _hoisted_1 = {
+  "class": "team-container"
+};
+var _hoisted_2 = {
+  "class": "team-header"
+};
+var _hoisted_3 = {
+  "class": "team-tabs"
+};
+var _hoisted_4 = {
+  key: 0,
+  "class": "team-section"
+};
+var _hoisted_5 = {
+  "class": "team-filters team-filters--branches"
+};
+var _hoisted_6 = {
+  "class": "team-primary-text"
+};
+var _hoisted_7 = {
+  "class": "team-secondary-text"
+};
+var _hoisted_8 = {
+  key: 0,
+  "class": "team-shortcode-override tabular-nums"
+};
+var _hoisted_9 = {
+  key: 1,
+  "class": "team-secondary-text tabular-nums"
+};
+var _hoisted_10 = {
+  "class": "team-primary-text tabular-nums"
+};
+var _hoisted_11 = {
+  "class": "team-row-actions"
+};
+var _hoisted_12 = {
+  "class": "team-section"
+};
+var _hoisted_13 = {
+  "class": "team-filters team-filters--users"
+};
+var _hoisted_14 = {
+  "class": "team-member-cell"
+};
+var _hoisted_15 = {
+  "class": "team-avatar"
+};
+var _hoisted_16 = {
+  "class": "team-member-meta"
+};
+var _hoisted_17 = {
+  "class": "team-primary-text"
+};
+var _hoisted_18 = {
+  "class": "team-member-email"
+};
+var _hoisted_19 = {
+  "class": "team-secondary-text"
+};
+var _hoisted_20 = {
+  "class": "team-row-actions"
+};
+var _hoisted_21 = {
+  key: 0,
+  "class": "team-modal-error"
+};
+var _hoisted_22 = {
+  key: 0,
+  "class": "team-confirm-body"
+};
+var _hoisted_23 = {
+  "class": "team-confirm-text"
+};
+var _hoisted_24 = {
+  key: 0,
+  "class": "team-warning-box"
+};
+var _hoisted_25 = {
+  key: 1,
+  "class": "team-modal-error"
+};
+var _hoisted_26 = {
+  "class": "team-modal-split"
+};
+var _hoisted_27 = ["aria-label"];
+var _hoisted_28 = {
+  "class": "team-pin-group"
+};
+var _hoisted_29 = ["aria-label"];
+var _hoisted_30 = {
+  key: 0,
+  "class": "team-checkbox"
+};
+var _hoisted_31 = {
+  key: 0,
+  "class": "team-modal-error"
+};
+var _hoisted_32 = {
+  key: 0,
+  "class": "team-confirm-body"
+};
+var _hoisted_33 = {
+  "class": "team-confirm-text"
+};
+var _hoisted_34 = {
+  key: 0,
+  "class": "team-modal-error"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_AppShell = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("AppShell");
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_AppShell, {
+    "page-title": "Branches & Team",
+    "active-route": "admin-team",
+    user: $setup.currentUser,
+    onNavigate: $setup.handleNavigate,
+    onLock: $setup.handleLock
+  }, {
+    "top-actions": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+        variant: "primary",
+        size: "sm",
+        onClick: $setup.goToPos
+      }, {
+        "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Zap"], {
+            size: 14
+          })];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_cache[21] || (_cache[21] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" New Charge ", -1 /* CACHED */))];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["onClick"])];
+    }),
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Header "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("header", _hoisted_2, [_cache[22] || (_cache[22] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h1", {
+        "class": "team-title"
+      }, "Branches & Team"), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+        "class": "team-subtitle"
+      }, " Manage store locations, till shortcode overrides, and teller POS PIN access ")], -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+        variant: "secondary",
+        size: "md",
+        onClick: $setup.handlePrimaryCreate
+      }, {
+        "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Plus"], {
+            size: 16
+          })];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.activeTab === 'branches' ? 'New Branch' : 'New Staff Member'), 1 /* TEXT */)];
+        }),
+        _: 1 /* STABLE */
+      })]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Tab Switcher "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseSegmentedControl"], {
+        modelValue: $setup.activeTab,
+        "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
+          return $setup.activeTab = $event;
+        }),
+        options: $setup.tabOptions
+      }, null, 8 /* PROPS */, ["modelValue", "options"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Tab 1: Branches "), $setup.activeTab === 'branches' ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("section", _hoisted_4, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_5, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+        modelValue: $setup.branchSearch,
+        "onUpdate:modelValue": _cache[1] || (_cache[1] = function ($event) {
+          return $setup.branchSearch = $event;
+        }),
+        type: "text",
+        placeholder: "Search by branch name or location..."
+      }, {
+        "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Search"], {
+            size: 16
+          })];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseTable"], {
+        columns: $setup.branchColumns,
+        rows: $setup.branches,
+        loading: $setup.branchesLoading,
+        pagination: $setup.branchPagination,
+        "empty-title": "No branches found",
+        "empty-description": "Create a branch or adjust your search query.",
+        onPageChange: $setup.fetchBranches
+      }, {
+        "cell-name": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref) {
+          var row = _ref.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_6, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.name), 1 /* TEXT */)];
+        }),
+        "cell-location": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref2) {
+          var row = _ref2.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_7, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.location || '—'), 1 /* TEXT */)];
+        }),
+        "cell-shortcode": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref3) {
+          var row = _ref3.row;
+          return [row.mpesa_shortcode_override_nullable ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_8, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.mpesa_shortcode_override_nullable), 1 /* TEXT */)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_9, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.defaultShortcode ? "Default (".concat($setup.defaultShortcode, ")") : 'Default'), 1 /* TEXT */))];
+        }),
+        "cell-users_count": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref4) {
+          var _row$users_count;
+          var row = _ref4.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_10, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(Number((_row$users_count = row.users_count) !== null && _row$users_count !== void 0 ? _row$users_count : 0)), 1 /* TEXT */)];
+        }),
+        "cell-state": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return _toConsumableArray(_cache[23] || (_cache[23] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+            "class": "team-state-active"
+          }, "Active", -1 /* CACHED */)]));
+        }),
+        "cell-actions": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref5) {
+          var row = _ref5.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_11, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "sm",
+            onClick: function onClick($event) {
+              return $setup.openBranchModal(row);
+            }
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Pencil"], {
+                size: 13
+              })];
+            }),
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [_cache[24] || (_cache[24] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Edit ", -1 /* CACHED */))];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["onClick"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "ghost",
+            size: "sm",
+            onClick: function onClick($event) {
+              return $setup.openArchiveBranchModal(row);
+            }
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Trash2"], {
+                size: 13
+              })];
+            }),
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [_cache[25] || (_cache[25] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Archive ", -1 /* CACHED */))];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["onClick"])])];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["rows", "loading", "pagination"])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+        key: 1
+      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Tab 2: Staff & Tellers "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("section", _hoisted_12, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_13, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+        modelValue: $setup.userSearch,
+        "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
+          return $setup.userSearch = $event;
+        }),
+        type: "text",
+        placeholder: "Search by staff name or email..."
+      }, {
+        "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Search"], {
+            size: 16
+          })];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["modelValue"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseSelect"], {
+        modelValue: $setup.userBranchFilter,
+        "onUpdate:modelValue": _cache[3] || (_cache[3] = function ($event) {
+          return $setup.userBranchFilter = $event;
+        }),
+        options: $setup.branchFilterOptions,
+        placeholder: "All Branches"
+      }, null, 8 /* PROPS */, ["modelValue", "options"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseSelect"], {
+        modelValue: $setup.userRoleFilter,
+        "onUpdate:modelValue": _cache[4] || (_cache[4] = function ($event) {
+          return $setup.userRoleFilter = $event;
+        }),
+        options: $setup.roleFilterOptions,
+        placeholder: "All Roles"
+      }, null, 8 /* PROPS */, ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseTable"], {
+        columns: $setup.userColumns,
+        rows: $setup.users,
+        loading: $setup.usersLoading,
+        pagination: $setup.userPagination,
+        "empty-title": "No staff members found",
+        "empty-description": "Add a teller, manager, or admin, or adjust your filters.",
+        onPageChange: $setup.fetchUsers
+      }, {
+        "cell-member": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref6) {
+          var row = _ref6.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_14, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_15, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.initials(row.name)), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_17, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.name), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_18, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.email), 1 /* TEXT */)])])];
+        }),
+        "cell-role": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref7) {
+          var _row$role;
+          var row = _ref7.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseBadge"], {
+            variant: $setup.roleBadgeVariant((_row$role = row.role) === null || _row$role === void 0 ? void 0 : _row$role.name)
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              var _row$role2;
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)((0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formatRole((_row$role2 = row.role) === null || _row$role2 === void 0 ? void 0 : _row$role2.name)), 1 /* TEXT */)];
+            }),
+            _: 2 /* DYNAMIC */
+          }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["variant"])];
+        }),
+        "cell-branch": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref8) {
+          var _row$branch;
+          var row = _ref8.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_19, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(((_row$branch = row.branch) === null || _row$branch === void 0 ? void 0 : _row$branch.name) || 'Unassigned'), 1 /* TEXT */)];
+        }),
+        "cell-pos_pin": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref9) {
+          var row = _ref9.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseBadge"], {
+            variant: row.has_pos_pin ? 'success' : 'neutral'
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)((0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.has_pos_pin ? 'PIN Set' : 'Not Set'), 1 /* TEXT */)];
+            }),
+            _: 2 /* DYNAMIC */
+          }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["variant"])];
+        }),
+        "cell-actions": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function (_ref0) {
+          var row = _ref0.row;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "sm",
+            onClick: function onClick($event) {
+              return $setup.openUserModal(row);
+            }
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Pencil"], {
+                size: 13
+              })];
+            }),
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [_cache[26] || (_cache[26] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Edit ", -1 /* CACHED */))];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["onClick"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "ghost",
+            size: "sm",
+            disabled: $setup.isSelf(row),
+            title: $setup.isSelf(row) ? 'You cannot remove your own account' : 'Remove staff member',
+            onClick: function onClick($event) {
+              return $setup.openDeleteUserModal(row);
+            }
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Trash2"], {
+                size: 13
+              })];
+            }),
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [_cache[27] || (_cache[27] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Remove ", -1 /* CACHED */))];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["disabled", "title", "onClick"])])];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["rows", "loading", "pagination"])])], 2112 /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseModal"], {
+        open: $setup.branchModalOpen,
+        title: $setup.editingBranch ? 'Edit Branch' : 'New Branch',
+        subtitle: "Configure store branch details and optional M-Pesa till/paybill shortcode override.",
+        onClose: $setup.closeBranchModal
+      }, {
+        footer: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "md",
+            onClick: $setup.closeBranchModal
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[28] || (_cache[28] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cancel ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            type: "submit",
+            form: "branch-form",
+            variant: "secondary",
+            size: "md",
+            loading: $setup.branchSubmitting
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)((0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.editingBranch ? 'Save Changes' : 'Create Branch'), 1 /* TEXT */)];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["loading"])];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
+            id: "branch-form",
+            "class": "team-modal-form",
+            onSubmit: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($setup.submitBranchForm, ["prevent"])
+          }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.branchForm.name,
+            "onUpdate:modelValue": _cache[5] || (_cache[5] = function ($event) {
+              return $setup.branchForm.name = $event;
+            }),
+            type: "text",
+            label: "Branch Name",
+            placeholder: "e.g. Westlands Branch",
+            error: $setup.branchErrors.name,
+            autofocus: ""
+          }, null, 8 /* PROPS */, ["modelValue", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.branchForm.location,
+            "onUpdate:modelValue": _cache[6] || (_cache[6] = function ($event) {
+              return $setup.branchForm.location = $event;
+            }),
+            type: "text",
+            label: "Location",
+            placeholder: "e.g. Waiyaki Way, Sarit Centre",
+            error: $setup.branchErrors.location
+          }, null, 8 /* PROPS */, ["modelValue", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.branchForm.mpesa_shortcode_override_nullable,
+            "onUpdate:modelValue": _cache[7] || (_cache[7] = function ($event) {
+              return $setup.branchForm.mpesa_shortcode_override_nullable = $event;
+            }),
+            type: "text",
+            label: "M-Pesa Shortcode Override (Optional)",
+            placeholder: "e.g. 600991",
+            inputmode: "numeric",
+            "tabular-nums": "",
+            hint: "Leave blank to inherit the tenant default Daraja shortcode.",
+            error: $setup.branchErrors.mpesa_shortcode_override_nullable
+          }, null, 8 /* PROPS */, ["modelValue", "error"]), $setup.branchFormError ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_21, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.branchFormError), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 32 /* NEED_HYDRATION */)];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["open", "title"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseModal"], {
+        open: Boolean($setup.archiveTarget),
+        title: "Archive Branch",
+        size: "sm",
+        onClose: _cache[9] || (_cache[9] = function ($event) {
+          return $setup.archiveTarget = null;
+        })
+      }, {
+        footer: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "md",
+            onClick: _cache[8] || (_cache[8] = function ($event) {
+              return $setup.archiveTarget = null;
+            })
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[33] || (_cache[33] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cancel ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "danger",
+            size: "md",
+            loading: $setup.archiveSubmitting,
+            onClick: $setup.confirmArchiveBranch
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[34] || (_cache[34] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Archive Branch ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["loading"])];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          var _$setup$archiveTarget;
+          return [$setup.archiveTarget ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_22, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_23, [_cache[29] || (_cache[29] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Are you sure you want to archive ", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.archiveTarget.name), 1 /* TEXT */), _cache[30] || (_cache[30] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("? ", -1 /* CACHED */))]), Number((_$setup$archiveTarget = $setup.archiveTarget.users_count) !== null && _$setup$archiveTarget !== void 0 ? _$setup$archiveTarget : 0) > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_24, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["AlertTriangle"], {
+            size: 16,
+            "class": "team-warning-icon"
+          }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", null, [_cache[31] || (_cache[31] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" This branch still has ", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.archiveTarget.users_count), 1 /* TEXT */), _cache[32] || (_cache[32] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" assigned staff member(s). Reassign them in the Staff & Tellers tab before archiving. ", -1 /* CACHED */))])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), $setup.archiveError ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_25, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.archiveError), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["open"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseModal"], {
+        open: $setup.userModalOpen,
+        title: $setup.editingUser ? 'Edit Staff Member' : 'New Staff Member',
+        subtitle: "Assign branch access, role permissions, and optional 4–6 digit POS PIN.",
+        onClose: $setup.closeUserModal
+      }, {
+        footer: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "md",
+            onClick: $setup.closeUserModal
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[36] || (_cache[36] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cancel ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            type: "submit",
+            form: "user-form",
+            variant: "secondary",
+            size: "md",
+            loading: $setup.userSubmitting
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)((0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.editingUser ? 'Save Changes' : 'Create Staff Member'), 1 /* TEXT */)];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["loading"])];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          var _$setup$editingUser, _$setup$editingUser2;
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
+            id: "user-form",
+            "class": "team-modal-form",
+            onSubmit: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($setup.submitUserForm, ["prevent"])
+          }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.userForm.name,
+            "onUpdate:modelValue": _cache[10] || (_cache[10] = function ($event) {
+              return $setup.userForm.name = $event;
+            }),
+            type: "text",
+            label: "Full Name",
+            placeholder: "e.g. Jane Wanjiku",
+            error: $setup.userErrors.name,
+            autofocus: ""
+          }, null, 8 /* PROPS */, ["modelValue", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.userForm.email,
+            "onUpdate:modelValue": _cache[11] || (_cache[11] = function ($event) {
+              return $setup.userForm.email = $event;
+            }),
+            type: "email",
+            label: "Email Address",
+            placeholder: "jane@store.co.ke",
+            error: $setup.userErrors.email
+          }, null, 8 /* PROPS */, ["modelValue", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_26, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseSelect"], {
+            modelValue: $setup.userForm.role,
+            "onUpdate:modelValue": _cache[12] || (_cache[12] = function ($event) {
+              return $setup.userForm.role = $event;
+            }),
+            label: "Role",
+            options: $setup.roleFormOptions,
+            error: $setup.userErrors.role
+          }, null, 8 /* PROPS */, ["modelValue", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseSelect"], {
+            modelValue: $setup.userForm.branch_id,
+            "onUpdate:modelValue": _cache[13] || (_cache[13] = function ($event) {
+              return $setup.userForm.branch_id = $event;
+            }),
+            label: "Assigned Branch",
+            options: $setup.branchFilterOptions,
+            placeholder: "Unassigned",
+            error: $setup.userErrors.branch_id
+          }, null, 8 /* PROPS */, ["modelValue", "options", "error"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.userForm.password,
+            "onUpdate:modelValue": _cache[15] || (_cache[15] = function ($event) {
+              return $setup.userForm.password = $event;
+            }),
+            type: $setup.showUserPassword ? 'text' : 'password',
+            label: $setup.editingUser ? 'New Password (Optional)' : 'Password',
+            placeholder: $setup.editingUser ? 'Leave blank to keep current password' : 'Minimum 6 characters',
+            error: $setup.userErrors.password,
+            autocomplete: "new-password"
+          }, {
+            suffix: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+                type: "button",
+                "class": "team-eye-btn",
+                "aria-label": $setup.showUserPassword ? 'Hide password' : 'Show password',
+                onClick: _cache[14] || (_cache[14] = function ($event) {
+                  return $setup.showUserPassword = !$setup.showUserPassword;
+                })
+              }, [$setup.showUserPassword ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["EyeOff"], {
+                key: 0,
+                size: 15
+              })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Eye"], {
+                key: 1,
+                size: 15
+              }))], 8 /* PROPS */, _hoisted_27)];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["modelValue", "type", "label", "placeholder", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_28, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.userForm.pos_pin,
+            "onUpdate:modelValue": _cache[17] || (_cache[17] = function ($event) {
+              return $setup.userForm.pos_pin = $event;
+            }),
+            type: $setup.showUserPin ? 'text' : 'password',
+            label: "POS PIN (Optional)",
+            placeholder: (_$setup$editingUser = $setup.editingUser) !== null && _$setup$editingUser !== void 0 && _$setup$editingUser.has_pos_pin ? 'Enter 4–6 digits to replace existing PIN' : '4–6 digits for fast counter unlock',
+            inputmode: "numeric",
+            "tabular-nums": "",
+            disabled: $setup.userForm.clear_pos_pin,
+            error: $setup.userErrors.pos_pin,
+            autocomplete: "off"
+          }, {
+            suffix: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [!$setup.userForm.clear_pos_pin ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
+                key: 0,
+                type: "button",
+                "class": "team-eye-btn",
+                "aria-label": $setup.showUserPin ? 'Hide PIN' : 'Show PIN',
+                onClick: _cache[16] || (_cache[16] = function ($event) {
+                  return $setup.showUserPin = !$setup.showUserPin;
+                })
+              }, [$setup.showUserPin ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["EyeOff"], {
+                key: 0,
+                size: 15
+              })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Eye"], {
+                key: 1,
+                size: 15
+              }))], 8 /* PROPS */, _hoisted_29)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["modelValue", "type", "placeholder", "disabled", "error"]), (_$setup$editingUser2 = $setup.editingUser) !== null && _$setup$editingUser2 !== void 0 && _$setup$editingUser2.has_pos_pin ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("label", _hoisted_30, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+            "onUpdate:modelValue": _cache[18] || (_cache[18] = function ($event) {
+              return $setup.userForm.clear_pos_pin = $event;
+            }),
+            type: "checkbox"
+          }, null, 512 /* NEED_PATCH */), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelCheckbox, $setup.userForm.clear_pos_pin]]), _cache[35] || (_cache[35] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", null, "Clear existing POS PIN", -1 /* CACHED */))])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), $setup.userFormError ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_31, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.userFormError), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 32 /* NEED_HYDRATION */)];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["open", "title"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseModal"], {
+        open: Boolean($setup.deleteUserTarget),
+        title: "Remove Staff Member",
+        size: "sm",
+        onClose: _cache[20] || (_cache[20] = function ($event) {
+          return $setup.deleteUserTarget = null;
+        })
+      }, {
+        footer: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "md",
+            onClick: _cache[19] || (_cache[19] = function ($event) {
+              return $setup.deleteUserTarget = null;
+            })
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[38] || (_cache[38] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cancel ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "danger",
+            size: "md",
+            loading: $setup.deleteUserSubmitting,
+            onClick: $setup.confirmDeleteUser
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[39] || (_cache[39] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Remove Staff Member ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["loading"])];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [$setup.deleteUserTarget ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_32, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_33, [_cache[37] || (_cache[37] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Remove ", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.deleteUserTarget.name), 1 /* TEXT */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" (" + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.deleteUserTarget.email) + ")? Any active POS sessions and API tokens for this account will be revoked immediately. ", 1 /* TEXT */)]), $setup.deleteUserError ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_34, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.deleteUserError), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["open"])];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["user", "onNavigate", "onLock"]);
+}
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true":
 /*!***********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true ***!
@@ -27928,17 +29469,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
 /* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
 /* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
 /* harmony import */ var _views_SetupView_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../views/SetupView.vue */ "./resources/js/views/SetupView.vue");
 /* harmony import */ var _views_LoginView_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../views/LoginView.vue */ "./resources/js/views/LoginView.vue");
 /* harmony import */ var _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../views/PosPlaceholderView.vue */ "./resources/js/views/PosPlaceholderView.vue");
-/* harmony import */ var _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../views/DarajaSettingsView.vue */ "./resources/js/views/DarajaSettingsView.vue");
+/* harmony import */ var _views_BranchesTeamView_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../views/BranchesTeamView.vue */ "./resources/js/views/BranchesTeamView.vue");
+/* harmony import */ var _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../views/DarajaSettingsView.vue */ "./resources/js/views/DarajaSettingsView.vue");
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
 
 
 
@@ -27989,7 +29532,7 @@ var routes = [{
 }, {
   path: '/admin/team',
   name: 'admin-team',
-  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+  component: _views_BranchesTeamView_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
   meta: {
     requiresAuth: true,
     requiresAdmin: true,
@@ -27998,7 +29541,7 @@ var routes = [{
 }, {
   path: '/admin/settings',
   name: 'admin-settings',
-  component: _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
+  component: _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
   meta: {
     requiresAuth: true,
     requiresAdmin: true,
@@ -28008,8 +29551,8 @@ var routes = [{
   path: '/:pathMatch(.*)*',
   redirect: '/'
 }];
-var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_6__.createRouter)({
-  history: (0,vue_router__WEBPACK_IMPORTED_MODULE_6__.createWebHistory)(),
+var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_7__.createRouter)({
+  history: (0,vue_router__WEBPACK_IMPORTED_MODULE_7__.createWebHistory)(),
   routes: routes
 });
 router.beforeEach(/*#__PURE__*/function () {
@@ -28595,6 +30138,30 @@ __webpack_require__.r(__webpack_exports__);
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, "\n.app-shell[data-v-554a111a] {\n    display: flex;\n    min-height: 100vh;\n    background-color: var(--bg-canvas);\n    color: var(--text-primary);\n}\n.app-shell__backdrop[data-v-554a111a] {\n    display: none;\n    position: fixed;\n    inset: 0;\n    z-index: 35;\n    background-color: var(--overlay-backdrop);\n}\n.app-sidebar[data-v-554a111a] {\n    width: 240px;\n    flex-shrink: 0;\n    display: flex;\n    flex-direction: column;\n    background-color: var(--bg-surface);\n    border-right: 1px solid var(--border-subtle);\n}\n.app-sidebar__brand[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    height: 60px;\n    padding: 0 20px;\n    border-bottom: 1px solid var(--border-subtle);\n}\n.app-sidebar__logo[data-v-554a111a] {\n    color: var(--cta-primary);\n    font-size: 18px;\n    line-height: 1;\n}\n.app-sidebar__brand-name[data-v-554a111a] {\n    font-size: 16px;\n    font-weight: 700;\n    letter-spacing: -0.01em;\n}\n.app-sidebar__nav[data-v-554a111a] {\n    flex: 1;\n    padding: 16px 12px;\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n}\n.app-sidebar__divider[data-v-554a111a] {\n    height: 1px;\n    background-color: var(--border-subtle);\n    margin: 12px 8px;\n}\n.app-sidebar__section[data-v-554a111a] {\n    margin: 0 0 6px;\n    padding: 0 10px;\n    font-size: 11px;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.04em;\n    color: var(--text-secondary);\n}\n.app-nav-item[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    width: 100%;\n    padding: 10px 12px;\n    border-radius: 8px;\n    border: 1px solid transparent;\n    background: transparent;\n    color: var(--text-secondary);\n    font-family: inherit;\n    font-size: 14px;\n    font-weight: 500;\n    text-align: left;\n    cursor: pointer;\n    transition: background-color 0.15s ease, color 0.15s ease;\n}\n.app-nav-item[data-v-554a111a]:hover:not(.app-nav-item--active) {\n    background-color: var(--bg-elevated);\n    color: var(--text-primary);\n}\n.app-nav-item--active[data-v-554a111a] {\n    background-color: var(--nav-active-bg);\n    color: var(--nav-active-fg);\n    border-color: var(--nav-active-border);\n    font-weight: 600;\n}\n.app-sidebar__footer[data-v-554a111a] {\n    padding: 12px;\n    border-top: 1px solid var(--border-subtle);\n}\n.app-user-card[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 8px;\n    border-radius: 10px;\n    background-color: var(--bg-elevated);\n}\n.app-user-card__avatar[data-v-554a111a] {\n    width: 34px;\n    height: 34px;\n    border-radius: 50%;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background-color: var(--bg-surface);\n    border: 1px solid var(--border-subtle);\n    font-size: 12px;\n    font-weight: 700;\n    flex-shrink: 0;\n}\n.app-user-card__meta[data-v-554a111a] {\n    flex: 1;\n    min-width: 0;\n}\n.app-user-card__name[data-v-554a111a] {\n    margin: 0;\n    font-size: 13px;\n    font-weight: 600;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.app-user-card__role[data-v-554a111a] {\n    margin: 0;\n    font-size: 11px;\n    color: var(--text-secondary);\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.app-user-card__lock[data-v-554a111a] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 30px;\n    height: 30px;\n    border-radius: 8px;\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    cursor: pointer;\n}\n.app-user-card__lock[data-v-554a111a]:hover {\n    background-color: var(--bg-surface);\n    color: var(--text-primary);\n}\n.app-main[data-v-554a111a] {\n    flex: 1;\n    min-width: 0;\n    display: flex;\n    flex-direction: column;\n}\n.app-topbar[data-v-554a111a] {\n    height: 60px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 16px;\n    padding: 0 24px;\n    background-color: var(--bg-surface);\n    border-bottom: 1px solid var(--border-subtle);\n}\n.app-topbar__left[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n}\n.app-topbar__menu-btn[data-v-554a111a] {\n    display: none;\n    align-items: center;\n    justify-content: center;\n    width: 36px;\n    height: 36px;\n    border-radius: 8px;\n    border: 1px solid var(--border-subtle);\n    background: transparent;\n    color: var(--text-primary);\n    cursor: pointer;\n}\n.app-breadcrumb[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 14px;\n}\n.app-breadcrumb__branch[data-v-554a111a] {\n    color: var(--text-secondary);\n}\n.app-breadcrumb__sep[data-v-554a111a] {\n    color: var(--border-subtle);\n}\n.app-breadcrumb__page[data-v-554a111a] {\n    font-weight: 600;\n    color: var(--text-primary);\n}\n.app-topbar__actions[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n.app-content[data-v-554a111a] {\n    flex: 1;\n    padding: 24px;\n    max-width: 1320px;\n    width: 100%;\n    margin: 0 auto;\n}\n@media (max-width: 900px) {\n.app-shell__backdrop[data-v-554a111a] {\n        display: block;\n}\n.app-sidebar[data-v-554a111a] {\n        position: fixed;\n        top: 0;\n        bottom: 0;\n        left: 0;\n        z-index: 40;\n        transform: translateX(-100%);\n        transition: transform 0.2s ease;\n}\n.app-sidebar--open[data-v-554a111a] {\n        transform: translateX(0);\n}\n.app-topbar[data-v-554a111a] {\n        padding: 0 16px;\n}\n.app-topbar__menu-btn[data-v-554a111a] {\n        display: inline-flex;\n}\n.app-content[data-v-554a111a] {\n        padding: 16px;\n}\n}\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.team-container[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 18px;\n}\n.team-header[data-v-e429569e] {\n    display: flex;\n    align-items: flex-start;\n    justify-content: space-between;\n    gap: 16px;\n    flex-wrap: wrap;\n}\n.team-title[data-v-e429569e] {\n    margin: 0;\n    font-size: 24px;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n}\n.team-subtitle[data-v-e429569e] {\n    margin: 4px 0 0;\n    font-size: 13px;\n    color: var(--text-secondary);\n}\n.team-tabs[data-v-e429569e] {\n    display: flex;\n    align-items: center;\n}\n.team-section[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 14px;\n}\n.team-filters--branches[data-v-e429569e] {\n    max-width: 380px;\n}\n.team-filters--users[data-v-e429569e] {\n    display: grid;\n    grid-template-columns: 1fr 200px 160px;\n    gap: 12px;\n}\n.team-primary-text[data-v-e429569e] {\n    font-weight: 600;\n    color: var(--text-primary);\n}\n.team-secondary-text[data-v-e429569e] {\n    color: var(--text-secondary);\n    font-size: 13px;\n}\n.team-shortcode-override[data-v-e429569e] {\n    font-weight: 600;\n    color: var(--accent-highlight);\n}\n.team-state-active[data-v-e429569e] {\n    font-size: 13px;\n    font-weight: 600;\n    color: var(--status-success-fg);\n}\n.team-row-actions[data-v-e429569e] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: flex-end;\n    gap: 6px;\n}\n.team-member-cell[data-v-e429569e] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n.team-avatar[data-v-e429569e] {\n    width: 34px;\n    height: 34px;\n    border-radius: 50%;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background-color: var(--bg-elevated);\n    border: 1px solid var(--border-subtle);\n    font-size: 12px;\n    font-weight: 700;\n    flex-shrink: 0;\n}\n.team-member-meta[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    min-width: 0;\n}\n.team-member-email[data-v-e429569e] {\n    font-size: 12px;\n    color: var(--text-secondary);\n}\n.team-modal-form[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 14px;\n}\n.team-modal-split[data-v-e429569e] {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 12px;\n}\n.team-pin-group[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.team-checkbox[data-v-e429569e] {\n    display: inline-flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 13px;\n    color: var(--text-secondary);\n    cursor: pointer;\n}\n.team-checkbox input[data-v-e429569e] {\n    accent-color: var(--cta-primary);\n    width: 15px;\n    height: 15px;\n}\n.team-eye-btn[data-v-e429569e] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    cursor: pointer;\n    padding: 4px;\n}\n.team-modal-error[data-v-e429569e] {\n    margin: 0;\n    padding: 10px 12px;\n    border-radius: 8px;\n    font-size: 13px;\n    background-color: var(--status-failed-bg);\n    color: var(--status-failed-fg);\n}\n.team-confirm-body[data-v-e429569e] {\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n}\n.team-confirm-text[data-v-e429569e] {\n    margin: 0;\n    font-size: 14px;\n    color: var(--text-primary);\n    line-height: 1.5;\n}\n.team-warning-box[data-v-e429569e] {\n    display: flex;\n    align-items: flex-start;\n    gap: 10px;\n    padding: 12px;\n    border-radius: 8px;\n    font-size: 13px;\n    background-color: var(--status-pending-bg);\n    color: var(--status-pending-fg);\n}\n.team-warning-icon[data-v-e429569e] {\n    flex-shrink: 0;\n    margin-top: 2px;\n}\n@media (max-width: 768px) {\n.team-filters--branches[data-v-e429569e] {\n        max-width: none;\n}\n.team-filters--users[data-v-e429569e] {\n        grid-template-columns: 1fr;\n}\n.team-modal-split[data-v-e429569e] {\n        grid-template-columns: 1fr;\n}\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -46659,6 +48226,70 @@ const Moon = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("M
 
 /***/ }),
 
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/pencil.js":
+/*!***************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/pencil.js ***!
+  \***************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Pencil)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Pencil = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("PencilIcon", [
+  ["path", { d: "M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z", key: "5qss01" }],
+  ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
+]);
+
+
+//# sourceMappingURL=pencil.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/plus.js":
+/*!*************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/plus.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Plus)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Plus = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("PlusIcon", [
+  ["path", { d: "M5 12h14", key: "1ays0h" }],
+  ["path", { d: "M12 5v14", key: "s699le" }]
+]);
+
+
+//# sourceMappingURL=plus.js.map
+
+
+/***/ }),
+
 /***/ "./node_modules/lucide-vue-next/dist/esm/icons/receipt.js":
 /*!****************************************************************!*\
   !*** ./node_modules/lucide-vue-next/dist/esm/icons/receipt.js ***!
@@ -46691,6 +48322,38 @@ const Receipt = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])
 
 
 //# sourceMappingURL=receipt.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/search.js":
+/*!***************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/search.js ***!
+  \***************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Search)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Search = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("SearchIcon", [
+  ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }],
+  ["path", { d: "m21 21-4.3-4.3", key: "1qie3q" }]
+]);
+
+
+//# sourceMappingURL=search.js.map
 
 
 /***/ }),
@@ -46838,6 +48501,80 @@ const Sun = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("Su
 
 
 //# sourceMappingURL=sun.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/trash-2.js":
+/*!****************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/trash-2.js ***!
+  \****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Trash2)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Trash2 = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("Trash2Icon", [
+  ["path", { d: "M3 6h18", key: "d0wm0j" }],
+  ["path", { d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6", key: "4alrt4" }],
+  ["path", { d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2", key: "v07s0e" }],
+  ["line", { x1: "10", x2: "10", y1: "11", y2: "17", key: "1uufr5" }],
+  ["line", { x1: "14", x2: "14", y1: "11", y2: "17", key: "xtxkd" }]
+]);
+
+
+//# sourceMappingURL=trash-2.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/triangle-alert.js":
+/*!***********************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/triangle-alert.js ***!
+  \***********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ TriangleAlert)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const TriangleAlert = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("TriangleAlertIcon", [
+  [
+    "path",
+    {
+      d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+      key: "wmoenq"
+    }
+  ],
+  ["path", { d: "M12 9v4", key: "juzpu7" }],
+  ["path", { d: "M12 17h.01", key: "p32p05" }]
+]);
+
+
+//# sourceMappingURL=triangle-alert.js.map
 
 
 /***/ }),
@@ -47539,6 +49276,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AppShell_vue_vue_type_style_index_0_id_554a111a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_style_index_0_id_e429569e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_style_index_0_id_e429569e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_style_index_0_id_e429569e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
 
 /***/ }),
 
@@ -48302,6 +50069,37 @@ if (false) {}
 
 /***/ }),
 
+/***/ "./resources/js/views/BranchesTeamView.vue":
+/*!*************************************************!*\
+  !*** ./resources/js/views/BranchesTeamView.vue ***!
+  \*************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _BranchesTeamView_vue_vue_type_template_id_e429569e_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BranchesTeamView.vue?vue&type=template&id=e429569e&scoped=true */ "./resources/js/views/BranchesTeamView.vue?vue&type=template&id=e429569e&scoped=true");
+/* harmony import */ var _BranchesTeamView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BranchesTeamView.vue?vue&type=script&setup=true&lang=js */ "./resources/js/views/BranchesTeamView.vue?vue&type=script&setup=true&lang=js");
+/* harmony import */ var _BranchesTeamView_vue_vue_type_style_index_0_id_e429569e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css */ "./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+
+
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_BranchesTeamView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_BranchesTeamView_vue_vue_type_template_id_e429569e_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render],['__scopeId',"data-v-e429569e"],['__file',"resources/js/views/BranchesTeamView.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
 /***/ "./resources/js/views/DarajaSettingsView.vue":
 /*!***************************************************!*\
   !*** ./resources/js/views/DarajaSettingsView.vue ***!
@@ -48615,6 +50413,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/views/BranchesTeamView.vue?vue&type=script&setup=true&lang=js":
+/*!************************************************************************************!*\
+  !*** ./resources/js/views/BranchesTeamView.vue?vue&type=script&setup=true&lang=js ***!
+  \************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./BranchesTeamView.vue?vue&type=script&setup=true&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=script&setup=true&lang=js");
+ 
+
+/***/ }),
+
 /***/ "./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js":
 /*!**************************************************************************************!*\
   !*** ./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js ***!
@@ -48871,6 +50685,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/views/BranchesTeamView.vue?vue&type=template&id=e429569e&scoped=true":
+/*!*******************************************************************************************!*\
+  !*** ./resources/js/views/BranchesTeamView.vue?vue&type=template&id=e429569e&scoped=true ***!
+  \*******************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_template_id_e429569e_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_template_id_e429569e_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./BranchesTeamView.vue?vue&type=template&id=e429569e&scoped=true */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=template&id=e429569e&scoped=true");
+
+
+/***/ }),
+
 /***/ "./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true":
 /*!*********************************************************************************************!*\
   !*** ./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true ***!
@@ -49074,6 +50904,19 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AppShell_vue_vue_type_style_index_0_id_554a111a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./AppShell.vue?vue&type=style&index=0&id=554a111a&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/layouts/AppShell.vue?vue&type=style&index=0&id=554a111a&scoped=true&lang=css");
+
+
+/***/ }),
+
+/***/ "./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css":
+/*!*********************************************************************************************************!*\
+  !*** ./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css ***!
+  \*********************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_BranchesTeamView_vue_vue_type_style_index_0_id_e429569e_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/BranchesTeamView.vue?vue&type=style&index=0&id=e429569e&scoped=true&lang=css");
 
 
 /***/ }),
