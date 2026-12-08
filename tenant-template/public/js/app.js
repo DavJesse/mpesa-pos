@@ -24514,6 +24514,399 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js":
+/*!******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js ***!
+  \******************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/zap.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/shield-check.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/key-round.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/eye.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/eye-off.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/copy.js");
+/* harmony import */ var lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! lucide-vue-next */ "./node_modules/lucide-vue-next/dist/esm/icons/check.js");
+/* harmony import */ var _components_ui__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/ui */ "./resources/js/components/ui/index.js");
+/* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
+/* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
+/* harmony import */ var _composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../composables/useShellNavigation */ "./resources/js/composables/useShellNavigation.js");
+/* harmony import */ var _composables_useToast__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../composables/useToast */ "./resources/js/composables/useToast.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
+  __name: 'DarajaSettingsView',
+  setup: function setup(__props, _ref) {
+    var __expose = _ref.expose;
+    __expose();
+    var _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_3__.useAuth)(),
+      user = _useAuth.user;
+    var _useShellNavigation = (0,_composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_4__.useShellNavigation)(),
+      handleNavigate = _useShellNavigation.handleNavigate,
+      goToPos = _useShellNavigation.goToPos,
+      handleLock = _useShellNavigation.handleLock;
+    var toast = (0,_composables_useToast__WEBPACK_IMPORTED_MODULE_5__.useToast)();
+    var envOptions = [{
+      value: 'sandbox',
+      label: 'Sandbox'
+    }, {
+      value: 'production',
+      label: 'Production'
+    }];
+    var shortcodeTypeOptions = [{
+      value: 'paybill',
+      label: 'Paybill'
+    }, {
+      value: 'till',
+      label: 'Buy Goods (Till)'
+    }];
+    var loading = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(true);
+    var saving = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var configured = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var editingSecrets = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var copied = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);
+    var formError = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var callbackUrl = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var updatedAt = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');
+    var form = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      env: 'sandbox',
+      shortcode_type: 'paybill',
+      shortcode: '',
+      consumer_key: '',
+      consumer_secret: '',
+      passkey: ''
+    });
+    var masked = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      consumer_key_masked: '',
+      consumer_secret_masked: '',
+      passkey_masked: ''
+    });
+    var reveal = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      consumer_key: false,
+      consumer_secret: false,
+      passkey: false
+    });
+    var errors = (0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({
+      shortcode: '',
+      consumer_key: '',
+      consumer_secret: '',
+      passkey: ''
+    });
+    var statusLabel = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      if (!configured.value) return 'Not Configured';
+      return form.env === 'production' ? 'Active · Production' : 'Active · Sandbox';
+    });
+    var formattedUpdatedAt = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
+      if (!updatedAt.value) return '';
+      try {
+        return new Date(updatedAt.value).toLocaleString();
+      } catch (_unused) {
+        return '';
+      }
+    });
+    function clearErrors() {
+      formError.value = '';
+      errors.shortcode = '';
+      errors.consumer_key = '';
+      errors.consumer_secret = '';
+      errors.passkey = '';
+    }
+    function resetSecretInputs() {
+      form.consumer_key = '';
+      form.consumer_secret = '';
+      form.passkey = '';
+      reveal.consumer_key = false;
+      reveal.consumer_secret = false;
+      reveal.passkey = false;
+    }
+    function toggleEditSecrets() {
+      editingSecrets.value = !editingSecrets.value;
+      if (!editingSecrets.value) {
+        resetSecretInputs();
+        clearErrors();
+      }
+    }
+    function applyResponseData(data) {
+      if (!data) return;
+      form.shortcode = data.shortcode || '';
+      form.env = data.env || 'sandbox';
+      form.shortcode_type = data.shortcode_type || 'paybill';
+      masked.consumer_key_masked = data.consumer_key_masked || '';
+      masked.consumer_secret_masked = data.consumer_secret_masked || '';
+      masked.passkey_masked = data.passkey_masked || '';
+      callbackUrl.value = data.callback_url || '';
+      updatedAt.value = data.updated_at || '';
+    }
+    function fetchSettings() {
+      return _fetchSettings.apply(this, arguments);
+    }
+    function _fetchSettings() {
+      _fetchSettings = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+        var _yield$api$get, data, _t;
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.p = _context.n) {
+            case 0:
+              loading.value = true;
+              clearErrors();
+              _context.p = 1;
+              _context.n = 2;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].get('/api/v1/admin/settings/mpesa');
+            case 2:
+              _yield$api$get = _context.v;
+              data = _yield$api$get.data;
+              configured.value = Boolean(data.configured);
+              if (data.configured && data.data) {
+                applyResponseData(data.data);
+                editingSecrets.value = false;
+              } else {
+                editingSecrets.value = true;
+              }
+              _context.n = 4;
+              break;
+            case 3:
+              _context.p = 3;
+              _t = _context.v;
+              formError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t, 'Unable to load Daraja settings.');
+            case 4:
+              _context.p = 4;
+              loading.value = false;
+              return _context.f(4);
+            case 5:
+              return _context.a(2);
+          }
+        }, _callee, null, [[1, 3, 4, 5]]);
+      }));
+      return _fetchSettings.apply(this, arguments);
+    }
+    function handleSave() {
+      return _handleSave.apply(this, arguments);
+    }
+    function _handleSave() {
+      _handleSave = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+        var payload, _yield$api$post, data, _res$data, res, _res$data$errors$shor, _res$data$errors$cons, _res$data$errors$cons2, _res$data$errors$pass, _t2;
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.p = _context2.n) {
+            case 0:
+              clearErrors();
+              saving.value = true;
+              payload = {
+                shortcode: form.shortcode,
+                env: form.env,
+                shortcode_type: form.shortcode_type
+              };
+              if (!configured.value || form.consumer_key.trim()) {
+                payload.consumer_key = form.consumer_key;
+              }
+              if (!configured.value || form.consumer_secret.trim()) {
+                payload.consumer_secret = form.consumer_secret;
+              }
+              if (!configured.value || form.passkey.trim()) {
+                payload.passkey = form.passkey;
+              }
+              _context2.p = 1;
+              _context2.n = 2;
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].post('/api/v1/admin/settings/mpesa', payload);
+            case 2:
+              _yield$api$post = _context2.v;
+              data = _yield$api$post.data;
+              configured.value = true;
+              editingSecrets.value = false;
+              resetSecretInputs();
+              applyResponseData(data.data);
+              toast.success('Daraja settings saved', data.message || '');
+              _context2.n = 4;
+              break;
+            case 3:
+              _context2.p = 3;
+              _t2 = _context2.v;
+              res = _t2.response;
+              if ((res === null || res === void 0 ? void 0 : res.status) === 422 && (_res$data = res.data) !== null && _res$data !== void 0 && _res$data.errors) {
+                errors.shortcode = ((_res$data$errors$shor = res.data.errors.shortcode) === null || _res$data$errors$shor === void 0 ? void 0 : _res$data$errors$shor[0]) || '';
+                errors.consumer_key = ((_res$data$errors$cons = res.data.errors.consumer_key) === null || _res$data$errors$cons === void 0 ? void 0 : _res$data$errors$cons[0]) || '';
+                errors.consumer_secret = ((_res$data$errors$cons2 = res.data.errors.consumer_secret) === null || _res$data$errors$cons2 === void 0 ? void 0 : _res$data$errors$cons2[0]) || '';
+                errors.passkey = ((_res$data$errors$pass = res.data.errors.passkey) === null || _res$data$errors$pass === void 0 ? void 0 : _res$data$errors$pass[0]) || '';
+                if (errors.consumer_key || errors.consumer_secret || errors.passkey) {
+                  editingSecrets.value = true;
+                }
+              } else {
+                formError.value = (0,_services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage)(_t2, 'Unable to save Daraja settings.');
+              }
+            case 4:
+              _context2.p = 4;
+              saving.value = false;
+              return _context2.f(4);
+            case 5:
+              return _context2.a(2);
+          }
+        }, _callee2, null, [[1, 3, 4, 5]]);
+      }));
+      return _handleSave.apply(this, arguments);
+    }
+    function handleCopyUrl() {
+      return _handleCopyUrl.apply(this, arguments);
+    }
+    function _handleCopyUrl() {
+      _handleCopyUrl = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+        var _navigator$clipboard, textarea, _t3;
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.p = _context3.n) {
+            case 0:
+              if (callbackUrl.value) {
+                _context3.n = 1;
+                break;
+              }
+              return _context3.a(2);
+            case 1:
+              _context3.p = 1;
+              if (!((_navigator$clipboard = navigator.clipboard) !== null && _navigator$clipboard !== void 0 && _navigator$clipboard.writeText)) {
+                _context3.n = 3;
+                break;
+              }
+              _context3.n = 2;
+              return navigator.clipboard.writeText(callbackUrl.value);
+            case 2:
+              _context3.n = 4;
+              break;
+            case 3:
+              textarea = document.createElement('textarea');
+              textarea.value = callbackUrl.value;
+              textarea.setAttribute('readonly', '');
+              textarea.style.position = 'absolute';
+              textarea.style.left = '-9999px';
+              document.body.appendChild(textarea);
+              textarea.select();
+              document.execCommand('copy');
+              document.body.removeChild(textarea);
+            case 4:
+              copied.value = true;
+              toast.success('Callback URL copied');
+              setTimeout(function () {
+                copied.value = false;
+              }, 2000);
+              _context3.n = 6;
+              break;
+            case 5:
+              _context3.p = 5;
+              _t3 = _context3.v;
+              toast.error('Copy failed', 'Please select and copy the URL manually.');
+            case 6:
+              return _context3.a(2);
+          }
+        }, _callee3, null, [[1, 5]]);
+      }));
+      return _handleCopyUrl.apply(this, arguments);
+    }
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(fetchSettings);
+    var __returned__ = {
+      user: user,
+      handleNavigate: handleNavigate,
+      goToPos: goToPos,
+      handleLock: handleLock,
+      toast: toast,
+      envOptions: envOptions,
+      shortcodeTypeOptions: shortcodeTypeOptions,
+      loading: loading,
+      saving: saving,
+      configured: configured,
+      editingSecrets: editingSecrets,
+      copied: copied,
+      formError: formError,
+      callbackUrl: callbackUrl,
+      updatedAt: updatedAt,
+      form: form,
+      masked: masked,
+      reveal: reveal,
+      errors: errors,
+      statusLabel: statusLabel,
+      formattedUpdatedAt: formattedUpdatedAt,
+      clearErrors: clearErrors,
+      resetSecretInputs: resetSecretInputs,
+      toggleEditSecrets: toggleEditSecrets,
+      applyResponseData: applyResponseData,
+      fetchSettings: fetchSettings,
+      handleSave: handleSave,
+      handleCopyUrl: handleCopyUrl,
+      ref: vue__WEBPACK_IMPORTED_MODULE_0__.ref,
+      reactive: vue__WEBPACK_IMPORTED_MODULE_0__.reactive,
+      computed: vue__WEBPACK_IMPORTED_MODULE_0__.computed,
+      onMounted: vue__WEBPACK_IMPORTED_MODULE_0__.onMounted,
+      get Zap() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_6__["default"];
+      },
+      get ShieldCheck() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_7__["default"];
+      },
+      get KeyRound() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_8__["default"];
+      },
+      get Eye() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_9__["default"];
+      },
+      get EyeOff() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_10__["default"];
+      },
+      get Copy() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_11__["default"];
+      },
+      get Check() {
+        return lucide_vue_next__WEBPACK_IMPORTED_MODULE_12__["default"];
+      },
+      get BaseBadge() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseBadge;
+      },
+      get BaseButton() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseButton;
+      },
+      get BaseCard() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseCard;
+      },
+      get BaseInput() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseInput;
+      },
+      get BaseSegmentedControl() {
+        return _components_ui__WEBPACK_IMPORTED_MODULE_1__.BaseSegmentedControl;
+      },
+      get api() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"];
+      },
+      get getSafeErrorMessage() {
+        return _services_api__WEBPACK_IMPORTED_MODULE_2__.getSafeErrorMessage;
+      },
+      get useAuth() {
+        return _composables_useAuth__WEBPACK_IMPORTED_MODULE_3__.useAuth;
+      },
+      get useShellNavigation() {
+        return _composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_4__.useShellNavigation;
+      },
+      get useToast() {
+        return _composables_useToast__WEBPACK_IMPORTED_MODULE_5__.useToast;
+      }
+    };
+    Object.defineProperty(__returned__, '__isScriptSetup', {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js":
 /*!*********************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js ***!
@@ -24875,12 +25268,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
-/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
 /* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
-function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
-function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+/* harmony import */ var _composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../composables/useShellNavigation */ "./resources/js/composables/useShellNavigation.js");
+
 
 
 
@@ -24889,12 +25280,13 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
   setup: function setup(__props, _ref) {
     var __expose = _ref.expose;
     __expose();
-    var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_2__.useRouter)();
-    var route = (0,vue_router__WEBPACK_IMPORTED_MODULE_2__.useRoute)();
+    var route = (0,vue_router__WEBPACK_IMPORTED_MODULE_3__.useRoute)();
     var _useAuth = (0,_composables_useAuth__WEBPACK_IMPORTED_MODULE_1__.useAuth)(),
-      user = _useAuth.user,
-      logout = _useAuth.logout,
-      clearSession = _useAuth.clearSession;
+      user = _useAuth.user;
+    var _useShellNavigation = (0,_composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_2__.useShellNavigation)(),
+      handleNavigate = _useShellNavigation.handleNavigate,
+      handleLock = _useShellNavigation.handleLock,
+      handleLogout = _useShellNavigation.handleLogout;
     var activeRoute = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
       return String(route.name || 'pos');
     });
@@ -24902,59 +25294,23 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       var _route$meta;
       return ((_route$meta = route.meta) === null || _route$meta === void 0 ? void 0 : _route$meta.title) || 'POS Terminal';
     });
-    function handleNavigate(routeKey) {
-      var map = {
-        pos: '/',
-        transactions: '/transactions',
-        contacts: '/contacts',
-        'admin-team': '/admin/team',
-        'admin-settings': '/admin/settings'
-      };
-      router.push(map[routeKey] || '/');
-    }
-    function handleLock() {
-      clearSession();
-      router.push('/login?mode=pin');
-    }
-    function handleLogout() {
-      return _handleLogout.apply(this, arguments);
-    }
-    function _handleLogout() {
-      _handleLogout = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
-        return _regenerator().w(function (_context) {
-          while (1) switch (_context.n) {
-            case 0:
-              _context.n = 1;
-              return logout();
-            case 1:
-              router.push('/login');
-            case 2:
-              return _context.a(2);
-          }
-        }, _callee);
-      }));
-      return _handleLogout.apply(this, arguments);
-    }
     var __returned__ = {
-      router: router,
       route: route,
       user: user,
-      logout: logout,
-      clearSession: clearSession,
-      activeRoute: activeRoute,
-      pageTitle: pageTitle,
       handleNavigate: handleNavigate,
       handleLock: handleLock,
       handleLogout: handleLogout,
+      activeRoute: activeRoute,
+      pageTitle: pageTitle,
       computed: vue__WEBPACK_IMPORTED_MODULE_0__.computed,
-      get useRouter() {
-        return vue_router__WEBPACK_IMPORTED_MODULE_2__.useRouter;
-      },
       get useRoute() {
-        return vue_router__WEBPACK_IMPORTED_MODULE_2__.useRoute;
+        return vue_router__WEBPACK_IMPORTED_MODULE_3__.useRoute;
       },
       get useAuth() {
         return _composables_useAuth__WEBPACK_IMPORTED_MODULE_1__.useAuth;
+      },
+      get useShellNavigation() {
+        return _composables_useShellNavigation__WEBPACK_IMPORTED_MODULE_2__.useShellNavigation;
       }
     };
     Object.defineProperty(__returned__, '__isScriptSetup', {
@@ -26065,6 +26421,369 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true":
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+
+var _hoisted_1 = {
+  "class": "settings-container"
+};
+var _hoisted_2 = {
+  "class": "settings-header"
+};
+var _hoisted_3 = {
+  key: 0,
+  "class": "settings-loading"
+};
+var _hoisted_4 = {
+  "class": "settings-split"
+};
+var _hoisted_5 = {
+  "class": "settings-control"
+};
+var _hoisted_6 = {
+  "class": "settings-control"
+};
+var _hoisted_7 = {
+  "class": "settings-section-head"
+};
+var _hoisted_8 = ["aria-label"];
+var _hoisted_9 = ["aria-label"];
+var _hoisted_10 = ["aria-label"];
+var _hoisted_11 = {
+  "class": "settings-webhook"
+};
+var _hoisted_12 = {
+  "class": "settings-webhook__row"
+};
+var _hoisted_13 = {
+  "class": "settings-webhook__input"
+};
+var _hoisted_14 = {
+  key: 2,
+  "class": "settings-error"
+};
+var _hoisted_15 = {
+  "class": "settings-footer"
+};
+var _hoisted_16 = {
+  "class": "settings-updated tabular-nums"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_AppShell = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("AppShell");
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_AppShell, {
+    "page-title": "Daraja M-Pesa Settings",
+    "active-route": "admin-settings",
+    user: $setup.user,
+    onNavigate: $setup.handleNavigate,
+    onLock: $setup.handleLock
+  }, {
+    "top-actions": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+        variant: "primary",
+        size: "sm",
+        onClick: $setup.goToPos
+      }, {
+        "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["Zap"], {
+            size: 14
+          })];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_cache[9] || (_cache[9] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" New Charge ", -1 /* CACHED */))];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["onClick"])];
+    }),
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("header", _hoisted_2, [_cache[10] || (_cache[10] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h1", {
+        "class": "settings-title"
+      }, "Daraja M-Pesa Settings"), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+        "class": "settings-subtitle"
+      }, " Encrypted Safaricom Daraja API credentials and callback webhook endpoint ")], -1 /* CACHED */)), !$setup.loading ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["BaseBadge"], {
+        key: 0,
+        variant: $setup.configured ? 'success' : 'pending',
+        size: "md"
+      }, {
+        icon: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [$setup.configured ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["ShieldCheck"], {
+            key: 0,
+            size: 14
+          })) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)];
+        }),
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.statusLabel), 1 /* TEXT */)];
+        }),
+        _: 1 /* STABLE */
+      }, 8 /* PROPS */, ["variant"])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseCard"], {
+        padding: "lg"
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [$setup.loading ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_3, _toConsumableArray(_cache[11] || (_cache[11] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+            "class": "settings-skeleton settings-skeleton--row"
+          }, null, -1 /* CACHED */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+            "class": "settings-skeleton settings-skeleton--field"
+          }, null, -1 /* CACHED */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+            "class": "settings-skeleton settings-skeleton--field"
+          }, null, -1 /* CACHED */), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+            "class": "settings-skeleton settings-skeleton--field"
+          }, null, -1 /* CACHED */)])))) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("form", {
+            key: 1,
+            "class": "settings-form",
+            onSubmit: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($setup.handleSave, ["prevent"])
+          }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Environment & Shortcode Type "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_4, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_5, [_cache[12] || (_cache[12] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
+            "class": "settings-control__label"
+          }, "Daraja Environment", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseSegmentedControl"], {
+            modelValue: $setup.form.env,
+            "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
+              return $setup.form.env = $event;
+            }),
+            options: $setup.envOptions,
+            block: ""
+          }, null, 8 /* PROPS */, ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_6, [_cache[13] || (_cache[13] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
+            "class": "settings-control__label"
+          }, "Shortcode Type", -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseSegmentedControl"], {
+            modelValue: $setup.form.shortcode_type,
+            "onUpdate:modelValue": _cache[1] || (_cache[1] = function ($event) {
+              return $setup.form.shortcode_type = $event;
+            }),
+            options: $setup.shortcodeTypeOptions,
+            block: ""
+          }, null, 8 /* PROPS */, ["modelValue"])])]), _cache[17] || (_cache[17] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+            "class": "settings-divider"
+          }, null, -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" API Credentials Header "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_7, [_cache[14] || (_cache[14] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h2", {
+            "class": "settings-section-title"
+          }, "API Credentials", -1 /* CACHED */)), $setup.configured ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
+            key: 0,
+            type: "button",
+            "class": "settings-toggle-btn",
+            onClick: $setup.toggleEditSecrets
+          }, [$setup.editingSecrets ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["EyeOff"], {
+            key: 0,
+            size: 14
+          })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Eye"], {
+            key: 1,
+            size: 14
+          })), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.editingSecrets ? 'Cancel secret edits' : 'Edit secrets'), 1 /* TEXT */)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.form.shortcode,
+            "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
+              return $setup.form.shortcode = $event;
+            }),
+            type: "text",
+            label: "Business Shortcode",
+            placeholder: "174379",
+            inputmode: "numeric",
+            "tabular-nums": "",
+            error: $setup.errors.shortcode
+          }, null, 8 /* PROPS */, ["modelValue", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Read-only Masked View (when configured & not editing secrets) "), $setup.configured && !$setup.editingSecrets ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+            key: 0
+          }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            "model-value": $setup.masked.consumer_key_masked || '••••••••',
+            type: "text",
+            label: "Consumer Key",
+            readonly: "",
+            "tabular-nums": ""
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["KeyRound"], {
+                size: 15
+              })];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["model-value"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            "model-value": $setup.masked.consumer_secret_masked || '••••••••',
+            type: "text",
+            label: "Consumer Secret",
+            readonly: "",
+            "tabular-nums": ""
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["KeyRound"], {
+                size: 15
+              })];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["model-value"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            "model-value": $setup.masked.passkey_masked || '••••••••',
+            type: "text",
+            label: "Lipa Na M-Pesa Passkey",
+            readonly: "",
+            "tabular-nums": ""
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["KeyRound"], {
+                size: 15
+              })];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["model-value"])], 64 /* STABLE_FRAGMENT */)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+            key: 1
+          }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Editable Secret Inputs "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.form.consumer_key,
+            "onUpdate:modelValue": _cache[4] || (_cache[4] = function ($event) {
+              return $setup.form.consumer_key = $event;
+            }),
+            type: $setup.reveal.consumer_key ? 'text' : 'password',
+            label: "Consumer Key",
+            placeholder: $setup.configured ? 'Leave blank to keep existing Consumer Key' : 'Enter Daraja Consumer Key',
+            error: $setup.errors.consumer_key,
+            autocomplete: "off"
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["KeyRound"], {
+                size: 15
+              })];
+            }),
+            suffix: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+                type: "button",
+                "class": "settings-eye-btn",
+                "aria-label": $setup.reveal.consumer_key ? 'Hide Consumer Key' : 'Show Consumer Key',
+                onClick: _cache[3] || (_cache[3] = function ($event) {
+                  return $setup.reveal.consumer_key = !$setup.reveal.consumer_key;
+                })
+              }, [$setup.reveal.consumer_key ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["EyeOff"], {
+                key: 0,
+                size: 15
+              })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Eye"], {
+                key: 1,
+                size: 15
+              }))], 8 /* PROPS */, _hoisted_8)];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["modelValue", "type", "placeholder", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.form.consumer_secret,
+            "onUpdate:modelValue": _cache[6] || (_cache[6] = function ($event) {
+              return $setup.form.consumer_secret = $event;
+            }),
+            type: $setup.reveal.consumer_secret ? 'text' : 'password',
+            label: "Consumer Secret",
+            placeholder: $setup.configured ? 'Leave blank to keep existing Consumer Secret' : 'Enter Daraja Consumer Secret',
+            error: $setup.errors.consumer_secret,
+            autocomplete: "off"
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["KeyRound"], {
+                size: 15
+              })];
+            }),
+            suffix: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+                type: "button",
+                "class": "settings-eye-btn",
+                "aria-label": $setup.reveal.consumer_secret ? 'Hide Consumer Secret' : 'Show Consumer Secret',
+                onClick: _cache[5] || (_cache[5] = function ($event) {
+                  return $setup.reveal.consumer_secret = !$setup.reveal.consumer_secret;
+                })
+              }, [$setup.reveal.consumer_secret ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["EyeOff"], {
+                key: 0,
+                size: 15
+              })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Eye"], {
+                key: 1,
+                size: 15
+              }))], 8 /* PROPS */, _hoisted_9)];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["modelValue", "type", "placeholder", "error"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            modelValue: $setup.form.passkey,
+            "onUpdate:modelValue": _cache[8] || (_cache[8] = function ($event) {
+              return $setup.form.passkey = $event;
+            }),
+            type: $setup.reveal.passkey ? 'text' : 'password',
+            label: "Lipa Na M-Pesa Passkey",
+            placeholder: $setup.configured ? 'Leave blank to keep existing Passkey' : 'Enter Lipa Na M-Pesa Online Passkey',
+            error: $setup.errors.passkey,
+            autocomplete: "off"
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["KeyRound"], {
+                size: 15
+              })];
+            }),
+            suffix: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+                type: "button",
+                "class": "settings-eye-btn",
+                "aria-label": $setup.reveal.passkey ? 'Hide Passkey' : 'Show Passkey',
+                onClick: _cache[7] || (_cache[7] = function ($event) {
+                  return $setup.reveal.passkey = !$setup.reveal.passkey;
+                })
+              }, [$setup.reveal.passkey ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["EyeOff"], {
+                key: 0,
+                size: 15
+              })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Eye"], {
+                key: 1,
+                size: 15
+              }))], 8 /* PROPS */, _hoisted_10)];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["modelValue", "type", "placeholder", "error"])], 64 /* STABLE_FRAGMENT */)), _cache[18] || (_cache[18] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+            "class": "settings-divider"
+          }, null, -1 /* CACHED */)), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Auto-generated Webhook Callback URL "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_11, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_12, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_13, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseInput"], {
+            "model-value": $setup.callbackUrl,
+            type: "text",
+            label: "Webhook Callback URL (Auto-generated)",
+            placeholder: "Auto-generated after saving credentials",
+            readonly: "",
+            "tabular-nums": ""
+          }, null, 8 /* PROPS */, ["model-value"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            variant: "outline",
+            size: "md",
+            disabled: !$setup.callbackUrl,
+            onClick: $setup.handleCopyUrl
+          }, {
+            "icon-left": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [$setup.copied ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Check"], {
+                key: 0,
+                size: 15
+              })) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)($setup["Copy"], {
+                key: 1,
+                size: 15
+              }))];
+            }),
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.copied ? 'Copied' : 'Copy URL'), 1 /* TEXT */)];
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["disabled"])]), _cache[15] || (_cache[15] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+            "class": "settings-webhook__hint"
+          }, " Safaricom posts STK Push confirmation payloads to this encrypted tenant endpoint. ", -1 /* CACHED */))]), $setup.formError ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_14, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formError), 1 /* TEXT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("footer", _hoisted_15, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_16, [$setup.formattedUpdatedAt ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+            key: 0
+          }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Last updated " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.formattedUpdatedAt), 1 /* TEXT */)], 64 /* STABLE_FRAGMENT */)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)($setup["BaseButton"], {
+            type: "submit",
+            variant: "secondary",
+            size: "lg",
+            loading: $setup.saving
+          }, {
+            "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+              return _toConsumableArray(_cache[16] || (_cache[16] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Save Daraja Credentials ", -1 /* CACHED */)]));
+            }),
+            _: 1 /* STABLE */
+          }, 8 /* PROPS */, ["loading"])])], 32 /* NEED_HYDRATION */))];
+        }),
+        _: 1 /* STABLE */
+      })])];
+    }),
+    _: 1 /* STABLE */
+  }, 8 /* PROPS */, ["user", "onNavigate", "onLock"]);
+}
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true":
 /*!**************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true ***!
@@ -26453,7 +27172,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           return _toConsumableArray(_cache[0] || (_cache[0] = [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Sign Out ", -1 /* CACHED */)]));
         }),
         _: 1 /* STABLE */
-      })];
+      }, 8 /* PROPS */, ["onClick"])];
     }),
     "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
       var _$setup$user;
@@ -26469,7 +27188,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8 /* PROPS */, ["title"])];
     }),
     _: 1 /* STABLE */
-  }, 8 /* PROPS */, ["page-title", "active-route", "user"]);
+  }, 8 /* PROPS */, ["page-title", "active-route", "user", "onNavigate", "onLock"]);
 }
 
 /***/ }),
@@ -26996,6 +27715,76 @@ function useAuth() {
 
 /***/ }),
 
+/***/ "./resources/js/composables/useShellNavigation.js":
+/*!********************************************************!*\
+  !*** ./resources/js/composables/useShellNavigation.js ***!
+  \********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useShellNavigation: () => (/* binding */ useShellNavigation)
+/* harmony export */ });
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var _useAuth__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./useAuth */ "./resources/js/composables/useAuth.js");
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
+
+var ROUTE_MAP = {
+  pos: '/',
+  transactions: '/transactions',
+  contacts: '/contacts',
+  'admin-team': '/admin/team',
+  'admin-settings': '/admin/settings'
+};
+function useShellNavigation() {
+  var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_1__.useRouter)();
+  var _useAuth = (0,_useAuth__WEBPACK_IMPORTED_MODULE_0__.useAuth)(),
+    logout = _useAuth.logout,
+    clearSession = _useAuth.clearSession;
+  function handleNavigate(routeKey) {
+    router.push(ROUTE_MAP[routeKey] || '/');
+  }
+  function goToPos() {
+    router.push('/');
+  }
+  function handleLock() {
+    clearSession();
+    router.push('/login?mode=pin');
+  }
+  function handleLogout() {
+    return _handleLogout.apply(this, arguments);
+  }
+  function _handleLogout() {
+    _handleLogout = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.n) {
+          case 0:
+            _context.n = 1;
+            return logout();
+          case 1:
+            router.push('/login');
+          case 2:
+            return _context.a(2);
+        }
+      }, _callee);
+    }));
+    return _handleLogout.apply(this, arguments);
+  }
+  return {
+    handleNavigate: handleNavigate,
+    goToPos: goToPos,
+    handleLock: handleLock,
+    handleLogout: handleLogout
+  };
+}
+
+/***/ }),
+
 /***/ "./resources/js/composables/useTheme.js":
 /*!**********************************************!*\
   !*** ./resources/js/composables/useTheme.js ***!
@@ -27139,16 +27928,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
+/* harmony import */ var vue_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! vue-router */ "./node_modules/vue-router/dist/vue-router.mjs");
 /* harmony import */ var _composables_useAuth__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../composables/useAuth */ "./resources/js/composables/useAuth.js");
 /* harmony import */ var _services_api__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../services/api */ "./resources/js/services/api.js");
 /* harmony import */ var _views_SetupView_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../views/SetupView.vue */ "./resources/js/views/SetupView.vue");
 /* harmony import */ var _views_LoginView_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../views/LoginView.vue */ "./resources/js/views/LoginView.vue");
 /* harmony import */ var _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../views/PosPlaceholderView.vue */ "./resources/js/views/PosPlaceholderView.vue");
+/* harmony import */ var _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../views/DarajaSettingsView.vue */ "./resources/js/views/DarajaSettingsView.vue");
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+
 
 
 
@@ -27207,7 +27998,7 @@ var routes = [{
 }, {
   path: '/admin/settings',
   name: 'admin-settings',
-  component: _views_PosPlaceholderView_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+  component: _views_DarajaSettingsView_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
   meta: {
     requiresAuth: true,
     requiresAdmin: true,
@@ -27217,8 +28008,8 @@ var routes = [{
   path: '/:pathMatch(.*)*',
   redirect: '/'
 }];
-var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_5__.createRouter)({
-  history: (0,vue_router__WEBPACK_IMPORTED_MODULE_5__.createWebHistory)(),
+var router = (0,vue_router__WEBPACK_IMPORTED_MODULE_6__.createRouter)({
+  history: (0,vue_router__WEBPACK_IMPORTED_MODULE_6__.createWebHistory)(),
   routes: routes
 });
 router.beforeEach(/*#__PURE__*/function () {
@@ -27804,6 +28595,30 @@ __webpack_require__.r(__webpack_exports__);
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, "\n.app-shell[data-v-554a111a] {\n    display: flex;\n    min-height: 100vh;\n    background-color: var(--bg-canvas);\n    color: var(--text-primary);\n}\n.app-shell__backdrop[data-v-554a111a] {\n    display: none;\n    position: fixed;\n    inset: 0;\n    z-index: 35;\n    background-color: var(--overlay-backdrop);\n}\n.app-sidebar[data-v-554a111a] {\n    width: 240px;\n    flex-shrink: 0;\n    display: flex;\n    flex-direction: column;\n    background-color: var(--bg-surface);\n    border-right: 1px solid var(--border-subtle);\n}\n.app-sidebar__brand[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    height: 60px;\n    padding: 0 20px;\n    border-bottom: 1px solid var(--border-subtle);\n}\n.app-sidebar__logo[data-v-554a111a] {\n    color: var(--cta-primary);\n    font-size: 18px;\n    line-height: 1;\n}\n.app-sidebar__brand-name[data-v-554a111a] {\n    font-size: 16px;\n    font-weight: 700;\n    letter-spacing: -0.01em;\n}\n.app-sidebar__nav[data-v-554a111a] {\n    flex: 1;\n    padding: 16px 12px;\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n}\n.app-sidebar__divider[data-v-554a111a] {\n    height: 1px;\n    background-color: var(--border-subtle);\n    margin: 12px 8px;\n}\n.app-sidebar__section[data-v-554a111a] {\n    margin: 0 0 6px;\n    padding: 0 10px;\n    font-size: 11px;\n    font-weight: 600;\n    text-transform: uppercase;\n    letter-spacing: 0.04em;\n    color: var(--text-secondary);\n}\n.app-nav-item[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    width: 100%;\n    padding: 10px 12px;\n    border-radius: 8px;\n    border: 1px solid transparent;\n    background: transparent;\n    color: var(--text-secondary);\n    font-family: inherit;\n    font-size: 14px;\n    font-weight: 500;\n    text-align: left;\n    cursor: pointer;\n    transition: background-color 0.15s ease, color 0.15s ease;\n}\n.app-nav-item[data-v-554a111a]:hover:not(.app-nav-item--active) {\n    background-color: var(--bg-elevated);\n    color: var(--text-primary);\n}\n.app-nav-item--active[data-v-554a111a] {\n    background-color: var(--nav-active-bg);\n    color: var(--nav-active-fg);\n    border-color: var(--nav-active-border);\n    font-weight: 600;\n}\n.app-sidebar__footer[data-v-554a111a] {\n    padding: 12px;\n    border-top: 1px solid var(--border-subtle);\n}\n.app-user-card[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 8px;\n    border-radius: 10px;\n    background-color: var(--bg-elevated);\n}\n.app-user-card__avatar[data-v-554a111a] {\n    width: 34px;\n    height: 34px;\n    border-radius: 50%;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background-color: var(--bg-surface);\n    border: 1px solid var(--border-subtle);\n    font-size: 12px;\n    font-weight: 700;\n    flex-shrink: 0;\n}\n.app-user-card__meta[data-v-554a111a] {\n    flex: 1;\n    min-width: 0;\n}\n.app-user-card__name[data-v-554a111a] {\n    margin: 0;\n    font-size: 13px;\n    font-weight: 600;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.app-user-card__role[data-v-554a111a] {\n    margin: 0;\n    font-size: 11px;\n    color: var(--text-secondary);\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n}\n.app-user-card__lock[data-v-554a111a] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 30px;\n    height: 30px;\n    border-radius: 8px;\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    cursor: pointer;\n}\n.app-user-card__lock[data-v-554a111a]:hover {\n    background-color: var(--bg-surface);\n    color: var(--text-primary);\n}\n.app-main[data-v-554a111a] {\n    flex: 1;\n    min-width: 0;\n    display: flex;\n    flex-direction: column;\n}\n.app-topbar[data-v-554a111a] {\n    height: 60px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 16px;\n    padding: 0 24px;\n    background-color: var(--bg-surface);\n    border-bottom: 1px solid var(--border-subtle);\n}\n.app-topbar__left[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n}\n.app-topbar__menu-btn[data-v-554a111a] {\n    display: none;\n    align-items: center;\n    justify-content: center;\n    width: 36px;\n    height: 36px;\n    border-radius: 8px;\n    border: 1px solid var(--border-subtle);\n    background: transparent;\n    color: var(--text-primary);\n    cursor: pointer;\n}\n.app-breadcrumb[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 14px;\n}\n.app-breadcrumb__branch[data-v-554a111a] {\n    color: var(--text-secondary);\n}\n.app-breadcrumb__sep[data-v-554a111a] {\n    color: var(--border-subtle);\n}\n.app-breadcrumb__page[data-v-554a111a] {\n    font-weight: 600;\n    color: var(--text-primary);\n}\n.app-topbar__actions[data-v-554a111a] {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n}\n.app-content[data-v-554a111a] {\n    flex: 1;\n    padding: 24px;\n    max-width: 1320px;\n    width: 100%;\n    margin: 0 auto;\n}\n@media (max-width: 900px) {\n.app-shell__backdrop[data-v-554a111a] {\n        display: block;\n}\n.app-sidebar[data-v-554a111a] {\n        position: fixed;\n        top: 0;\n        bottom: 0;\n        left: 0;\n        z-index: 40;\n        transform: translateX(-100%);\n        transition: transform 0.2s ease;\n}\n.app-sidebar--open[data-v-554a111a] {\n        transform: translateX(0);\n}\n.app-topbar[data-v-554a111a] {\n        padding: 0 16px;\n}\n.app-topbar__menu-btn[data-v-554a111a] {\n        display: inline-flex;\n}\n.app-content[data-v-554a111a] {\n        padding: 16px;\n}\n}\n", ""]);
+// Exports
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../node_modules/css-loader/dist/runtime/api.js */ "./node_modules/css-loader/dist/runtime/api.js");
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0__);
+// Imports
+
+var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
+// Module
+___CSS_LOADER_EXPORT___.push([module.id, "\n.settings-container[data-v-8a3fb6ec] {\n    max-width: 740px;\n    margin: 0 auto;\n    display: flex;\n    flex-direction: column;\n    gap: 20px;\n}\n.settings-header[data-v-8a3fb6ec] {\n    display: flex;\n    align-items: flex-start;\n    justify-content: space-between;\n    gap: 16px;\n    flex-wrap: wrap;\n}\n.settings-title[data-v-8a3fb6ec] {\n    margin: 0;\n    font-size: 24px;\n    font-weight: 700;\n    letter-spacing: -0.02em;\n}\n.settings-subtitle[data-v-8a3fb6ec] {\n    margin: 4px 0 0;\n    font-size: 13px;\n    color: var(--text-secondary);\n}\n.settings-loading[data-v-8a3fb6ec] {\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n}\n.settings-skeleton[data-v-8a3fb6ec] {\n    border-radius: 8px;\n    background-color: var(--bg-elevated);\n    opacity: 0.7;\n}\n.settings-skeleton--row[data-v-8a3fb6ec] {\n    height: 44px;\n}\n.settings-skeleton--field[data-v-8a3fb6ec] {\n    height: 52px;\n}\n.settings-form[data-v-8a3fb6ec] {\n    display: flex;\n    flex-direction: column;\n    gap: 18px;\n}\n.settings-split[data-v-8a3fb6ec] {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 16px;\n}\n.settings-control[data-v-8a3fb6ec] {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.settings-control__label[data-v-8a3fb6ec] {\n    font-size: 13px;\n    font-weight: 500;\n    color: var(--text-primary);\n}\n.settings-divider[data-v-8a3fb6ec] {\n    height: 1px;\n    background-color: var(--border-subtle);\n}\n.settings-section-head[data-v-8a3fb6ec] {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n}\n.settings-section-title[data-v-8a3fb6ec] {\n    margin: 0;\n    font-size: 14px;\n    font-weight: 600;\n    color: var(--text-primary);\n}\n.settings-toggle-btn[data-v-8a3fb6ec] {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    font-family: inherit;\n    font-size: 12px;\n    font-weight: 500;\n    cursor: pointer;\n    padding: 4px 6px;\n    border-radius: 6px;\n}\n.settings-toggle-btn[data-v-8a3fb6ec]:hover {\n    background-color: var(--bg-elevated);\n    color: var(--text-primary);\n}\n.settings-eye-btn[data-v-8a3fb6ec] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    background: transparent;\n    color: var(--text-secondary);\n    cursor: pointer;\n    padding: 4px;\n}\n.settings-webhook[data-v-8a3fb6ec] {\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n}\n.settings-webhook__row[data-v-8a3fb6ec] {\n    display: flex;\n    align-items: flex-end;\n    gap: 10px;\n}\n.settings-webhook__input[data-v-8a3fb6ec] {\n    flex: 1;\n    min-width: 0;\n}\n.settings-webhook__hint[data-v-8a3fb6ec] {\n    margin: 0;\n    font-size: 12px;\n    color: var(--text-secondary);\n}\n.settings-error[data-v-8a3fb6ec] {\n    margin: 0;\n    padding: 10px 12px;\n    border-radius: 8px;\n    font-size: 13px;\n    background-color: var(--status-failed-bg);\n    color: var(--status-failed-fg);\n}\n.settings-footer[data-v-8a3fb6ec] {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    flex-wrap: wrap;\n    padding-top: 6px;\n}\n.settings-updated[data-v-8a3fb6ec] {\n    font-size: 12px;\n    color: var(--text-secondary);\n}\n@media (max-width: 640px) {\n.settings-split[data-v-8a3fb6ec] {\n        grid-template-columns: 1fr;\n}\n.settings-webhook__row[data-v-8a3fb6ec] {\n        flex-direction: column;\n        align-items: stretch;\n}\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -45387,6 +46202,35 @@ const Building2 = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"
 
 /***/ }),
 
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/check.js":
+/*!**************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/check.js ***!
+  \**************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Check)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Check = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("CheckIcon", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
+
+
+//# sourceMappingURL=check.js.map
+
+
+/***/ }),
+
 /***/ "./node_modules/lucide-vue-next/dist/esm/icons/chevron-down.js":
 /*!*********************************************************************!*\
   !*** ./node_modules/lucide-vue-next/dist/esm/icons/chevron-down.js ***!
@@ -45479,6 +46323,38 @@ const CircleCheck = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["defaul
 
 
 //# sourceMappingURL=circle-check.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/copy.js":
+/*!*************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/copy.js ***!
+  \*************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Copy)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Copy = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("CopyIcon", [
+  ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
+  ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
+]);
+
+
+//# sourceMappingURL=copy.js.map
 
 
 /***/ }),
@@ -45619,6 +46495,38 @@ const Eye = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("Ey
 
 
 //# sourceMappingURL=eye.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/key-round.js":
+/*!******************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/key-round.js ***!
+  \******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ KeyRound)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const KeyRound = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("KeyRoundIcon", [
+  ["path", { d: "M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z", key: "167ctg" }],
+  ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor", key: "w0ekpg" }]
+]);
+
+
+//# sourceMappingURL=key-round.js.map
 
 
 /***/ }),
@@ -45825,6 +46733,44 @@ const Settings = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"]
 
 /***/ }),
 
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/shield-check.js":
+/*!*********************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/shield-check.js ***!
+  \*********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ ShieldCheck)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const ShieldCheck = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("ShieldCheckIcon", [
+  [
+    "path",
+    {
+      d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+      key: "oel41y"
+    }
+  ],
+  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+]);
+
+
+//# sourceMappingURL=shield-check.js.map
+
+
+/***/ }),
+
 /***/ "./node_modules/lucide-vue-next/dist/esm/icons/smartphone.js":
 /*!*******************************************************************!*\
   !*** ./node_modules/lucide-vue-next/dist/esm/icons/smartphone.js ***!
@@ -45992,6 +46938,43 @@ const X = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("XIco
 
 
 //# sourceMappingURL=x.js.map
+
+
+/***/ }),
+
+/***/ "./node_modules/lucide-vue-next/dist/esm/icons/zap.js":
+/*!************************************************************!*\
+  !*** ./node_modules/lucide-vue-next/dist/esm/icons/zap.js ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Zap)
+/* harmony export */ });
+/* harmony import */ var _createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../createLucideIcon.js */ "./node_modules/lucide-vue-next/dist/esm/createLucideIcon.js");
+/**
+ * @license lucide-vue-next v0.378.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+
+
+
+const Zap = (0,_createLucideIcon_js__WEBPACK_IMPORTED_MODULE_0__["default"])("ZapIcon", [
+  [
+    "path",
+    {
+      d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
+      key: "1xq2db"
+    }
+  ]
+]);
+
+
+//# sourceMappingURL=zap.js.map
 
 
 /***/ }),
@@ -46556,6 +47539,36 @@ var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AppShell_vue_vue_type_style_index_0_id_554a111a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css":
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! !../../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js */ "./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js");
+/* harmony import */ var _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_DarajaSettingsView_vue_vue_type_style_index_0_id_8a3fb6ec_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! !!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css */ "./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css");
+
+            
+
+var options = {};
+
+options.insert = "head";
+options.singleton = false;
+
+var update = _node_modules_style_loader_dist_runtime_injectStylesIntoStyleTag_js__WEBPACK_IMPORTED_MODULE_0___default()(_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_DarajaSettingsView_vue_vue_type_style_index_0_id_8a3fb6ec_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"], options);
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_DarajaSettingsView_vue_vue_type_style_index_0_id_8a3fb6ec_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_1__["default"].locals || {});
 
 /***/ }),
 
@@ -47289,6 +48302,37 @@ if (false) {}
 
 /***/ }),
 
+/***/ "./resources/js/views/DarajaSettingsView.vue":
+/*!***************************************************!*\
+  !*** ./resources/js/views/DarajaSettingsView.vue ***!
+  \***************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _DarajaSettingsView_vue_vue_type_template_id_8a3fb6ec_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true */ "./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true");
+/* harmony import */ var _DarajaSettingsView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./DarajaSettingsView.vue?vue&type=script&setup=true&lang=js */ "./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js");
+/* harmony import */ var _DarajaSettingsView_vue_vue_type_style_index_0_id_8a3fb6ec_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css */ "./resources/js/views/DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css");
+/* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+
+
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_3__["default"])(_DarajaSettingsView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_DarajaSettingsView_vue_vue_type_template_id_8a3fb6ec_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render],['__scopeId',"data-v-8a3fb6ec"],['__file',"resources/js/views/DarajaSettingsView.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
 /***/ "./resources/js/views/LoginView.vue":
 /*!******************************************!*\
   !*** ./resources/js/views/LoginView.vue ***!
@@ -47571,6 +48615,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js":
+/*!**************************************************************************************!*\
+  !*** ./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js ***!
+  \**************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_DarajaSettingsView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_DarajaSettingsView_vue_vue_type_script_setup_true_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./DarajaSettingsView.vue?vue&type=script&setup=true&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=script&setup=true&lang=js");
+ 
+
+/***/ }),
+
 /***/ "./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js":
 /*!*****************************************************************************!*\
   !*** ./resources/js/views/LoginView.vue?vue&type=script&setup=true&lang=js ***!
@@ -47811,6 +48871,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true":
+/*!*********************************************************************************************!*\
+  !*** ./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true ***!
+  \*********************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_DarajaSettingsView_vue_vue_type_template_id_8a3fb6ec_scoped_true__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_DarajaSettingsView_vue_vue_type_template_id_8a3fb6ec_scoped_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=template&id=8a3fb6ec&scoped=true");
+
+
+/***/ }),
+
 /***/ "./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true":
 /*!************************************************************************************!*\
   !*** ./resources/js/views/LoginView.vue?vue&type=template&id=29e9cc9f&scoped=true ***!
@@ -47998,6 +49074,19 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AppShell_vue_vue_type_style_index_0_id_554a111a_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./AppShell.vue?vue&type=style&index=0&id=554a111a&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/layouts/AppShell.vue?vue&type=style&index=0&id=554a111a&scoped=true&lang=css");
+
+
+/***/ }),
+
+/***/ "./resources/js/views/DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css":
+/*!***********************************************************************************************************!*\
+  !*** ./resources/js/views/DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css ***!
+  \***********************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_dist_cjs_js_node_modules_css_loader_dist_cjs_js_clonedRuleSet_9_use_1_node_modules_vue_loader_dist_stylePostLoader_js_node_modules_postcss_loader_dist_cjs_js_clonedRuleSet_9_use_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_DarajaSettingsView_vue_vue_type_style_index_0_id_8a3fb6ec_scoped_true_lang_css__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/style-loader/dist/cjs.js!../../../node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!../../../node_modules/vue-loader/dist/stylePostLoader.js!../../../node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css */ "./node_modules/style-loader/dist/cjs.js!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-9.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-9.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/views/DarajaSettingsView.vue?vue&type=style&index=0&id=8a3fb6ec&scoped=true&lang=css");
 
 
 /***/ }),
