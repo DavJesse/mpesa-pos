@@ -205,7 +205,7 @@ api.interceptors.response.use(
     }
 );
 
-const SAFE_CLIENT_STATUSES = [400, 401, 403, 404, 422, 429];
+const SAFE_CLIENT_STATUSES = [400, 401, 403, 404, 409, 422, 429];
 const SENSITIVE_PATTERN = /SQLSTATE|SELECT\s|INSERT\s|UPDATE\s|DELETE\s|Stack trace|vendor\/laravel/i;
 
 export function getSafeErrorMessage(err, fallback = 'Something went wrong. Please try again.') {
