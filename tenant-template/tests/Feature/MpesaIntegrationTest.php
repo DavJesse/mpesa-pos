@@ -468,6 +468,134 @@ class MpesaIntegrationTest extends TestCase
         ]);
     }
 
+    public function test_stk_push_replays_cached_response_for_duplicate_idempotency_key()
+    {
+        Sanctum::actingAs($this->tellerUser);
+        $this->configureDarajaCredentials();
+
+        Http::fake([
+            'https://sandbox.safaricom.co.ke/oauth/v1/generate*' => Http::response([
+                'access_token' => 'mock_token',
+                'expires_in' => '3599',
+            ], 200),
+            'https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest' => Http::response([
+                'MerchantRequestID' => '29115-IDEM-1',
+                'CheckoutRequestID' => 'ws_CO_IDEM_001',
+                'ResponseCode' => '0',
+                'ResponseDescription' => 'Success',
+                'CustomerMessage' => 'Prompt sent',
+            ], 200),
+        ]);
+
+        $payload = [
+            'phone_number' => '0722111222',
+            'amount' => 150.00,
+        ];
+
+        $first = $this->withHeader('Idempotency-Key', 'idem-pos-001')
+            ->postJson('/api/v1/mpesa/stkpush', $payload);
+        $first->assertStatus(200);
+
+        $second = $this->withHeader('Idempotency-Key', 'idem-pos-001')
+            ->postJson('/api/v1/mpesa/stkpush', $payload);
+        $second->assertStatus(200)
+            ->assertHeader('X-Idempotent-Replay', 'true')
+            ->assertJsonPath('data.transaction_id', $first->json('data.transaction_id'))
+            ->assertJsonPath('data.checkout_request_id', 'ws_CO_IDEM_001');
+
+        $this->assertEquals(1, Transaction::count());
+        Http::assertSentCount(2); // 1 OAuth + 1 STK Push
+    }
+
+    public function test_stk_push_blocks_duplicate_push_while_pending_prompt_is_active_and_allows_retry_after_failure()
+    {
+        Sanctum::actingAs($this->tellerUser);
+        $this->configureDarajaCredentials();
+
+        Http::fake([
+            'https://sandbox.safaricom.co.ke/oauth/v1/generate*' => Http::response([
+                'access_token' => 'mock_token',
+                'expires_in' => '3599',
+            ], 200),
+            'https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest' => Http::sequence()
+                ->push([
+                    'MerchantRequestID' => '29115-COOL-1',
+                    'CheckoutRequestID' => 'ws_CO_COOL_001',
+                    'ResponseCode' => '0',
+                    'CustomerMessage' => 'Prompt sent 1',
+                ], 200)
+                ->push([
+                    'MerchantRequestID' => '29115-COOL-2',
+                    'CheckoutRequestID' => 'ws_CO_COOL_002',
+                    'ResponseCode' => '0',
+                    'CustomerMessage' => 'Prompt sent 2',
+                ], 200),
+        ]);
+
+        $payload = [
+            'phone_number' => '0722333444',
+            'amount' => 200.00,
+        ];
+
+        $first = $this->withHeader('Idempotency-Key', 'cool-key-1')
+            ->postJson('/api/v1/mpesa/stkpush', $payload);
+        $first->assertStatus(200);
+
+        // Second request with a different key while first is still pending must be blocked
+        $blocked = $this->withHeader('Idempotency-Key', 'cool-key-2')
+            ->postJson('/api/v1/mpesa/stkpush', $payload);
+        $blocked->assertStatus(409)
+            ->assertJson(['success' => false]);
+
+        // Once the first transaction resolves as failed, a retry is allowed
+        Transaction::where('id', $first->json('data.transaction_id'))->update(['status' => 'failed']);
+
+        $retry = $this->withHeader('Idempotency-Key', 'cool-key-3')
+            ->postJson('/api/v1/mpesa/stkpush', $payload);
+        $retry->assertStatus(200)
+            ->assertJsonPath('data.checkout_request_id', 'ws_CO_COOL_002');
+    }
+
+    public function test_stk_push_enforces_per_phone_rate_limit_to_prevent_customer_spam()
+    {
+        Sanctum::actingAs($this->tellerUser);
+        $this->configureDarajaCredentials();
+
+        Http::fake([
+            'https://sandbox.safaricom.co.ke/oauth/v1/generate*' => Http::response([
+                'access_token' => 'mock_token',
+                'expires_in' => '3599',
+            ], 200),
+            'https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest' => Http::response([
+                'MerchantRequestID' => '29115-SPAM-1',
+                'CheckoutRequestID' => 'ws_CO_SPAM_001',
+                'ResponseCode' => '0',
+                'CustomerMessage' => 'Prompt sent',
+            ], 200),
+        ]);
+
+        $payload = [
+            'phone_number' => '0722555666',
+            'amount' => 100.00,
+        ];
+
+        // Dispatch 3 prompts (marking each failed so active pending cooldown does not trigger)
+        for ($i = 1; $i <= 3; $i++) {
+            $res = $this->withHeader('Idempotency-Key', "spam-key-{$i}")
+                ->postJson('/api/v1/mpesa/stkpush', $payload);
+            $res->assertStatus(200);
+            Transaction::where('id', $res->json('data.transaction_id'))->update(['status' => 'failed']);
+        }
+
+        // 4th prompt within 5 minutes must be blocked with 429
+        $fourth = $this->withHeader('Idempotency-Key', 'spam-key-4')
+            ->postJson('/api/v1/mpesa/stkpush', $payload);
+
+        $fourth->assertStatus(429)
+            ->assertHeader('Retry-After')
+            ->assertJson(['success' => false]);
+    }
+
     // --------------------------------------------------------------------------
     // Helper Methods
     // --------------------------------------------------------------------------

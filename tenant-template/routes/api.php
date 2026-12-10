@@ -51,8 +51,8 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     // M-Pesa STK Push trigger
-    Route::post('/mpesa/stkpush', [MpesaStkController::class, 'initiate']);
-    Route::post('/v1/mpesa/stkpush', [MpesaStkController::class, 'initiate']);
+    Route::post('/mpesa/stkpush', [MpesaStkController::class, 'initiate'])->middleware('throttle:stkpush');
+    Route::post('/v1/mpesa/stkpush', [MpesaStkController::class, 'initiate'])->middleware('throttle:stkpush');
 
     // Admin-only Routes
     Route::middleware('role:admin')->group(function () {
