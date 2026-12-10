@@ -26687,6 +26687,20 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     var normalizedPhone = (0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(function () {
       return (0,_utils_kenyanPhone__WEBPACK_IMPORTED_MODULE_4__.normalizeKenyanPhone)(form.phone_number);
     });
+    function generateIdempotencyKey() {
+      if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+      }
+      return "stk-".concat(Date.now(), "-").concat(Math.random().toString(36).slice(2, 10));
+    }
+    var checkoutIdempotencyKey = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(generateIdempotencyKey());
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)([function () {
+      return form.amount;
+    }, function () {
+      return form.phone_number;
+    }], function () {
+      checkoutIdempotencyKey.value = generateIdempotencyKey();
+    });
     var activePayment = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);
     var elapsedSeconds = (0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(0);
     var elapsedTimer = null;
@@ -26875,7 +26889,11 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
               if (reference.trim()) payload.reference = reference.trim();
               _context3.p = 3;
               _context3.n = 4;
-              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].post('/api/v1/mpesa/stkpush', payload);
+              return _services_api__WEBPACK_IMPORTED_MODULE_2__["default"].post('/api/v1/mpesa/stkpush', payload, {
+                headers: {
+                  'Idempotency-Key': checkoutIdempotencyKey.value
+                }
+              });
             case 4:
               _yield$api$post = _context3.v;
               data = _yield$api$post.data;
@@ -26938,6 +26956,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }
     function retryActivePayment() {
       if (!activePayment.value || sending.value) return;
+      checkoutIdempotencyKey.value = generateIdempotencyKey();
       dispatchStkPayload({
         amount: activePayment.value.amount,
         phone_number: activePayment.value.phone_number,
@@ -26953,6 +26972,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       form.contact_name = '';
       form.reference = '';
       showOptional.value = false;
+      checkoutIdempotencyKey.value = generateIdempotencyKey();
       clearFormErrors();
       (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)(function () {
         var _amountInputRef$value;
@@ -26969,6 +26989,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       form.contact_name = ((_tx$contact2 = tx.contact) === null || _tx$contact2 === void 0 ? void 0 : _tx$contact2.name) || '';
       form.reference = '';
       showOptional.value = Boolean(form.contact_name);
+      checkoutIdempotencyKey.value = generateIdempotencyKey();
       (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)(function () {
         if (!form.amount) {
           var _amountInputRef$value2;
@@ -27215,6 +27236,8 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       form: form,
       errors: errors,
       normalizedPhone: normalizedPhone,
+      generateIdempotencyKey: generateIdempotencyKey,
+      checkoutIdempotencyKey: checkoutIdempotencyKey,
       activePayment: activePayment,
       elapsedSeconds: elapsedSeconds,
       get elapsedTimer() {
@@ -32786,7 +32809,7 @@ api.interceptors.response.use(function (response) {
   }
   return Promise.reject(error);
 });
-var SAFE_CLIENT_STATUSES = [400, 401, 403, 404, 422, 429];
+var SAFE_CLIENT_STATUSES = [400, 401, 403, 404, 409, 422, 429];
 var SENSITIVE_PATTERN = /SQLSTATE|SELECT\s|INSERT\s|UPDATE\s|DELETE\s|Stack trace|vendor\/laravel/i;
 function getSafeErrorMessage(err) {
   var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'Something went wrong. Please try again.';
