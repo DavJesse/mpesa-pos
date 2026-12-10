@@ -427,6 +427,19 @@ const errors = reactive({
 
 const normalizedPhone = computed(() => normalizeKenyanPhone(form.phone_number));
 
+function generateIdempotencyKey() {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID();
+    }
+    return `stk-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+const checkoutIdempotencyKey = ref(generateIdempotencyKey());
+
+watch([() => form.amount, () => form.phone_number], () => {
+    checkoutIdempotencyKey.value = generateIdempotencyKey();
+});
+
 const activePayment = ref(null);
 const elapsedSeconds = ref(0);
 let elapsedTimer = null;
@@ -577,7 +590,11 @@ async function dispatchStkPayload({ amount, phone_number, contact_name = '', ref
     if (reference.trim()) payload.reference = reference.trim();
 
     try {
-        const { data } = await api.post('/api/v1/mpesa/stkpush', payload);
+        const { data } = await api.post('/api/v1/mpesa/stkpush', payload, {
+            headers: {
+                'Idempotency-Key': checkoutIdempotencyKey.value,
+            },
+        });
         const txData = data.data || {};
 
         activePayment.value = {
@@ -630,6 +647,7 @@ function handleSendStk() {
 
 function retryActivePayment() {
     if (!activePayment.value || sending.value) return;
+    checkoutIdempotencyKey.value = generateIdempotencyKey();
     dispatchStkPayload({
         amount: activePayment.value.amount,
         phone_number: activePayment.value.phone_number,
@@ -646,6 +664,7 @@ function resetForNextCustomer() {
     form.contact_name = '';
     form.reference = '';
     showOptional.value = false;
+    checkoutIdempotencyKey.value = generateIdempotencyKey();
     clearFormErrors();
     nextTick(() => amountInputRef.value?.focus());
 }
@@ -659,6 +678,7 @@ function loadIntoPaymentPad(tx) {
     form.contact_name = tx.contact?.name || '';
     form.reference = '';
     showOptional.value = Boolean(form.contact_name);
+    checkoutIdempotencyKey.value = generateIdempotencyKey();
     nextTick(() => {
         if (!form.amount) {
             amountInputRef.value?.focus();
