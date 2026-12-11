@@ -7,7 +7,7 @@ COPY package.json package-lock.json webpack.mix.js ./
 RUN npm ci
 
 COPY resources ./resources
-RUN mkdir -p public && npm run prod
+RUN mkdir -p public && npm run prod && test -f public/mix-manifest.json
 
 # Stage 2: Self-contained PHP 8.3-FPM + Nginx production container for Render
 FROM php:8.3.36-fpm-alpine
