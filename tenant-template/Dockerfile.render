@@ -1,0 +1,69 @@
+# Stage 1: Build production Vue 3 SPA assets
+FROM node:20-alpine AS assets
+
+WORKDIR /app
+
+COPY package.json package-lock.json webpack.mix.js ./
+RUN npm ci
+
+COPY resources ./resources
+RUN mkdir -p public && npm run prod
+
+# Stage 2: Self-contained PHP 8.3-FPM + Nginx production container for Render
+FROM php:8.3.36-fpm-alpine
+
+RUN apk add --no-cache \
+    nginx \
+    supervisor \
+    libpq \
+    unzip \
+    git \
+    && apk add --no-cache --virtual .build-deps postgresql-dev \
+    && docker-php-ext-install -j$(nproc) pdo_pgsql opcache bcmath \
+    && apk del .build-deps \
+    && rm -rf /var/cache/apk/*
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+# Install PHP dependencies first for better layer caching
+COPY composer.json composer.lock ./
+RUN COMPOSER_ALLOW_SUPERUSER=1 composer install \
+    --no-dev \
+    --no-interaction \
+    --prefer-dist \
+    --no-scripts \
+    --no-autoloader
+
+# Copy application source and finish Composer optimization + package discovery
+COPY . /var/www/html
+RUN COMPOSER_ALLOW_SUPERUSER=1 composer dump-autoload --optimize --no-dev \
+    && php artisan package:discover --ansi
+
+# Copy compiled production frontend assets from Stage 1
+COPY --from=assets /app/public/js /var/www/html/public/js
+COPY --from=assets /app/public/css /var/www/html/public/css
+COPY --from=assets /app/public/mix-manifest.json /var/www/html/public/mix-manifest.json
+
+# Install Render runtime configuration for PHP-FPM, PHP, Nginx, Supervisor, and entrypoint
+COPY deploy/render/php-fpm.conf /usr/local/etc/php-fpm.d/zz-render.conf
+COPY deploy/render/php.ini /usr/local/etc/php/conf.d/zz-render.ini
+COPY deploy/render/nginx.conf.template /etc/nginx/http.d/default.conf.template
+COPY deploy/render/supervisord.conf /etc/supervisord.render.conf
+COPY deploy/render/entrypoint.sh /usr/local/bin/render-entrypoint.sh
+
+RUN sed -i 's/\r$//' /usr/local/bin/render-entrypoint.sh \
+    && chmod +x /usr/local/bin/render-entrypoint.sh \
+    && mkdir -p \
+        /run/nginx \
+        /var/www/html/storage/framework/cache/data \
+        /var/www/html/storage/framework/sessions \
+        /var/www/html/storage/framework/views \
+        /var/www/html/storage/logs \
+        /var/www/html/bootstrap/cache \
+    && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+
+EXPOSE 10000
+
+ENTRYPOINT ["/usr/local/bin/render-entrypoint.sh"]
